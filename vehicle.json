@@ -32,15 +32,16 @@
   },
   "engine_modifications": [
     "Hardened connecting rods; manufacturer and specifications unconfirmed",
-    "Forged pistons: 85.5mm bore (+0.7mm overbore, ~2.02L displacement), 9.25:1 static compression ratio with SVT cylinder head"
+    "Forged pistons: 85.5mm bore (+0.7mm overbore, ~2.02L displacement), 9.25:1 static compression ratio with SVT cylinder head",
+    "Hardened oil pump (owner confirmed 2026-12-07); stock SVT valve springs and retainers"
   ],
   "intake_exhaust_modifications": [],
   "injectors": {
     "brand": "Siemens (owner reported)",
     "nominal_flow_lb_per_hr": 60,
-    "part_number": null,
-    "rated_flow_reference_pressure_psi": null,
-    "characterization_data_source": null
+    "part_number": "FI114961 / M-9593-LU60 (Siemens Deka EV1 60 lb/hr, owner confirmed 2026-12-08)",
+    "rated_flow_reference_pressure_psi": 39.15,
+    "characterization_data_source": "Official Ford Racing M-9593-LU60 datasheet (verified matching v001-v037 slopes 60.12/63.00 lb/hr, breakpoint 0.00003360 lb, voltage offsets 0.636/0.517/0.429/0.327 ms)"
   },
   "forced_induction": {
     "type": "turbocharger",
@@ -118,7 +119,7 @@
     "temporary_fan_path": "Owner reports resistor repair and explicitly confirms v006 installed. v006 restores high225/215 F and retains low195/190; historical v003-v005 bypass stage-match is retired in the confirmed calibration. Physical repair/high-stage/current/heat protection are not independently verified; preserve historical notes.",
     "alternator": "Stock alternator (owner confirmed)",
     "alternator_clutch": "Owner believes clutched; Ford SVT training documents a one-way generator clutch for this model; actual installed pulley condition not inspected",
-    "battery_ground_route": null,
+    "battery_ground_route": "Owner confirmed 2026-12-08: currently secured under rear seat mount bolt between seat bracket and vehicle body; dedicated heavy ground cable upgrade planned",
     "engine_to_chassis_ground_strap": null,
     "battery_post_voltage_at_fan_start": null
   },

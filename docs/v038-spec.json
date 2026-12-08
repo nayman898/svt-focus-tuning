@@ -1,0 +1,81 @@
+{
+  "version": "v038",
+  "name": "v038-warm-start-idle-vct",
+  "file": "v038-warm-start-idle-vct.hpt",
+  "parent_version": "v037",
+  "parent_file": "v037-spool-vct.hpt",
+  "parent_sha256": "F81325ADF88757E6AD3901BD1A479595B161B18CD13DDB2DC8C53BCAC79C9621",
+  "parent_bytes": 268157,
+  "title": "Warm/Hot Cranking Fuel Smoothing & Idle VCT Stabilization",
+  "rationale": "Builds directly on verified production baseline v037 to address owner-reported warm/hot starting difficulty and warm-idle instability: (1) smooths [ECM] 44519 Fuel Cranking vs. ECT to remove the 64 F discontinuity (0.930 -> 0.335 lambda) and overly rich 90-150 F warm-restart cranking cells (compounded by 43 psi physical base pressure vs. 39.15-40 psi model basis); (2) locks [ECM] 44412 VCT Angle at 1,000 RPM across idle loads 0.20 and 0.30 to 0.00 deg (matching 0.10 load) to prevent cam phaser oscillation when warm idle load shifts (fans/alternator/clutch), while leaving all 1,500-7,200 RPM spool-advance and high-RPM 0.00 deg thermal lockout cells untouched.",
+  "parameters": [
+    {
+      "id": 44519,
+      "name": "Fuel Cranking vs. ECT",
+      "kind": "table",
+      "units": "lambda",
+      "changes": [
+        {
+          "row": 6,
+          "col": 1,
+          "old_value": "0.930",
+          "new_value": "0.780",
+          "note": "63.99 F: smooth bridge eliminating 64 F cliff"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "old_value": "0.335",
+          "new_value": "0.780",
+          "note": "64.00 F: remove 2.78x cranking flood cliff"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "old_value": "0.430",
+          "new_value": "0.820",
+          "note": "90.00 F: ~12.0 AFR warm start"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "old_value": "0.647",
+          "new_value": "0.880",
+          "note": "120.00 F: ~12.9 AFR warm restart"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "old_value": "0.764",
+          "new_value": "0.940",
+          "note": "150.00 F: ~13.8 AFR hot restart"
+        }
+      ]
+    },
+    {
+      "id": 44412,
+      "name": "VCT Angle vs. RPM vs. Load",
+      "kind": "table",
+      "units": "deg",
+      "changes": [
+        {
+          "row": 2,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "-10.00",
+          "new_value": "0.00",
+          "note": "Load 0.20: zero idle VCT to stop phaser hunting"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "-10.00",
+          "new_value": "0.00",
+          "note": "Load 0.30: zero idle VCT for fan/load stability"
+        }
+      ]
+    }
+  ],
+  "notes_append": "=== V038 (2026-12-08) ===\r\nWarm/Hot Cranking Fuel Smoothing & Idle VCT Stabilization:\r\n- Built from verified production baseline v037 (parent).\r\n- [ECM] 44519 Fuel Cranking vs. ECT: Removed 64 F discontinuity (0.930 -> 0.335 lambda) and smoothed 63.99-150 F cranking cells (0.780 / 0.780 / 0.820 / 0.880 / 0.940 lambda) to prevent warm/hot restart flooding.\r\n- [ECM] 44412 VCT Angle vs. RPM vs. Load: Zeroed 1,000 RPM column at 0.20 and 0.30 load (-10.00 -> 0.00 deg) to prevent idle cam phaser oscillation.\r\n- Retains full v037 spool-advance (1,500-3,500 RPM), high-RPM 0.00 deg thermal lockout (4,500-7,200 RPM), WOT fuel/spark, decel pops, and anti-shuffle settings."
+}

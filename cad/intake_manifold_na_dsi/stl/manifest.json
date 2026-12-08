@@ -2,40 +2,40 @@
   "vehicle": "2002-2004 Ford Focus SVT / ST170 (2.0L Zetec-R Naturally Aspirated)",
   "architecture": "Modular Dual-Stage (2-Length Runner) Tapered-Plenum C-Scroll NA Upper Intake Manifold",
   "oem_imrc_calibration_pending": true,
-  "plenum_internal_volume_liters": 1.966,
+  "plenum_internal_volume_liters": 2.478,
   "runner_pitch_mm": 92.0,
   "runner_lengths": [
     {
       "cyl_x_mm": -138.0,
-      "short_upper_mm": 150.23,
-      "long_upper_mm": 380.0,
-      "scroll_z_bot_mm": -83.37,
-      "short_total_mm": 285.23,
-      "long_total_mm": 515.0
+      "short_upper_mm": 168.32,
+      "long_upper_mm": 400.0,
+      "scroll_z_bot_mm": -98.05,
+      "short_total_mm": 303.32,
+      "long_total_mm": 535.0
     },
     {
       "cyl_x_mm": -46.0,
-      "short_upper_mm": 150.23,
-      "long_upper_mm": 380.0,
-      "scroll_z_bot_mm": -86.72,
-      "short_total_mm": 285.23,
-      "long_total_mm": 515.0
+      "short_upper_mm": 168.32,
+      "long_upper_mm": 400.0,
+      "scroll_z_bot_mm": -101.25,
+      "short_total_mm": 303.32,
+      "long_total_mm": 535.0
     },
     {
       "cyl_x_mm": 46.0,
-      "short_upper_mm": 150.23,
-      "long_upper_mm": 380.0,
-      "scroll_z_bot_mm": -83.28,
-      "short_total_mm": 285.23,
-      "long_total_mm": 515.0
+      "short_upper_mm": 168.32,
+      "long_upper_mm": 400.0,
+      "scroll_z_bot_mm": -94.64,
+      "short_total_mm": 303.32,
+      "long_total_mm": 535.0
     },
     {
       "cyl_x_mm": 138.0,
-      "short_upper_mm": 150.23,
-      "long_upper_mm": 380.0,
-      "scroll_z_bot_mm": -76.41,
-      "short_total_mm": 285.23,
-      "long_total_mm": 515.0
+      "short_upper_mm": 168.32,
+      "long_upper_mm": 400.0,
+      "scroll_z_bot_mm": -87.04,
+      "short_total_mm": 303.32,
+      "long_total_mm": 535.0
     }
   ],
   "spigot_outer_mm": [
@@ -47,8 +47,8 @@
     42.8
   ],
   "throttle_body_bore_mm": 65.0,
-  "iacv_supply_wall_thickness_mm": 6.0,
-  "split_oring_centerline_mm": 374.3,
+  "iacv_supply_wall_thickness_mm": 11.8,
+  "split_oring_centerline_mm": 402.7,
   "cnc_metal_hardware": {
     "butterfly_plate_step": "cnc\\svt_na_dsi_butterfly_plate_304ss_1p5mm.step",
     "butterfly_plate_dxf": "cnc\\svt_na_dsi_butterfly_plate_304ss_1p5mm.dxf",
@@ -56,190 +56,190 @@
     "actuator_lever_step": "cnc\\svt_na_dsi_actuator_lever_6061.step",
     "actuator_lever_dxf": "cnc\\svt_na_dsi_actuator_lever_6061.dxf",
     "butterfly_ellipse_mm": [
-      43.5,
-      43.927
+      44.0,
+      44.432
     ]
   },
   "parts": {
     "svt_na_dsi_manifold_1piece_full": {
       "file": "stl/svt_na_dsi_manifold_1piece_full.stl",
-      "sha256": "633c19a93df7dd5e0ec1d11dc02612155af63b184cc4bff0cecdfeeb7dc3c5cf",
+      "sha256": "61807b8a1832eeab4f187bcae14025ea9af58e5f94b9559d9baf834a18ada01e",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 326108,
+      "triangle_count": 358380,
       "extents_mm": [
-        447.21,
-        247.88,
-        206.62
+        445.61,
+        254.35,
+        219.99
       ],
       "bounds_min_mm": [
         -193.48,
         -146.0,
-        -112.12
+        -125.49
       ],
       "bounds_max_mm": [
-        253.73,
-        101.88,
+        252.13,
+        108.35,
         94.5
       ],
-      "solid_volume_cm3": 1816.84,
+      "solid_volume_cm3": 2008.1,
       "fits_centauri_carbon_2_256": false,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_na_dsi_manifold_split_left_cyl1_2": {
       "file": "stl/svt_na_dsi_manifold_split_left_cyl1_2.stl",
-      "sha256": "64352baec0a2349ebeacb6d3b8748ac86ab4dfe98348d8734262c9ec808babb5",
+      "sha256": "e5210dacf7a4225fca10e4b5483c182592e96307b0ee4cd8331d6368a2496bc4",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 132240,
+      "triangle_count": 132832,
       "extents_mm": [
         193.48,
-        233.4,
-        206.62
+        236.25,
+        219.99
       ],
       "bounds_min_mm": [
         -193.48,
         -146.0,
-        -112.12
+        -125.49
       ],
       "bounds_max_mm": [
         0.0,
-        87.4,
+        90.25,
         94.5
       ],
-      "solid_volume_cm3": 868.72,
+      "solid_volume_cm3": 953.33,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_na_dsi_manifold_split_right_cyl3_4_tb": {
       "file": "stl/svt_na_dsi_manifold_split_right_cyl3_4_tb.stl",
-      "sha256": "f40febbe41c850e4ee73506b526a49d2dc31f7e32407176608f2b029439f29a8",
+      "sha256": "7e4a0e693971014c5b39a3554946a2458a5bf411d12707fe6df0441f63a2d63d",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 202202,
+      "triangle_count": 232842,
       "extents_mm": [
-        253.73,
-        247.88,
-        203.18
+        252.13,
+        254.35,
+        213.39
       ],
       "bounds_min_mm": [
         0.0,
         -146.0,
-        -108.68
+        -118.89
       ],
       "bounds_max_mm": [
-        253.73,
-        101.88,
+        252.13,
+        108.35,
         94.5
       ],
-      "solid_volume_cm3": 1069.94,
+      "solid_volume_cm3": 1186.69,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_na_dsi_manifold_split_left_print_oriented": {
       "file": "stl/svt_na_dsi_manifold_split_left_print_oriented.stl",
-      "sha256": "46e622fc473b9673449bb34ee73f0f4aedc066f78916b783a59d85f97c9a6442",
+      "sha256": "1e826eefe5ed224e8a850895920a4300b3a9cac0bab3f0543291c119b78914b4",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 132240,
+      "triangle_count": 132832,
       "extents_mm": [
-        206.62,
-        233.4,
+        219.99,
+        236.25,
         193.48
       ],
       "bounds_min_mm": [
-        -103.31,
-        -116.7,
+        -110.0,
+        -118.12,
         0.0
       ],
       "bounds_max_mm": [
-        103.31,
-        116.7,
+        110.0,
+        118.12,
         193.48
       ],
-      "solid_volume_cm3": 868.72,
+      "solid_volume_cm3": 953.33,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_na_dsi_manifold_split_right_print_oriented": {
       "file": "stl/svt_na_dsi_manifold_split_right_print_oriented.stl",
-      "sha256": "0d26078f04d4bc64727a3f6a9e7614119fcf9cc6e3db110f5a3f5e96a60e0cfc",
+      "sha256": "798ee27a7852719079a1e4b3f3086fe5e1caee5cb29bdf3af75792640f1a6085",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 202202,
+      "triangle_count": 232842,
       "extents_mm": [
-        203.18,
-        247.88,
-        253.73
+        213.39,
+        254.35,
+        252.13
       ],
       "bounds_min_mm": [
-        -101.59,
-        -123.94,
+        -106.7,
+        -127.18,
         0.0
       ],
       "bounds_max_mm": [
-        101.59,
-        123.94,
-        253.73
+        106.7,
+        127.18,
+        252.13
       ],
-      "solid_volume_cm3": 1069.94,
+      "solid_volume_cm3": 1186.69,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_na_dsi_service_hatch_left": {
       "file": "stl/svt_na_dsi_service_hatch_left.stl",
-      "sha256": "37e785888f7eb67a8ea4c54e01d2e01bb36fe490b2f07d2486d5c284482e31e1",
+      "sha256": "a4840897aadb710f46164f4ea35038a940c076eb6970df95205a0568d720b853",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
       "triangle_count": 1108,
       "extents_mm": [
-        113.0,
-        51.0,
+        114.0,
+        42.0,
         5.7
       ],
       "bounds_min_mm": [
-        -56.5,
-        -25.5,
+        -57.0,
+        -21.0,
         0.0
       ],
       "bounds_max_mm": [
-        56.5,
-        25.5,
+        57.0,
+        21.0,
         5.7
       ],
-      "solid_volume_cm3": 25.88,
+      "solid_volume_cm3": 21.78,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
     "svt_na_dsi_service_hatch_right": {
       "file": "stl/svt_na_dsi_service_hatch_right.stl",
-      "sha256": "37e785888f7eb67a8ea4c54e01d2e01bb36fe490b2f07d2486d5c284482e31e1",
+      "sha256": "a4840897aadb710f46164f4ea35038a940c076eb6970df95205a0568d720b853",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
       "triangle_count": 1108,
       "extents_mm": [
-        113.0,
-        51.0,
+        114.0,
+        42.0,
         5.7
       ],
       "bounds_min_mm": [
-        -56.5,
-        -25.5,
+        -57.0,
+        -21.0,
         0.0
       ],
       "bounds_max_mm": [
-        56.5,
-        25.5,
+        57.0,
+        21.0,
         5.7
       ],
-      "solid_volume_cm3": 25.88,
+      "solid_volume_cm3": 21.78,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
@@ -401,27 +401,27 @@
     },
     "svt_na_dsi_valve_bore_fit_gauge": {
       "file": "stl/svt_na_dsi_valve_bore_fit_gauge.stl",
-      "sha256": "480aec948b1a96644299dcc25fc76795d28e5a9070fb7496a48935d6ee342e39",
+      "sha256": "2f44f2513c882970cffb2fae57fa894a85e530477bae113657f1063a66506288",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
       "triangle_count": 904,
       "extents_mm": [
-        56.0,
-        56.0,
+        56.5,
+        56.5,
         34.0
       ],
       "bounds_min_mm": [
-        -28.0,
-        -28.0,
+        -28.25,
+        -28.25,
         0.0
       ],
       "bounds_max_mm": [
-        28.0,
-        28.0,
+        28.25,
+        28.25,
         34.0
       ],
-      "solid_volume_cm3": 31.3,
+      "solid_volume_cm3": 31.62,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },

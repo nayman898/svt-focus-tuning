@@ -72,24 +72,24 @@
   ],
   "iacv_floor_468ray_audit": {
     "samples": 468,
-    "centerline_wall_mm": 6.386,
-    "min_wall_mm": 6.309,
+    "centerline_wall_mm": 11.79,
+    "min_wall_mm": 11.794,
     "min_location_mm": [
-      167.75,
-      4.25
+      167.25,
+      9.75
     ]
   },
   "cable_bracket_boss_audit": null,
   "parts": {
     "svt_intake_manifold_v2_1piece_full": {
       "file": "stl/svt_intake_manifold_v2_1piece_full.stl",
-      "sha256": "4ef9caf5081dfda86db4c7de618c799d7dc717a822dba52033140ff1bb2352f9",
+      "sha256": "edf609469387f63737fdb28509ad875e57466218ceded5b6d6544979ae774574",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 698136,
+      "triangle_count": 692002,
       "extents_mm": [
-        449.71,
+        450.61,
         200.5,
         143.0
       ],
@@ -99,21 +99,21 @@
         -48.5
       ],
       "bounds_max_mm": [
-        253.73,
+        254.63,
         54.5,
         94.5
       ],
-      "solid_volume_cm3": 1397.71,
+      "solid_volume_cm3": 1414.66,
       "fits_centauri_carbon_2_256": false,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_intake_manifold_v2_split_left_cyl1_2": {
       "file": "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl",
-      "sha256": "51e1d5035e0206df7e985ad91e13a072d587878e416fe36949e668d39b034f79",
+      "sha256": "709a3a3e0e162f482f9f743bb2bd254ac16925cba8f294ecf1b966f47a502b5a",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 303338,
+      "triangle_count": 303540,
       "extents_mm": [
         195.98,
         216.75,
@@ -129,19 +129,19 @@
         70.75,
         94.5
       ],
-      "solid_volume_cm3": 615.71,
+      "solid_volume_cm3": 616.78,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
     "svt_intake_manifold_v2_split_right_cyl3_4_tb": {
       "file": "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl",
-      "sha256": "b91c0822c0682589cb7952bb8baf7ccf3cb8ccbefd95b58af678fe4e86f082d1",
+      "sha256": "29fb8c5c9346ceb63e7a757ec74f8710ed08651bb1c2acc4d6a723df29465665",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 410160,
+      "triangle_count": 403856,
       "extents_mm": [
-        253.73,
+        254.63,
         216.75,
         159.59
       ],
@@ -151,21 +151,21 @@
         -65.09
       ],
       "bounds_max_mm": [
-        253.73,
+        254.63,
         70.75,
         94.5
       ],
-      "solid_volume_cm3": 995.86,
+      "solid_volume_cm3": 1013.95,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": false
     },
     "svt_intake_manifold_v2_split_left_print_oriented": {
       "file": "stl/svt_intake_manifold_v2_split_left_print_oriented.stl",
-      "sha256": "eed84527c284a378e08278c91f62780601e1f833e9dda7978aa1079d0121da4e",
+      "sha256": "9e46471a7e4f39ea00dfc059c5ac73d17d98970cd40b3945644df13f0dedb8d2",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 303338,
+      "triangle_count": 303538,
       "extents_mm": [
         159.59,
         216.75,
@@ -181,21 +181,21 @@
         108.37,
         195.98
       ],
-      "solid_volume_cm3": 615.71,
+      "solid_volume_cm3": 616.78,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
     "svt_intake_manifold_v2_split_right_print_oriented": {
       "file": "stl/svt_intake_manifold_v2_split_right_print_oriented.stl",
-      "sha256": "d3a75b7fa95861bc1f3c60dca466952422bf0ec430043bc029f61039672b416e",
+      "sha256": "ae59c68ca1034acf6841f5a7362e9aa5be15fd54d3335cb2e1904033267b79f1",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 410160,
+      "triangle_count": 403918,
       "extents_mm": [
         159.59,
         216.75,
-        253.73
+        254.63
       ],
       "bounds_min_mm": [
         -79.8,
@@ -205,9 +205,9 @@
       "bounds_max_mm": [
         79.8,
         108.37,
-        253.73
+        254.63
       ],
-      "solid_volume_cm3": 995.86,
+      "solid_volume_cm3": 1013.95,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
@@ -265,27 +265,27 @@
     },
     "svt_v2_iacv_flange_fit_gauge": {
       "file": "stl/svt_v2_iacv_flange_fit_gauge.stl",
-      "sha256": "44e4e0308447455082e2c1f30fe299779bd6d87ebcc7a9368367baa38c0006c4",
+      "sha256": "aec5a9d85b15c677240d11ad7da42c8cd2a461b808e11c9d8eac371d218ffb7a",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
       "triangle_count": 1548,
       "extents_mm": [
-        48.0,
-        68.0,
+        44.0,
+        64.0,
         4.0
       ],
       "bounds_min_mm": [
-        -24.0,
-        -34.0,
+        -22.0,
+        -32.0,
         0.0
       ],
       "bounds_max_mm": [
-        24.0,
-        34.0,
+        22.0,
+        32.0,
         4.0
       ],
-      "solid_volume_cm3": 11.52,
+      "solid_volume_cm3": 9.73,
       "fits_centauri_carbon_2_256": true,
       "fits_ender_3_s1_pro_220": true
     },
@@ -317,11 +317,11 @@
     },
     "svt_v2_flat_face_iacv_fit_coupon": {
       "file": "stl/svt_v2_flat_face_iacv_fit_coupon.stl",
-      "sha256": "6c49c4062e072aed820af265543629cee380540d577a8e529c8316d24e25b24b",
+      "sha256": "697ff4f9957752fa285e7ca144d9a0b53c4d361dd064df8ca0126c6cbaac0c68",
       "is_watertight": true,
       "is_volume": true,
       "body_count": 1,
-      "triangle_count": 23940,
+      "triangle_count": 21684,
       "extents_mm": [
         96.0,
         100.0,

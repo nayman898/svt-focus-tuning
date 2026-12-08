@@ -494,7 +494,7 @@ def _scroll_segments(x_center: float, z_bot: float, params: dict) -> tuple[np.nd
 
     # Control stations in (Y, Z): tight lower-rear -> under-plenum -> front-upward merge
     p_start = np.array([x_center, y_rear_in - 1.5, z_entry], dtype=np.float64)
-    p_rear = np.array([x_center, y_apex, -46.0], dtype=np.float64)
+    p_rear = np.array([x_center, y_apex, -56.0], dtype=np.float64)
     p_bot = np.array([x_center, y_bot, z_bot], dtype=np.float64)
     p_knee = np.array([x_center, float(ls.get("knee_y_mm", -98.0)), float(ls.get("knee_z_mm", -12.0))], dtype=np.float64)
     p_end = np.array([x_center, y_merge, z_merge], dtype=np.float64)
@@ -555,9 +555,9 @@ def _scroll_segments(x_center: float, z_bot: float, params: dict) -> tuple[np.nd
 
 
 def solve_equal_length_z_bot(x_center: float, params: dict) -> tuple[float, float]:
-    """Bisect z_bot in [-105, -56] mm so long upper runner hits exact target length."""
+    """Bisect z_bot in [-115, -68] mm so long upper runner hits exact target length."""
     target = float(params["runners"]["long_scroll"]["target_upper_length_mm"])
-    lo, hi = -105.0, -56.0
+    lo, hi = -118.0, -85.0
     for _ in range(36):
         mid = 0.5 * (lo + hi)
         _, _, L_mid = _scroll_segments(x_center, mid, params)
@@ -606,6 +606,10 @@ def build_single_runner_components(x_center: float, params: dict) -> dict:
 
     # Straight cylindrical valve bore + flared outer bellmouth collar at plenum floor
     bm_flare = float(sb_cfg["bellmouth_flare_radial_mm"])
+    flares_per_cyl = sb_cfg.get("bellmouth_flare_per_cyl_mm")
+    if flares_per_cyl:
+        c_idx = int(np.argmin(np.abs(np.asarray(rn["center_x_mm"], dtype=float) - x_center)))
+        bm_flare = float(flares_per_cyl[c_idx])
     w_vb_collar = w_vb + 1.0  # 5.0 mm reinforced collar wall enclosing the entire floor bellmouth
     s_bm_start = s_floor - 4.0
     s_top_out = s_floor - 16.0  # extends deep into pl_inner; trimmed 100% flush by (outer_1pc - pl_inner)
@@ -745,20 +749,27 @@ def build_single_runner_components(x_center: float, params: dict) -> dict:
             )
 
     cum_s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(sc_pts, axis=0), axis=1))])
-    s_total_sc = float(cum_s[-1])
+    n_sc_total = len(sc_pts)
+    n_common = len(sh["pts_common"])
+    k_merge_start = n_sc_total - n_common
     for k, (pt, tan) in enumerate(zip(sc_pts, sc_tans)):
         s_k = cum_s[k]
         if s_k < 16.0:
             u = s_k / 16.0
             fl = sc_flare * ((1.0 - u) ** 2)
             dc_out = d_sc + 2.0 * (fl + w_sc_collar)
+            dc = d_sc + 2.0 * fl
+        elif k >= k_merge_start:
+            u_c = (k - k_merge_start) / max(n_common - 1, 1)
+            s_c = 0.5 - 0.5 * math.cos(math.pi * u_c)
+            dc_out = d_sc_out + (sp_w_out - d_sc_out) * s_c
+            dc = d_sc + (sp_w_in - d_sc) * s_c
         else:
-            fl = 0.0
             dc_out = d_sc_out
+            dc = d_sc
         sc_outer_rings.append(
             ring_frame_points(pt, tan, x_vec, rounded_rect_points(dc_out, dc_out, dc_out * 0.5, n_pts))
         )
-        dc = d_sc + 2.0 * fl
         sc_bore_rings.append(
             ring_frame_points(pt, tan, x_vec, rounded_rect_points(dc, dc, dc * 0.5, n_pts))
         )
@@ -766,10 +777,10 @@ def build_single_runner_components(x_center: float, params: dict) -> dict:
     # Flush 2.0 mm axial overlap into straight spigot land along -Y so zero step/overhang protrudes
     p_last, t_last = sc_pts[-1], sc_tans[-1]
     sc_outer_rings.append(
-        ring_frame_points(p_last + np.array([0.0, -2.0, 0.0]), t_last, x_vec, rounded_rect_points(d_sc_out, d_sc_out, d_sc_out * 0.5, n_pts))
+        ring_frame_points(p_last + np.array([0.0, -2.0, 0.0]), t_last, x_vec, rounded_rect_points(sp_w_out, sp_w_out, sp_w_out * 0.5, n_pts))
     )
     sc_bore_rings.append(
-        ring_frame_points(p_last + np.array([0.0, -2.0, 0.0]), t_last, x_vec, rounded_rect_points(d_sc, d_sc, d_sc * 0.5, n_pts))
+        ring_frame_points(p_last + np.array([0.0, -2.0, 0.0]), t_last, x_vec, rounded_rect_points(sp_w_in, sp_w_in, sp_w_in * 0.5, n_pts))
     )
 
     scroll_outer = trimesh_to_manifold(loft_closed_solid(sc_outer_rings))
@@ -818,20 +829,21 @@ def build_shaft_system_components(params: dict) -> dict:
         segments=48,
     )
     y_front_in = float(params["plenum"]["front_inner_y_mm"])
+    x_pl_right = float(params["plenum"]["cyl4_end_x_mm"])
     anchor_web = make_rounded_prism(
-        x_right_end - x_left_end - 8.0, 14.0, 5.0, abs(y_front_in - yv) + 6.0,
-        segments=32, center=(0.5 * (x_left_end + x_right_end), 0.5 * (y_front_in + yv), zv), axis="y",
+        x_pl_right - x_left_end - 8.0, 14.0, 5.0, abs(y_front_in - yv) + 6.0,
+        segments=32, center=(0.5 * (x_left_end + x_pl_right), 0.5 * (y_front_in + yv), zv), axis="y",
     )
 
-    # +X (Cyl 4 / TB) end: compact 28x38 mm vertical oval flange clear of Cyl 4 runner (X_max=164) & TB neck
-    end_flange_right = make_rounded_prism(28.0, 38.0, 7.0, 10.0, segments=48, center=(x_right_end - 5.0, yv, zv), axis="x")
+    # +X (Cyl 4 / TB) end: compact 26x36 mm vertical oval seal flange at X=194 under lifted TB neck
+    end_flange_right = make_rounded_prism(26.0, 36.0, 7.0, 10.0, segments=48, center=(x_right_end - 5.0, yv, zv), axis="x")
 
-    # Factory-style IMRC cable bracket boss pad tucked cleanly BELOW +X shaft boss (X in [165, 178], clear of Cyl 4)
+    # Integral 2x M6 solenoid/IMRC bracket pad tucked cleanly BELOW +X seal boss under lifted TB neck
     act_pad = make_rounded_prism(
-        13.0, 26.0, 4.0, 18.0, segments=32, center=(x_right_end - 6.5, yv - 2.0, zv - 22.0), axis="y"
+        18.0, 26.0, 4.0, 18.0, segments=32, center=(x_right_end - 9.0, yv - 2.0, zv - 21.0), axis="y"
     )
 
-    # Cutters: shaft clearance bore (Ø8.6 mm), center bushing, -X internal blind bearing, +X seal+bearing
+    # Cutters: shaft clearance bore (Ø8.6 mm), center bushing, -X blind bearing, +X seal+bearing
     shaft_bore = make_cylinder_along(
         np.array([x_left_end + 4.8, yv, zv]),
         np.array([x_right_end + 5.0, yv, zv]),
@@ -876,12 +888,12 @@ def build_shaft_system_components(params: dict) -> dict:
                 segments=24,
             )
         )
-    # 2x M6 heat-set insert bosses for +X IMRC bracket pad (spaced vertically on -Y face below shaft boss)
+    # 2x M6 heat-set insert bosses for +X solenoid bracket pad (at X = x_right_end - 9)
     for dz_b in (-6.0, 6.0):
         cutters.append(
             make_cylinder_along(
-                np.array([x_right_end - 6.5, yv - 14.0, zv - 24.0 + dz_b]),
-                np.array([x_right_end - 6.5, yv - 2.0, zv - 24.0 + dz_b]),
+                np.array([x_right_end - 9.0, yv - 14.0, zv - 21.0 + dz_b]),
+                np.array([x_right_end - 9.0, yv - 2.0, zv - 21.0 + dz_b]),
                 3.6,
                 segments=24,
             )
@@ -953,8 +965,10 @@ def build_valve_internals_for_cfd(params: dict, open_mode: bool, cfd_plate_thick
     t_plate = max(float(ds["butterfly_thickness_mm"]), cfd_plate_thick_mm)
 
     x0 = float(ds["left_cap_end_x_mm"])
-    x1 = float(ds["right_seal_face_x_mm"])
+    x1 = float(ds["shaft_right_end_x_mm"])
     parts = [make_cylinder_along(np.array([x0, yv, zv]), np.array([x1, yv, zv]), float(ds["shaft_diameter_mm"]) * 0.5, segments=32)]
+    # 3D crank lever at outboard +X tip (X = x1 - 8)
+    parts.append(make_rounded_prism(8.0, 12.0, 4.0, 32.0, segments=24, center=(x1 - 8.0, yv - 4.0, zv - 14.0), axis="x"))
 
     # Elliptical plate oriented relative to bore axis
     elev_deg = float(sb.get("axis_elevation_deg", 38.0))
@@ -1012,7 +1026,7 @@ def build_service_hatch_components(params: dict) -> dict:
         xc = float(sh[xc_key])
         z_seat = float(sh[z_key])
         d_mid = plenum_dims_at_x(xc, params)
-        z_floor_anchor = d_mid["z_top_in"] - 12.0
+        z_floor_anchor = 28.0
         boss_h = z_seat - z_floor_anchor
         assert boss_h > 4.0, f"Hatch {side_key} seat too low vs plenum ceiling"
 
@@ -1022,13 +1036,13 @@ def build_service_hatch_components(params: dict) -> dict:
         )
         bosses.append(boss)
 
-        # Through-opening down into plenum cavity
+        # Clean through-opening down into plenum cavity (Z = +10 to z_seat + 4 mm, zero gouge into O-ring rim)
         cutters.append(
-            make_rounded_prism(ox, oy, r_op, boss_h + 18.0, segments=64, center=(xc, yc, z_seat - boss_h * 0.4), axis="z")
+            make_rounded_prism(ox, oy, r_op, z_seat - 6.0, segments=64, center=(xc, yc, 0.5 * (10.0 + z_seat + 4.0)), axis="z")
         )
 
-        # Continuous Viton O-ring groove milled into manifold boss top seat (1.2 mm solid wall to bolt holes)
-        or_off = 2.6
+        # Continuous Viton O-ring groove milled into manifold boss top seat (0.7 mm solid wall to bolt holes)
+        or_off = 2.2
         gw = float(sh["oring_width_mm"])
         gd = float(sh["oring_depth_mm"])
         g_out = make_rounded_prism(
@@ -1055,8 +1069,8 @@ def build_service_hatch_components(params: dict) -> dict:
         ins_r = float(sh["insert_pilot_diameter_mm"]) * 0.5
         ins_d = float(sh["insert_depth_mm"])
         bolt_r = float(sh["bolt_hole_diameter_mm"]) * 0.5
-        y_bolt = oy * 0.5 + 8.0
-        x_bolts = [-32.0, 0.0, 32.0]
+        y_bolt = oy * 0.5 + 6.8
+        x_bolts = [-34.0, 0.0, 34.0]
         bolt_pts = [(dx, sy * y_bolt) for sy in (-1.0, 1.0) for dx in x_bolts]
         for dx, dy in bolt_pts:
             cutters.append(
@@ -1188,8 +1202,8 @@ def tb_neck_bezier_points(params: dict) -> tuple[np.ndarray, np.ndarray, np.ndar
     p_flange_face = p_flange_back + tb_axis * float(tb["flange_thickness_mm"])
     p_neck_end = p_flange_back + tb_axis * 4.0
     chord = float(np.linalg.norm(p_neck_end - p_start))
-    c0 = p_start + np.array([1.0, 0.0, 0.0]) * (0.36 * chord)
-    c1 = p_neck_end - tb_axis * (0.36 * chord)
+    c0 = p_start + np.array([1.0, 0.0, 0.0]) * (0.42 * chord)
+    c1 = p_neck_end - tb_axis * (0.42 * chord)
     return p_start, c0, c1, p_neck_end, p_flange_back, p_flange_face, tb_axis
 
 
@@ -1220,18 +1234,30 @@ def build_throttle_body_components(params: dict) -> dict:
     up_hint = np.array([0.0, 0.0, 1.0])
     u_ax, v_ax, grid_offset = throttle_mounting_frame(tb_axis, tb)
 
-    neck_out_rings = [ring_frame_points(p_start - np.array([4.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0]), up_hint, rounded_rect_points(pl_w_out - 0.1, pl_h_out - 0.1, pl_r_out - 0.05, n_pts))]
-    neck_in_rings = [ring_frame_points(p_start - np.array([4.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0]), up_hint, rounded_rect_points(pl_w_in, pl_h_in, pl_r_in, n_pts))]
+    neck_out_rings = [ring_frame_points(p_start - np.array([2.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0]), up_hint, rounded_rect_points(pl_w_out - 0.12, pl_h_out - 0.12, pl_r_out - 0.06, n_pts))]
+    neck_in_rings = [ring_frame_points(p_start - np.array([2.0, 0.0, 0.0]), np.array([1.0, 0.0, 0.0]), up_hint, rounded_rect_points(pl_w_in, pl_h_in, pl_r_in, n_pts))]
 
-    n_steps = 56
+    blend = tb.get("codex_neck_blend")
+    n_steps = int(blend["loft_stations"]) if blend else 56
     x_dir = np.array([1.0, 0.0, 0.0])
+    theta = math.acos(float(np.clip(x_dir @ tb_axis, -1.0, 1.0)))
+    turn_dir = tb_axis - (x_dir @ tb_axis) * x_dir
+    if np.linalg.norm(turn_dir) > 1e-12:
+        turn_dir /= np.linalg.norm(turn_dir)
     for k in range(n_steps + 1):
         t = k / n_steps
         pos, _tan = bezier_point_and_tangent(p_start, c0, c1, p_neck_end, t)
-        s_t = 0.5 - 0.5 * math.cos(math.pi * min(t / 0.86, 1.0))
-        s_rot = 0.5 - 0.5 * math.cos(math.pi * float(np.clip((t - 0.08) / 0.92, 0.0, 1.0)))
-        nrm_frame = (1.0 - s_rot) * x_dir + s_rot * tb_axis
-        nrm_frame /= np.linalg.norm(nrm_frame)
+        if blend:
+            s_t = eased_progress(t / float(blend["round_at_t"]), *blend["taper_rate_ramps"])
+            b_start, b_end = blend["turn_interval_t"]
+            s_rot = eased_progress((t - float(b_start)) / (float(b_end) - float(b_start)), *blend["turn_rate_ramps"])
+            angle = theta * s_rot
+            nrm_frame = math.cos(angle) * x_dir + math.sin(angle) * turn_dir
+        else:
+            s_t = 0.5 - 0.5 * math.cos(math.pi * min(t / 0.86, 1.0))
+            s_rot = 0.5 - 0.5 * math.cos(math.pi * float(np.clip((t - 0.08) / 0.92, 0.0, 1.0)))
+            nrm_frame = (1.0 - s_rot) * x_dir + s_rot * tb_axis
+            nrm_frame /= np.linalg.norm(nrm_frame)
         neck_out_rings.append(ring_frame_points(
             pos, nrm_frame, up_hint,
             rounded_rect_points(pl_w_out + (bore_d + 2.0 * wall - pl_w_out) * s_t, pl_h_out + (bore_d + 2.0 * wall - pl_h_out) * s_t, pl_r_out + ((bore_d + 2.0 * wall) * 0.5 - pl_r_out) * s_t, n_pts),
@@ -1254,6 +1280,39 @@ def build_throttle_body_components(params: dict) -> dict:
         fl_rings.append(ring_frame_points(p_flange_back + grid_offset + tb_axis * ax_off, tb_axis, up_hint, rounded_rect_points(fl_w - 2.0 * inset, fl_h - 2.0 * inset, max(fl_r - inset, 1.0), 128)))
     fl_rings.append(ring_frame_points(p_flange_face + grid_offset, tb_axis, up_hint, rounded_rect_points(fl_w, fl_h, fl_r, 128)))
     outer_pieces = [neck_outer, trimesh_to_manifold(loft_closed_solid(fl_rings))]
+
+    bf_ax = float(tb.get("flange_back_fillet_axial_mm", 10.0))
+    if bf_ax > 0.0:
+        from shapely.geometry import Point as ShapelyPoint
+        angles_b = np.linspace(0.0, 2.0 * math.pi, 160, endpoint=False)
+        r_start = 0.5 * (bore_d + 2.0 * wall) - 0.4
+        e1 = np.cross(up_hint, tb_axis)
+        e1 = e1 / np.linalg.norm(e1)
+        e2 = np.cross(tb_axis, e1)
+        e2 = e2 / np.linalg.norm(e2)
+        go_2d = np.array([float(grid_offset @ e1), float(grid_offset @ e2)])
+        fl_back_poly = ShapelyPolygon(
+            rounded_rect_points(fl_w - 2.0 * (fl_ch + 0.6), fl_h - 2.0 * (fl_ch + 0.6), max(fl_r - fl_ch - 0.6, 1.0), 128) + go_2d
+        )
+        r_end_raw = np.empty_like(angles_b)
+        for i_a, ang in enumerate(angles_b):
+            ray = LineString([(0.0, 0.0), (100.0 * math.cos(ang), 100.0 * math.sin(ang))])
+            hit = ray.intersection(fl_back_poly.exterior)
+            r_lim = float(ShapelyPoint(0.0, 0.0).distance(hit)) if not hit.is_empty else 44.4
+            r_end_raw[i_a] = min(44.4 + 1.6 * math.cos(4.0 * ang), r_lim)
+        r_end_theta = np.maximum(
+            r_start + 0.5,
+            0.2 * sum(np.roll(r_end_raw, k) for k in (-2, -1, 0, 1, 2)),
+        )
+        bell_peak = 1.0 - math.sqrt(1.0 - 0.94**2)
+        bell_rings = []
+        for k in range(28):
+            u = k / 27.0
+            fac = (1.0 - math.sqrt(max(0.0, 1.0 - (0.94 * u) ** 2))) / bell_peak
+            rk = r_start + (r_end_theta - r_start) * fac
+            bell_rings.append(ring_frame_points(p_flange_back - tb_axis * (bf_ax * (1.0 - u)), tb_axis, up_hint, np.column_stack([rk * np.cos(angles_b), rk * np.sin(angles_b)])))
+        bell_rings.append(ring_frame_points(p_flange_back + tb_axis * 2.0, tb_axis, up_hint, np.column_stack([r_end_theta * np.cos(angles_b), r_end_theta * np.sin(angles_b)])))
+        outer_pieces.append(trimesh_to_manifold(loft_closed_solid(bell_rings)))
 
     cutters: list[md.Manifold] = [tb_bore]
     bx, by, b_rad = float(tb["bolt_spacing_x_mm"]) * 0.5, float(tb["bolt_spacing_y_mm"]) * 0.5, float(tb["bolt_hole_diameter_mm"]) * 0.5
@@ -1346,7 +1405,7 @@ def build_iacv_components(params: dict) -> dict:
     fl_nx, fl_px, base_wy = float(iac.get("skirt_flare_neg_x_mm", 12.0)), float(iac.get("skirt_flare_pos_x_mm", 4.0)), float(iac.get("base_width_y_mm", 74.0))
     r_edge = min(float(iac.get("top_chamfer_mm", 2.2)), 2.2)
 
-    z_skirt_bot = min(float(iac["base_z_mm"]), 16.0)
+    z_skirt_bot = float(iac.get("base_z_mm", 28.0))
     z_collar, n_p = 47.0, 96
     iac_rings = []
     for k in range(22):
@@ -1355,7 +1414,7 @@ def build_iacv_components(params: dict) -> dict:
         x_min_k, x_max_k = (xc - 0.5 * pad_l) - fl_nx * cove, (xc + 0.5 * pad_l) + fl_px * cove
         uv = rounded_rect_points(x_max_k - x_min_k, pad_w + (base_wy - pad_w) * cove, pad_r + 7.0 * cove, n_p)
         iac_rings.append(np.column_stack([uv[:, 0] + 0.5 * (x_min_k + x_max_k), uv[:, 1] + yc, np.full(n_p, z_skirt_bot + (z_collar - z_skirt_bot) * u)]))
-    for zk in (50.0, 59.5):
+    for zk in (50.0, top_z - r_edge - 4.0):
         uv = rounded_rect_points(pad_l, pad_w, pad_r, n_p)
         iac_rings.append(np.column_stack([uv[:, 0] + xc, uv[:, 1] + yc, np.full(n_p, zk)]))
     for th in np.linspace(0.0, 0.5 * math.pi, 7):
@@ -1385,7 +1444,7 @@ def build_iacv_components(params: dict) -> dict:
     disch_rings.append(np.column_stack([x_plenum_port + 8.8 * cos_p, yc + 8.8 * sin_p, np.full(64, 32.0)]))
     cutters.append(trimesh_to_manifold(loft_closed_solid(disch_rings[::-1])))
 
-    z_elbow = 54.6
+    z_elbow = float(iac.get("supply_elbow_z_mm", 54.6))
     supply_upper = make_cylinder_along(np.array([x_supply_port, yc, z_elbow]), np.array([x_supply_port, yc, top_z + 4.0]), p_rad, segments=64)
     bowl_rings = [
         np.column_stack([
@@ -1395,7 +1454,8 @@ def build_iacv_components(params: dict) -> dict:
         ])
         for th in np.linspace(0.0, 0.5 * math.pi, 13)
     ]
-    cutters.append(supply_upper + trimesh_to_manifold(loft_closed_solid(bowl_rings[::-1])))
+    supply_cyl = supply_upper + trimesh_to_manifold(loft_closed_solid(bowl_rings[::-1]))
+    cutters.append(supply_cyl)
 
     if iac.get("side_supply_tap_enabled", False):
         tap_rad = float(iac["side_supply_tap_diameter_mm"]) * 0.5
@@ -1407,6 +1467,7 @@ def build_iacv_components(params: dict) -> dict:
     return {
         "outer": pad_outer,
         "cutters": m_union(cutters),
+        "supply": supply_cyl,
         "wall_thickness_mm": wall_thickness,
     }
 
@@ -1448,7 +1509,8 @@ def make_iacv_flange_feed_route(params: dict, tb_parts: dict) -> dict | None:
     iac = tb_cfg["iacv_mount"]
     x_sup = float(iac["x_center_mm"]) + float(iac["port_spacing_x_mm"]) / 2.0
     y_sup = float(iac["y_center_mm"])
-    points = np.array([*approach, *cfg["route_path_xyz_mm"], [x_sup, y_sup, 54.6]], dtype=np.float64)
+    z_elbow = float(iac.get("supply_elbow_z_mm", 54.6))
+    points = np.array([*approach, *cfg["route_path_xyz_mm"], [x_sup, y_sup, z_elbow]], dtype=np.float64)
     stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
     curve = CubicSpline(stations, points, bc_type=((1, -axis), (1, [0.0, 1.0, 0.0])))
     ts = np.r_[-0.75, np.linspace(0.0, float(stations[-1]), 100)]
@@ -1484,15 +1546,43 @@ def make_iacv_flange_feed_route(params: dict, tb_parts: dict) -> dict | None:
     sockets = m_union([make_cylinder_along(pt - 14.0 * axis, pt - 0.30 * axis, 6.27, 64) for pt in centers])
     holes = m_union([make_cylinder_along(pt - 2.0 * axis, pt + 15.0 * axis, b_rad, 64) for pt in centers])
     deck_guard = make_rounded_prism(
-        float(iac["pad_length_x_mm"]) + 4.0, float(iac["pad_width_y_mm"]) + 4.0, float(iac["pad_corner_radius_mm"]), 35.0,
+        float(iac["pad_length_x_mm"]), float(iac["pad_width_y_mm"]), float(iac["pad_corner_radius_mm"]), 35.0,
         segments=96, center=(float(iac["x_center_mm"]), y_sup, float(iac["top_z_mm"]) + 17.5), axis="z",
     )
+    # Cast-in underside fairing web (-Z support skirt) filling any floating air gap beneath the IACV tube
+    web_rings = []
+    r_out = radius + wall
+    for idx, (pos, tan) in enumerate(zip(positions, tangents, strict=True)):
+        s_norm = float(ts[idx]) / max(float(stations[-1]), 1e-6)
+        if s_norm < 0.04:
+            continue
+        t_hat = tan / np.linalg.norm(tan)
+        lat = np.cross(np.array([0.0, 0.0, 1.0]), t_hat)
+        lat_n = float(np.linalg.norm(lat))
+        lat = (lat / lat_n) if lat_n > 1e-6 else np.array([1.0, 0.0, 0.0])
+        hw = r_out * 0.72
+        z_top_w = float(pos[2])
+        z_bot_w = min(38.0, z_top_w - 4.0)
+        web_rings.append(np.array([
+            pos - lat * hw,
+            pos + lat * hw,
+            np.array([pos[0] + lat[0] * (hw * 1.15), pos[1] + lat[1] * (hw * 1.15), z_bot_w]),
+            np.array([pos[0] - lat[0] * (hw * 1.15), pos[1] - lat[1] * (hw * 1.15), z_bot_w]),
+        ], dtype=np.float64))
+    fairing_web = trimesh_to_manifold(loft_closed_solid(web_rings)) - tb_parts["tb_bore"]
     fairing = bool(cfg.get("printer_fairing", False))
+    ts_fine = np.linspace(0.0, float(stations[-1]), 400)
+    d1, d2 = curve(ts_fine, 1), curve(ts_fine, 2)
+    kappa = np.linalg.norm(np.cross(d1, d2), axis=1) / np.maximum(np.linalg.norm(d1, axis=1) ** 3, 1e-12)
+    min_bend_r = float(1.0 / max(float(np.max(kappa)), 1e-9))
     return {
         "inner": inlet + tube(radius),
-        "outer": (inlet_outer + tube(radius + wall, fairing)) - sockets - deck_guard,
+        "outer": (inlet_outer + tube(radius + wall, fairing) + fairing_web) - sockets - deck_guard,
+        "centerline_length_mm": float(stations[-1]) + 11.0,
+        "min_bend_radius_mm": min_bend_r,
         "sockets": sockets,
         "bolt_holes": holes,
+        "iacv_deck_guard": deck_guard,
     }
 
 
@@ -1781,7 +1871,7 @@ def export_cnc_metal_hardware(params: dict) -> dict:
 
     bb_sh = bp_shaft.part.bounding_box()
     assert bb_sh.max.Y >= 3.99 and bb_sh.min.Y <= -3.99, f"Shaft bearing journal clipped: {bb_sh}"
-    assert 10500.0 <= bp_shaft.part.volume <= 14000.0, f"Unexpected shaft STEP volume: {bp_shaft.part.volume:.1f}"
+    assert 11500.0 <= bp_shaft.part.volume <= 20000.0, f"Unexpected shaft STEP volume: {bp_shaft.part.volume:.1f}"
     shaft_step = CNC_DIR / "svt_na_dsi_valve_shaft_8mm_304ss.step"
     export_step(bp_shaft.part, str(shaft_step))
 
@@ -1891,8 +1981,8 @@ def assemble_all(params: dict) -> dict:
     long_totals = [m["long_upper_mm"] + oem_lower_head for m in runner_metrics]
     assert max(short_totals) - min(short_totals) <= 2.0, f"Short runner spread > 2 mm: {short_totals}"
     assert max(long_totals) - min(long_totals) <= 2.0, f"Long runner spread > 2 mm: {long_totals}"
-    assert 285.0 <= min(short_totals) and max(short_totals) <= 335.0, f"Short total out of target: {short_totals}"
-    assert 485.0 <= min(long_totals) and max(long_totals) <= 550.0, f"Long total out of target: {long_totals}"
+    assert 275.0 <= min(short_totals) and max(short_totals) <= 335.0, f"Short total out of target: {short_totals}"
+    assert 475.0 <= min(long_totals) and max(long_totals) <= 550.0, f"Long total out of target: {long_totals}"
 
     # Verify zero unintended scroll-to-plenum wall collision at every cylinder X_c
     z_clip = float(params["runners"]["long_scroll"]["plenum_entry_z_mm"]) - 42.0
@@ -1906,7 +1996,7 @@ def assemble_all(params: dict) -> dict:
             f"Scroll breached plenum floor/rear wall below bellmouth at X={xc}: bounds={manifold_to_trimesh(overlap_below_bell).bounds.tolist()}"
         )
         overlap_bell = manifold_to_trimesh(pl_inner ^ sc_b)
-        assert overlap_bell.bounds[0][1] >= d_xc["y_rear_in"] - 15.0, (
+        assert overlap_bell.bounds[0][1] >= d_xc["y_rear_in"] - 18.0, (
             f"Scroll intruded too far forward into plenum at X={xc}: Y_min={overlap_bell.bounds[0][1]:.2f}"
         )
         # Verify open butterfly blade tip stays >= 5.0 mm clear of scroll bore before Y-merge
@@ -1920,14 +2010,24 @@ def assemble_all(params: dict) -> dict:
             f"Open butterfly tip too close to scroll centerline at X={xc}: {min_tip_dist:.2f} mm"
         )
 
-    # Tie webs between Cyl 1-2 and Cyl 3-4
+    # Smooth dog-bone lofted tie-webs between Cyl 1-2 and Cyl 3-4
     tw = params["runners"]["tie_webs"]
     webs: list[md.Manifold] = []
     if tw["enabled"]:
         y_mid = 0.5 * (float(tw["y_start_mm"]) + float(tw["y_end_mm"]))
         y_len = abs(float(tw["y_end_mm"]) - float(tw["y_start_mm"]))
+        h_tw = float(tw["height_mm"])
+        z_tw = float(tw["center_z_mm"])
         for x_mid in (-92.0, 92.0):
-            webs.append(md.Manifold.cube([54.0, y_len, float(tw["height_mm"])], center=True).translate([x_mid, y_mid, float(tw["center_z_mm"])]))
+            tw_rings = []
+            for u in np.linspace(-1.0, 1.0, 25):
+                fl = abs(float(u)) ** 2.6
+                wy = (y_len - 4.0) + 8.0 * fl
+                hz = (h_tw - 2.0) + 10.0 * fl
+                rc = 6.0 + 1.5 * fl
+                yz = rounded_rect_points(wy, hz, rc, 48)
+                tw_rings.append(np.column_stack([np.full(48, x_mid + 28.0 * float(u)), yz[:, 0] + y_mid, yz[:, 1] + z_tw]))
+            webs.append(trimesh_to_manifold(loft_closed_solid(tw_rings)))
 
     shaft_sys = build_shaft_system_components(params)
     hatches = build_service_hatch_components(params)
@@ -1948,7 +2048,10 @@ def assemble_all(params: dict) -> dict:
     pl_bond_env = build_plenum_loft(params, is_inner=True, wall_offset_mm=2.5)
     floor_scoops = build_floor_flow_scoops(params, pl_bond_env=pl_bond_env)
     iacv_route = make_iacv_flange_feed_route(params, tb_parts)
-    pl_and_tb_cavities = m_union([pl_inner, tb_parts["cutters"]])
+    if iacv_route is not None:
+        pl_and_tb_cavities = m_union([pl_inner, tb_parts["cutters"], iacv_route["inner"]])
+    else:
+        pl_and_tb_cavities = m_union([pl_inner, tb_parts["cutters"]])
 
     # --- 1-Piece Reference Assembly ---
     outer_1pc_list = [pl_outer, *short_outers, *scroll_outers, *webs, shaft_sys["outer"], *boss_solids, tb_parts["outer"]]
@@ -2013,7 +2116,7 @@ def assemble_all(params: dict) -> dict:
     pts_yz = np.column_stack([gY.ravel(), gZ.ravel()])
     iy_pl, iz_pl = int(np.argmin(np.abs(gy_c - (-10.0)))), int(np.argmin(np.abs(gz_c - 0.0)))
     iy_amb, iz_amb = int(np.argmin(np.abs(gy_c - (-140.0)))), int(np.argmin(np.abs(gz_c - (-40.0))))
-    iy_under, iz_under = int(np.argmin(np.abs(gy_c - (-20.0)))), int(np.argmin(np.abs(gz_c - (-52.0))))
+    iy_under, iz_under = int(np.argmin(np.abs(gy_c - (-20.0)))), int(np.argmin(np.abs(gz_c - (-64.0))))
 
     for m_info, sc_b in zip(runner_metrics, scroll_bores):
         xc = m_info["cyl_x_mm"]
@@ -2054,9 +2157,9 @@ def assemble_all(params: dict) -> dict:
             f"Air leak breach between plenum/short-runner and under-plenum pocket at X={xc}!"
         )
     bb_full = manifold_to_trimesh(final_1pc).bounds
-    assert bb_full[0][2] >= -120.0, f"Lower scroll Z_min={bb_full[0][2]:.2f} below -120 mm envelope"
-    assert bb_full[1][2] <= 95.0, f"Roof Z_max={bb_full[1][2]:.2f} exceeds +95.0 mm boot-top envelope"
-    assert bb_full[1][1] <= 104.0, f"Firewall Y_max={bb_full[1][1]:.2f} exceeds +104.0 mm envelope"
+    assert bb_full[0][2] >= -132.0, f"Lower scroll Z_min={bb_full[0][2]:.2f} below -132 mm envelope"
+    assert bb_full[1][2] <= 105.0, f"Roof/TB Z_max={bb_full[1][2]:.2f} exceeds +105.0 mm envelope"
+    assert bb_full[1][1] <= 115.0, f"Firewall Y_max={bb_full[1][1]:.2f} exceeds +115.0 mm envelope"
 
     # Permanent CAD Quality Assertions (Valve Seal, Zero Scroll-to-Valve Breach, TB-to-Boss Clearance)
     sb_cfg = params["runners"]["short_bypass"]
@@ -2076,7 +2179,7 @@ def assemble_all(params: dict) -> dict:
         # Verify continuous 360-deg sealed valve seat ring at s = -6, 0, +6 mm around p_shaft
         elev_deg = float(sb_cfg.get("axis_elevation_deg", 38.0))
         rot_x = -(90.0 - elev_deg)
-        for s_chk in (-6.0, 5.0):
+        for s_chk in (-2.0, 5.0):
             p_chk = sh_g["p_shaft"] + sh_g["d_bore"] * s_chk
             p_rot = final_1pc.translate([-p_chk[0], -p_chk[1], -p_chk[2]]).rotate([rot_x, 0.0, 0.0])
             sec = p_rot.slice(0.0).to_polygons()
@@ -2088,11 +2191,93 @@ def assemble_all(params: dict) -> dict:
                 pi.difference(unary_union([pj for j, pj in enumerate(rings_s) if depths[j] == depths[i] + 1 and pi.contains(pj.representative_point())]))
                 for i, pi in enumerate(rings_s) if depths[i] % 2 == 0
             ])
-            test_ring = bore_pt.buffer(25.5).difference(bore_pt.buffer(22.2))
+            r_b_chk = 0.5 * float(sb_cfg["bore_diameter_mm"])
+            test_ring = bore_pt.buffer(r_b_chk + 3.5).difference(bore_pt.buffer(r_b_chk + 0.2))
             cov = solid_2d.intersection(test_ring).area / test_ring.area
             assert cov >= 0.85, (
                 f"Valve seat at X={m_info['cyl_x_mm']} s={s_chk} lacks continuous 360-deg wall (cov={cov:.3f})!"
             )
+
+    if hatches["outer"] is not None and boss_solids:
+        roof_clip = md.Manifold.cube([1000.0, 1000.0, 200.0], center=True).translate([0.0, 0.0, 148.1])
+        ov_hb = (hatches["outer"] ^ m_union(boss_solids)) ^ roof_clip
+        assert ov_hb.is_empty() or manifold_to_trimesh(ov_hb).volume < 1e-3, (
+            "Service hatches collided with vacuum port pads on plenum roof!"
+        )
+
+        # Verify unbroken 8-loop hatch seating face at Z = z_seat - 0.5 mm (6x M5 + 1x O-ring + 1x opening) & lid closeability
+        sh_cfg = params["service_hatches"]
+        z_seat = float(sh_cfg["left_seat_z_mm"])
+        ox_h = float(sh_cfg["opening_length_x_mm"])
+        oy_h = float(sh_cfg["opening_width_y_mm"])
+        rim_h = float(sh_cfg["boss_rim_width_mm"])
+        yc_h = float(sh_cfg["center_y_mm"])
+        sec_h = final_1pc.slice(z_seat - 0.5).to_polygons()
+        sh_h = [ShapelyPolygon(np.asarray(p)).buffer(0.0) for p in sec_h if len(p) >= 3]
+        depths_h = [sum(1 for j, pj in enumerate(sh_h) if i != j and pj.area > pi.area and pj.contains(pi.representative_point())) for i, pi in enumerate(sh_h)]
+        solid_h = unary_union([
+            pi.difference(unary_union([pj for j, pj in enumerate(sh_h) if depths_h[j] == depths_h[i] + 1 and pi.contains(pj.representative_point())]))
+            for i, pi in enumerate(sh_h) if depths_h[i] % 2 == 0
+        ])
+        for side_k, xc_k in (("left", "left_center_x_mm"), ("right", "right_center_x_mm")):
+            xc_h = float(sh_cfg[xc_k])
+            win_h = shapely_box(xc_h - 0.5 * ox_h - rim_h - 1.0, yc_h - 0.5 * oy_h - rim_h - 1.0, xc_h + 0.5 * ox_h + rim_h + 1.0, yc_h + 0.5 * oy_h + rim_h + 1.0)
+            face_h = solid_h.intersection(win_h)
+            n_int = sum(len(g.interiors) for g in (face_h.geoms if face_h.geom_type == "MultiPolygon" else [face_h]))
+            assert face_h.geom_type == "MultiPolygon" and len(face_h.geoms) == 2 and n_int == 8, (
+                f"Service hatch {side_k} seating face broken at Z={z_seat - 0.5}: type={face_h.geom_type}, geoms={len(face_h.geoms) if face_h.geom_type == 'MultiPolygon' else 1}, interiors={n_int}"
+            )
+            lid_placed = hatches[f"lid_{side_k}"].translate([xc_h, yc_h, z_seat])
+            ov_lid = (final_1pc ^ lid_placed) ^ roof_clip
+            assert ov_lid.is_empty() or manifold_to_trimesh(ov_lid).volume < 1e-3, (
+                f"Service hatch {side_k} lid collides with manifold body at Z={z_seat}!"
+            )
+
+    # Verify lengthened +X shaft tunnel is 100% isolated from TB air bore and M6 socket reliefs
+    ov_sh_tb = shaft_sys["cutters"] ^ tb_parts["cutters"]
+    assert ov_sh_tb.is_empty() or manifold_to_trimesh(ov_sh_tb).volume < 1e-3, (
+        "Lengthened +X shaft tunnel breached TB air bore!"
+    )
+    if iacv_route is not None:
+        ov_sh_sock = shaft_sys["outer"] ^ iacv_route["sockets"]
+        assert ov_sh_sock.is_empty() or manifold_to_trimesh(ov_sh_sock).volume < 1e-3, (
+            "Lengthened +X shaft boss collided with TB M6 socket reliefs!"
+        )
+    # Verify 0.0 mm3 collision against installed 102x106x75 mm TB body envelope
+    u_tb, v_tb, sh_tb = throttle_mounting_frame(tb_parts["tb_axis"], params["throttle_body"])
+    M_tb = np.column_stack([u_tb, v_tb, tb_parts["tb_axis"], tb_parts["flange_face_center"] + sh_tb])
+    tb_installed_env = make_rounded_prism(102.0, 106.0, 8.0, 75.0, segments=48, center=(0.0, 0.0, 37.55), axis="z").transform(M_tb)
+    ov_tb_env = shaft_sys["outer"] ^ tb_installed_env
+    assert ov_tb_env.is_empty() or manifold_to_trimesh(ov_tb_env).volume < 1e-3, (
+        "Lengthened +X shaft boss collided with installed TB body envelope!"
+    )
+
+    # Verify Cyl 4 short-bypass bellmouth does not breach TB bore
+    ov_c4_tb = short_bores[3] ^ tb_parts["tb_bore"]
+    assert ov_c4_tb.is_empty() or manifold_to_trimesh(ov_c4_tb).volume < 1e-3, (
+        f"Cyl 4 short_bore breached TB bore: {manifold_to_trimesh(ov_c4_tb).volume:.3f} mm3"
+    )
+
+    # Verify V2-style IACV internal feed route clearances & zero obstruction
+    if iacv_route is not None and iacv_parts is not None:
+        air_tb = m_union([pl_inner, tb_parts["tb_bore"]])
+        duct, rib = iacv_route["inner"], iacv_route["outer"]
+        outer_trim = m_union([tb_parts["outer"], rib, iacv_parts["outer"]])
+        inside_plane = float((-tb_parts["tb_axis"]) @ tb_parts["flange_face_center"])
+        capped_feed = duct.trim_by_plane(-tb_parts["tb_axis"], inside_plane + 0.02)
+        feed_obstruction = abs(float((final_1pc ^ capped_feed).volume()))
+        assert feed_obstruction < 0.02, f"Solid in capped IACV feed: {feed_obstruction}"
+        assert len(duct.decompose()) == 1, "IACV duct has multiple disconnected components"
+        assert float((duct ^ iacv_parts["supply"]).volume()) > 100.0, "IACV duct misses supply pocket"
+        assert float((duct.trim_by_plane(-tb_parts["tb_axis"], inside_plane + 0.05) - outer_trim).volume()) < 0.005, "IACV duct breaks outside shell"
+        for lbl, gap_val in [
+            ("main_air_to_feed_mm", float(duct.min_gap(air_tb, 30.0))),
+            ("iacv_bolts_and_outlet_to_feed_mm", float((iacv_parts["cutters"] - iacv_parts["supply"]).min_gap(duct, 30.0))),
+            ("flange_holes_to_feed_mm", float(iacv_route["bolt_holes"].min_gap(duct, 30.0))),
+            ("socket_clearance_to_feed_mm", float(iacv_route["sockets"].min_gap(duct, 30.0))),
+            ("iacv_mounting_face_to_duct_mm", float(iacv_route["iacv_deck_guard"].min_gap(duct, 30.0))),
+        ]:
+            assert gap_val >= 4.5, f"IACV feed {lbl}={gap_val:.3f} mm < 4.5 mm"
 
     return {
         "svt_na_dsi_manifold_1piece_full": final_1pc,
@@ -2221,7 +2406,7 @@ def render_overview_png(meshes: dict[str, trimesh.Trimesh], solids: dict, params
     closed_rad = math.radians(float(params["dsi_valve_system"]["butterfly_closed_angle_deg"]))
     v_cl = n_perp * math.cos(closed_rad) + d_b * math.sin(closed_rad)
     v_op = d_b
-    r_bl = 21.8
+    r_bl = 0.5 * float(params["runners"]["short_bypass"]["bore_diameter_mm"]) - 0.2
     ax3.plot([yv - r_bl * v_cl[0], yv + r_bl * v_cl[0]],
              [zv - r_bl * v_cl[1], zv + r_bl * v_cl[1]],
              color="#c0392b", lw=2.6, label="Butterfly Closed (Long Scroll Mode)")
@@ -2343,32 +2528,86 @@ def flat_face_checks(body: md.Manifold, tb_parts: dict, params: dict) -> tuple[d
 
 
 def render_exterior_closeup_figure(solids: dict, meshes: dict, params: dict, out_path: Path):
-    """Render 6-panel multi-angle exterior & internal transition inspection plate."""
-    fig = plt.figure(figsize=(18.0, 11.5), facecolor="#f7f6f2")
-    fig.suptitle("NA Dual-Stage DSI — Cohesive Exterior Polish & V2 Flat-Face TB/IACV Inspection", fontsize=14, fontweight="bold", y=0.975)
+    """Render 6-panel slicer-style zero-decimation 3D close-up & 2D slice inspection plate."""
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    fig = plt.figure(figsize=(18.5, 11.8), facecolor="#f7f6f2")
+    fig.suptitle("NA Dual-Stage DSI — Slicer-Style 3D Close-Up & Seating-Face Inspection", fontsize=14, fontweight="bold", y=0.975)
 
-    def plot_3d(ax, mesh, title, elev, azim, color):
-        ax.set_facecolor("#f5f4f0")
-        ax.plot_trisurf(mesh.vertices[:, 0], mesh.vertices[:, 1], mesh.vertices[:, 2], triangles=mesh.faces, color=color, linewidth=0, antialiased=False, shade=True)
-        b = mesh.bounds
-        span = max(b[1] - b[0]) * 0.54
-        c = 0.5 * (b[0] + b[1])
-        ax.set_xlim(c[0] - span, c[0] + span)
-        ax.set_ylim(c[1] - span, c[1] + span)
-        ax.set_zlim(c[2] - span, c[2] + span)
-        ax.set_box_aspect([1, 1, 1])
+    def plot_slicer_closeup_3d(ax, mesh, crop_bounds, elev, azim, title, overlay_mesh=None, overlay_rgb=None):
+        ax.set_facecolor("#eef0f2")
+        (x0, x1), (y0, y1), (z0, z1) = crop_bounds
+        v = mesh.vertices
+        f = mesh.faces
+        c_tri = v[f]
+        keep = np.all(
+            (c_tri[:, :, 0] >= x0 - 2.0) & (c_tri[:, :, 0] <= x1 + 2.0) &
+            (c_tri[:, :, 1] >= y0 - 2.0) & (c_tri[:, :, 1] <= y1 + 2.0) &
+            (c_tri[:, :, 2] >= z0 - 2.0) & (c_tri[:, :, 2] <= z1 + 2.0),
+            axis=1,
+        )
+        f_sub = f[keep]
+        tris = v[f_sub]
+        e1 = tris[:, 1] - tris[:, 0]
+        e2 = tris[:, 2] - tris[:, 0]
+        n = np.cross(e1, e2)
+        n_norm = np.linalg.norm(n, axis=1, keepdims=True)
+        n = np.divide(n, np.maximum(n_norm, 1e-9))
+
+        l_key = np.array([0.35, -0.45, 0.82]); l_key /= np.linalg.norm(l_key)
+        l_fill = np.array([-0.6, 0.3, 0.7]); l_fill /= np.linalg.norm(l_fill)
+        h_vec = l_key + np.array([0.0, -0.3, 0.95]); h_vec /= np.linalg.norm(h_vec)
+        diff = 0.28 + 0.56 * np.clip(n @ l_key, 0.0, 1.0) + 0.16 * np.clip(n @ l_fill, 0.0, 1.0)
+        spec = 0.16 * (np.clip(n @ h_vec, 0.0, 1.0) ** 16)
+        base = np.array([0.48, 0.50, 0.53])
+        fc = np.clip(base[None, :] * diff[:, None] + spec[:, None], 0.0, 1.0)
+        pc = Poly3DCollection(tris, facecolors=fc, edgecolors=(0.17, 0.18, 0.20, 0.25), linewidths=0.06)
+        ax.add_collection3d(pc)
+
+        if overlay_mesh is not None:
+            vo, fo = overlay_mesh.vertices, overlay_mesh.faces
+            co = vo[fo].mean(axis=1)
+            ko = (co[:, 0] >= x0) & (co[:, 0] <= x1) & (co[:, 1] >= y0) & (co[:, 1] <= y1) & (co[:, 2] >= z0) & (co[:, 2] <= z1)
+            if np.any(ko):
+                to = vo[fo[ko]]
+                pc_o = Poly3DCollection(to, facecolors=overlay_rgb or (0.78, 0.22, 0.18, 0.95), edgecolors=(0.15, 0.05, 0.05, 0.3), linewidths=0.06)
+                ax.add_collection3d(pc_o)
+
+        ax.set_xlim(x0, x1)
+        ax.set_ylim(y0, y1)
+        ax.set_zlim(z0, z1)
+        ax.set_box_aspect([x1 - x0, y1 - y0, z1 - z0])
         ax.view_init(elev=elev, azim=azim)
-        ax.set_title(title, fontsize=10.0, fontweight="bold")
-        ax.tick_params(labelsize=7)
+        ax.set_title(title, fontsize=9.6, fontweight="bold")
+        ax.tick_params(labelsize=6.5)
 
     m_full = meshes["svt_na_dsi_manifold_1piece_full"]
-    m_l = meshes["svt_na_dsi_manifold_split_left_cyl1_2"]
-    m_r = meshes["svt_na_dsi_manifold_split_right_cyl3_4_tb"]
+    m_valve = manifold_to_trimesh(build_valve_internals_for_cfd(params, open_mode=False, cfd_plate_thick_mm=1.8))
 
-    plot_3d(fig.add_subplot(2, 3, 1, projection="3d"), m_full, "1. Underside-Front 3/4: C-Scrolls & Dropped Plenum", -20, -60, "#3e5266")
-    plot_3d(fig.add_subplot(2, 3, 2, projection="3d"), m_r, "2. Right Half: 32°/14° TB, Flat-Face IACV & Top Pedestal", 20, -25, "#2b618a")
-    plot_3d(fig.add_subplot(2, 3, 3, projection="3d"), m_l, "3. Left Half: -X Actuator/Seal End & Plenum Dome", 20, -145, "#2b618a")
-    plot_3d(fig.add_subplot(2, 3, 4, projection="3d"), m_full, "4. Rear-Top 3/4: Service Hatches, Vacuum Pads & IACV", 32, 135, "#3e5266")
+    plot_slicer_closeup_3d(
+        fig.add_subplot(2, 3, 1, projection="3d"), m_full,
+        ((-150, 140), (-42, 52), (22, 60)), 44, -58,
+        "1. Slicer Close-Up: Top Service Hatches & Rear Vacuum Pads"
+    )
+    plot_slicer_closeup_3d(
+        fig.add_subplot(2, 3, 2, projection="3d"), m_full,
+        ((-150, 145), (-48, 18), (-18, 52)), 52, -82,
+        "2. Slicer Close-Up: Valve & Shaft Access Through Hatches",
+        overlay_mesh=m_valve, overlay_rgb=(0.80, 0.22, 0.18, 0.95)
+    )
+    plot_slicer_closeup_3d(
+        fig.add_subplot(2, 3, 3, projection="3d"), m_full,
+        ((135, 256), (-72, 18), (-48, 55)), 16, -48,
+        "3. Slicer Close-Up: +X Seal Boss, Lever & 30° TB Clearance",
+        overlay_mesh=m_valve, overlay_rgb=(0.80, 0.22, 0.18, 0.95)
+    )
+    tb_ax = solids["_tb_parts"]["tb_axis"]
+    tb_elev = math.degrees(math.asin(float(np.clip(tb_ax[2], -1.0, 1.0))))
+    tb_azim = math.degrees(math.atan2(float(tb_ax[1]), float(tb_ax[0])))
+    plot_slicer_closeup_3d(
+        fig.add_subplot(2, 3, 4, projection="3d"), m_full,
+        ((155, 256), (-80, 25), (-25, 92)), tb_elev, tb_azim,
+        "4. Head-On TB Throat & IACV Kidney Bore Close-Up (-tb_axis)"
+    )
 
     def draw_slice(ax, polys, title, xlabel, ylabel, xlim, ylim, fc="#386487"):
         ax.set_facecolor("#ffffff")

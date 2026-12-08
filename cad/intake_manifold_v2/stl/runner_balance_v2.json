@@ -1,0 +1,4258 @@
+{
+  "date": "2026-11-23",
+  "scope": "Current repaired split exports. Steady 3D WOT upper-manifold screening and lumped 720-degree comparison.",
+  "definitions": {
+    "spread": "100 × (highest runner flow − lowest runner flow) / mean runner flow",
+    "sampled_speed": "Outlet and section velocity normal to the Y-face, from the pressure-corrected face flux. Local statistics depend on grid and section.",
+    "rpm_flow_equivalent": "The steady inlet flow is scaled with RPM at fixed density. There are no valve events in the 3D runs.",
+    "lumped": "Shared plenum pressure dynamics and mean runner inertance with empirical cylinder loss coefficients and synthetic valve lift. K values are assumptions."
+  },
+  "source_sha256": {
+    "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+    "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+    "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+    "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+    "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+    "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+    "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+  },
+  "split_stl_check": {
+    "left_cyl1_2": {
+      "solid_volume_cm3": 616.7810698965543,
+      "native_component_volumes_mm3": [
+        616781.0697285583,
+        -8.205421586360013e-07
+      ],
+      "solid_in_capped_cavity_mm3": 0.00011057598930671121
+    },
+    "right_cyl3_4_tb": {
+      "solid_volume_cm3": 996.994065947486,
+      "native_component_volumes_mm3": [
+        996994.0650918749
+      ],
+      "solid_in_capped_cavity_mm3": 2935.5055799422767
+    }
+  },
+  "solid_overlap_location": {
+    "obstruction": {
+      "label": "combined",
+      "volume_mm3": 2935.5056904285166,
+      "bbox_xyzxyz": [
+        -189.481201171875,
+        -146.0,
+        -41.99941635131836,
+        241.9247547687059,
+        47.99938201904297,
+        89.25166320800781
+      ]
+    },
+    "major_components": [
+      {
+        "label": "component",
+        "volume_mm3": 2935.5011639133468,
+        "bbox_xyzxyz": [
+          0.0,
+          -46.860355377197266,
+          -40.36957550048828,
+          29.020978927612305,
+          46.1367073059082,
+          40.36957550048828
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.001561005787526639,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          -42.8402099609375,
+          23.645816802978516,
+          163.67831420898438,
+          27.711527565722427,
+          41.99890899658203
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.0002402585451015682,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          -47.941581122352446,
+          -17.55809783935547,
+          162.0,
+          -45.497772216796875,
+          -5.997749609213679
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.00023923437970292005,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          -42.880489349365234,
+          -32.4343415999555,
+          162.0,
+          -35.20736312866211,
+          -23.04651641845703
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.00020911320108485325,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          41.250648498535156,
+          17.557415008544922,
+          162.0,
+          45.49807357788086,
+          25.617494583129883
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.0001712969558722636,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          35.20736312866211,
+          25.62834630747517,
+          162.0,
+          41.243003534090796,
+          32.4343415999555
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.00016850625577942467,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          27.715259552001953,
+          32.454570986846605,
+          162.0,
+          35.18378511179958,
+          37.616939544677734
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.00016850461442425934,
+        "bbox_xyzxyz": [
+          156.71328735351562,
+          -35.18378511179958,
+          -37.61693965739739,
+          162.0,
+          -27.714324951171875,
+          -32.454570986846605
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.0001243599061941936,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          17.691421508789062,
+          -41.206966400146484,
+          163.67831420898438,
+          23.557985305786133,
+          -39.4979133605957
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 0.00010449737165529882,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          -45.482743359729234,
+          -23.04741096496582,
+          162.0,
+          -42.88026809692383,
+          -17.595783675906077
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 9.98173333703889e-05,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          -27.711527565722427,
+          -40.4690055847168,
+          162.0,
+          -20.673816680908203,
+          -37.61888348560088
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 7.140490629947047e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          46.867027282714844,
+          -13.205158704929543,
+          162.0,
+          47.70487588722926,
+          -8.719428062438965
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 7.048514267005158e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          42.88026809692383,
+          -23.04772186279297,
+          163.67831420898438,
+          44.299239896167684,
+          -20.3550968170166
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 6.968505853954814e-05,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          44.926700592041016,
+          -18.968910217285156,
+          163.67831420898438,
+          46.46910456502755,
+          -14.67396068572998
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 6.833645127912735e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          46.01219940185547,
+          11.73973612177218,
+          162.0,
+          47.20213898744429,
+          16.125792520868405
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 5.64042262562872e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          47.86336898803711,
+          -7.2059855461120605,
+          163.67831420898438,
+          47.99938201904297,
+          4.376148410055171
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 5.6220770939141716e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          47.86336898803711,
+          4.165706157684326,
+          162.0,
+          47.99880599975586,
+          7.205888271331787
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 5.434210933233099e-05,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          26.363936754268014,
+          -38.29491229187877,
+          162.0,
+          30.34868621826172,
+          -36.091339111328125
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 4.428999873498484e-05,
+        "bbox_xyzxyz": [
+          159.0349578857422,
+          33.987728118896484,
+          -33.4209098815918,
+          162.0,
+          36.32596206665039,
+          -31.401996612548828
+        ]
+      },
+      {
+        "label": "component",
+        "volume_mm3": 4.377898641116904e-05,
+        "bbox_xyzxyz": [
+          161.3566436767578,
+          41.250648498535156,
+          -25.6178035736084,
+          163.67831420898438,
+          42.3200680113769,
+          -23.971959954556574
+        ]
+      }
+    ],
+    "runner_intersections": [
+      {
+        "label": "runner 1",
+        "volume_mm3": 0.12126428628732637,
+        "bbox_xyzxyz": [
+          -164.02191332506345,
+          -146.0,
+          -12.193802400665271,
+          -112.13647937133544,
+          -19.979562332672522,
+          89.25166320800781
+        ]
+      },
+      {
+        "label": "runner 2",
+        "volume_mm3": 0.14139007838156034,
+        "bbox_xyzxyz": [
+          -72.38881479061133,
+          -146.0,
+          -13.078462133814579,
+          -19.313316345214844,
+          -28.94380689650904,
+          89.13652801513672
+        ]
+      },
+      {
+        "label": "runner 3",
+        "volume_mm3": 0.20743962707730143,
+        "bbox_xyzxyz": [
+          14.735895802084142,
+          -146.0,
+          -16.459390584167302,
+          74.1966842827402,
+          -32.880124234969394,
+          88.59654235839844
+        ]
+      },
+      {
+        "label": "runner 4",
+        "volume_mm3": 0.09198116906030633,
+        "bbox_xyzxyz": [
+          108.16943871219236,
+          -146.0,
+          -16.331498527388465,
+          167.38012979425648,
+          -34.310855865478516,
+          86.67141723632812
+        ]
+      }
+    ],
+    "tb_intersection": {
+      "label": "tb bore",
+      "volume_mm3": -0.04677728687382081,
+      "bbox_xyzxyz": [
+        162.0,
+        -66.15516727005698,
+        -41.99890899658203,
+        241.9247547687059,
+        47.99888924453852,
+        62.37274863131982
+      ]
+    },
+    "plenum_intersection": {
+      "label": "plenum",
+      "volume_mm3": 2935.5014025365113,
+      "bbox_xyzxyz": [
+        -189.481201171875,
+        -47.999637603759766,
+        -41.99941635131836,
+        166.0,
+        47.99938201904297,
+        41.99941635131836
+      ]
+    }
+  },
+  "domain": {
+    "wot_volume_cm3": 2941.39261115545,
+    "section_audit": {
+      "xs_mm": [
+        -172.0,
+        -167.86458333333334,
+        -163.72916666666666,
+        -159.59375,
+        -155.45833333333334,
+        -151.32291666666666,
+        -147.1875,
+        -143.05208333333334,
+        -138.91666666666666,
+        -134.78125,
+        -130.64583333333331,
+        -126.51041666666666,
+        -122.375,
+        -118.23958333333333,
+        -114.10416666666666,
+        -109.96875,
+        -105.83333333333333,
+        -101.69791666666666,
+        -97.5625,
+        -93.42708333333333,
+        -89.29166666666666,
+        -85.15625,
+        -81.02083333333333,
+        -76.88541666666666,
+        -72.75,
+        -68.61458333333333,
+        -64.47916666666666,
+        -60.343749999999986,
+        -56.20833333333333,
+        -52.07291666666666,
+        -47.937499999999986,
+        -43.802083333333314,
+        -39.66666666666666,
+        -35.53125,
+        -31.395833333333314,
+        -27.260416666666657,
+        -23.125,
+        -18.989583333333314,
+        -14.854166666666657,
+        -10.71875,
+        -6.583333333333314,
+        -2.447916666666657,
+        1.6875,
+        5.822916666666686,
+        9.958333333333343,
+        14.09375,
+        18.229166666666686,
+        22.364583333333343,
+        26.5,
+        30.635416666666686,
+        34.77083333333334,
+        38.90625000000003,
+        43.041666666666686,
+        47.17708333333334,
+        51.31250000000003,
+        55.447916666666686,
+        59.58333333333334,
+        63.71875000000003,
+        67.85416666666669,
+        71.98958333333334,
+        76.12500000000003,
+        80.26041666666669,
+        84.39583333333337,
+        88.53125,
+        92.66666666666669,
+        96.80208333333337,
+        100.9375,
+        105.07291666666669,
+        109.20833333333337,
+        113.34375,
+        117.47916666666669,
+        121.61458333333337,
+        125.75,
+        129.88541666666669,
+        134.02083333333337,
+        138.15625,
+        142.29166666666669,
+        146.42708333333337,
+        150.5625,
+        154.69791666666669,
+        158.83333333333337,
+        162.96875,
+        167.10416666666669,
+        171.23958333333337,
+        175.375,
+        179.51041666666669,
+        183.64583333333337,
+        187.78125,
+        191.91666666666669,
+        196.05208333333337,
+        200.1875,
+        204.32291666666669,
+        208.45833333333337,
+        212.59375,
+        216.72916666666669,
+        220.86458333333337,
+        225.0
+      ],
+      "area_fluid_mm2": [
+        3188.2,
+        3389.3,
+        3462.1,
+        4109.7,
+        6926.9,
+        8089.9,
+        8816.2,
+        9261.1,
+        9478.7,
+        9487.4,
+        9284.0,
+        8836.8,
+        8057.5,
+        6611.4,
+        4472.7,
+        4537.8,
+        4611.4,
+        4683.6,
+        4754.6,
+        4824.3,
+        4892.8,
+        4959.9,
+        5025.7,
+        5090.3,
+        5153.6,
+        5570.7,
+        8209.3,
+        9402.8,
+        10133.1,
+        10582.8,
+        10812.0,
+        10842.3,
+        10672.8,
+        10279.6,
+        9593.5,
+        8392.9,
+        5859.3,
+        5862.7,
+        5908.7,
+        5953.4,
+        5996.9,
+        6039.2,
+        6063.7,
+        6063.7,
+        6063.7,
+        6063.7,
+        6083.7,
+        6837.6,
+        9153.2,
+        10371.5,
+        11101.1,
+        11551.1,
+        11786.1,
+        11828.9,
+        11665.1,
+        11249.0,
+        10528.9,
+        9357.8,
+        6644.2,
+        5934.1,
+        5734.7,
+        5548.2,
+        5370.5,
+        5212.2,
+        5082.1,
+        4987.5,
+        4934.5,
+        4929.2,
+        4972.0,
+        5907.9,
+        7778.8,
+        9237.9,
+        10154.1,
+        10802.1,
+        11242.8,
+        11491.2,
+        11538.1,
+        11355.5,
+        10885.9,
+        9981.9,
+        7745.1,
+        6879.0,
+        6823.1,
+        6814.3,
+        6807.5,
+        6743.8,
+        6632.1,
+        6446.6,
+        6217.9,
+        5946.6,
+        5637.3,
+        5304.6,
+        4783.7,
+        4077.5,
+        3321.7,
+        2584.1,
+        1893.5
+      ],
+      "area_plenum_core_mm2": [
+        3188.2,
+        3389.3,
+        3462.0,
+        3552.6,
+        3642.0,
+        3730.0,
+        3816.8,
+        3902.1,
+        3986.1,
+        4068.9,
+        4150.3,
+        4230.5,
+        4309.2,
+        4386.7,
+        4462.9,
+        4537.8,
+        4611.4,
+        4683.6,
+        4754.6,
+        4824.3,
+        4892.8,
+        4959.9,
+        5025.7,
+        5090.3,
+        5153.6,
+        5215.7,
+        5276.4,
+        5335.9,
+        5394.2,
+        5451.3,
+        5507.0,
+        5561.5,
+        5614.8,
+        5666.9,
+        5717.7,
+        5767.2,
+        5815.6,
+        5862.7,
+        5908.7,
+        5953.4,
+        5996.9,
+        6039.2,
+        6063.7,
+        6063.7,
+        6063.7,
+        6063.7,
+        6076.3,
+        6089.0,
+        6302.2,
+        6335.1,
+        6366.8,
+        6397.5,
+        6426.9,
+        6455.2,
+        6465.8,
+        6432.3,
+        6355.3,
+        6239.1,
+        6090.1,
+        5918.7,
+        5734.7,
+        5548.2,
+        5370.5,
+        5212.2,
+        5082.1,
+        4987.5,
+        4934.5,
+        4929.2,
+        4969.9,
+        5055.3,
+        5181.6,
+        5344.1,
+        5534.0,
+        5741.1,
+        5955.2,
+        6165.9,
+        6361.0,
+        6531.1,
+        6668.0,
+        6764.7,
+        6815.2,
+        6823.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "area_bare_mm2": [
+        3188.2,
+        3389.3,
+        3462.0,
+        3552.6,
+        3642.0,
+        3730.0,
+        3816.8,
+        3902.1,
+        3986.1,
+        4068.9,
+        4150.3,
+        4230.5,
+        4309.2,
+        4386.7,
+        4462.9,
+        4537.8,
+        4611.4,
+        4683.6,
+        4754.6,
+        4824.3,
+        4892.8,
+        4959.9,
+        5025.7,
+        5090.3,
+        5153.6,
+        5215.7,
+        5276.4,
+        5335.9,
+        5394.2,
+        5451.3,
+        5507.0,
+        5561.5,
+        5614.8,
+        5666.9,
+        5717.7,
+        5767.2,
+        5815.6,
+        5862.7,
+        5908.7,
+        5953.4,
+        5996.9,
+        6039.2,
+        6080.3,
+        6120.3,
+        6159.0,
+        6196.6,
+        6232.9,
+        6268.2,
+        6302.2,
+        6335.1,
+        6366.8,
+        6397.5,
+        6426.9,
+        6455.2,
+        6465.8,
+        6432.3,
+        6355.3,
+        6239.1,
+        6090.1,
+        5918.7,
+        5734.7,
+        5548.2,
+        5370.5,
+        5212.2,
+        5082.1,
+        4987.5,
+        4934.5,
+        4929.2,
+        4969.9,
+        5055.3,
+        5181.6,
+        5344.1,
+        5534.0,
+        5741.1,
+        5955.2,
+        6165.9,
+        6361.0,
+        6531.1,
+        6668.0,
+        6764.7,
+        6815.2,
+        6823.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dh_mm": [
+        63.3,
+        65.26,
+        65.94,
+        47.44,
+        57.07,
+        66.29,
+        71.21,
+        74.29,
+        75.69,
+        76.07,
+        74.42,
+        70.71,
+        65.02,
+        53.94,
+        74.9,
+        75.51,
+        76.12,
+        76.72,
+        77.3,
+        77.86,
+        78.41,
+        78.95,
+        79.47,
+        79.98,
+        80.37,
+        63.04,
+        64.26,
+        72.99,
+        78.04,
+        81.09,
+        82.57,
+        82.68,
+        81.37,
+        78.6,
+        73.7,
+        65.05,
+        85.38,
+        85.41,
+        86.17,
+        86.5,
+        86.81,
+        87.12,
+        87.29,
+        87.29,
+        87.29,
+        87.29,
+        87.26,
+        72.13,
+        69.74,
+        78.33,
+        83.33,
+        86.18,
+        87.74,
+        87.95,
+        86.8,
+        84.17,
+        79.59,
+        71.84,
+        76.9,
+        86.06,
+        85.07,
+        83.59,
+        82.11,
+        80.73,
+        79.54,
+        78.63,
+        78.11,
+        78.04,
+        77.96,
+        64.97,
+        63.56,
+        73.32,
+        79.64,
+        83.38,
+        85.91,
+        86.78,
+        86.7,
+        84.88,
+        81.3,
+        74.85,
+        69.52,
+        91.87,
+        92.42,
+        92.54,
+        92.48,
+        91.95,
+        90.95,
+        89.39,
+        87.41,
+        85.16,
+        82.49,
+        79.43,
+        75.62,
+        68.55,
+        61.32,
+        52.55,
+        42.82
+      ],
+      "cyl_solid_shadow_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cyl_peak_blockage_pct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_stack_blockage_pct": 0.0,
+      "total_fluid_volume_liters": 2.941,
+      "bare_plenum_volume_liters": 1.859,
+      "tb_inlet_area_mm2": 3318.3,
+      "runner_throat_area_mm2": 1550.56,
+      "runner_throat_perimeter_mm": 139.87,
+      "runner_min_sweep_area_mm2": 1387.54,
+      "runner_exit_area_mm2": 1438.35,
+      "runner_exit_perimeter_mm": 134.45,
+      "runner_contraction_ratio": 1.078,
+      "plenum_to_runner_area_ratio_cyl4": 4.29,
+      "plenum_to_runner_area_ratio_cyl1": 2.77,
+      "runner_normal_sections": [
+        {
+          "cylinder": 1,
+          "x_center_mm": -138.0,
+          "throat_area_mm2": 1387.54,
+          "throat_perimeter_mm": 132.35,
+          "throat_dh_mm": 41.93,
+          "min_sweep_area_mm2": 1387.54,
+          "exit_area_mm2": 1438.35,
+          "exit_perimeter_mm": 134.45
+        },
+        {
+          "cylinder": 2,
+          "x_center_mm": -46.0,
+          "throat_area_mm2": 1454.43,
+          "throat_perimeter_mm": 135.49,
+          "throat_dh_mm": 42.94,
+          "min_sweep_area_mm2": 1438.35,
+          "exit_area_mm2": 1438.35,
+          "exit_perimeter_mm": 134.45
+        },
+        {
+          "cylinder": 3,
+          "x_center_mm": 46.0,
+          "throat_area_mm2": 1664.98,
+          "throat_perimeter_mm": 144.93,
+          "throat_dh_mm": 45.95,
+          "min_sweep_area_mm2": 1438.35,
+          "exit_area_mm2": 1438.35,
+          "exit_perimeter_mm": 134.45
+        },
+        {
+          "cylinder": 4,
+          "x_center_mm": 138.0,
+          "throat_area_mm2": 1695.28,
+          "throat_perimeter_mm": 146.7,
+          "throat_dh_mm": 46.22,
+          "min_sweep_area_mm2": 1438.35,
+          "exit_area_mm2": 1438.35,
+          "exit_perimeter_mm": 134.45
+        }
+      ],
+      "stl_cavity_wall_overlap_cm3": null,
+      "wot_cavity_scope": "Main TB-to-spigot WOT cavity (5 NPT vacuum ports and IACV passages modeled as closed/sealed)"
+    },
+    "inlet_face_center_mm": [
+      223.4571488675415,
+      -38.283567947135985,
+      30.838437911993356
+    ],
+    "inlet_outward_axis": [
+      0.8228574433770754,
+      -0.5141783973567993,
+      0.24192189559966773
+    ]
+  },
+  "steady_cases": {
+    "dx4_shift0_7000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 200,
+        "n_fluid_cells": 46000,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001037,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.93089,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.99e-07,
+          "dp_history_tail_kpa": [
+            1.6315,
+            1.6316,
+            1.6317,
+            1.6318,
+            1.632
+          ],
+          "spread_history_tail_pct": [
+            3.984,
+            3.981,
+            3.979,
+            3.977,
+            3.974
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 9387.53
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.07061,
+          0.069397,
+          0.069842,
+          0.067851
+        ],
+        "cyl_forward_flow_kgs": [
+          0.07061,
+          0.069397,
+          0.069842,
+          0.067851
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.427,
+          24.99,
+          25.15,
+          24.433
+        ],
+        "cyl_maldistribution_spread_pct": 3.974,
+        "cyl_dp_total_kpa": [
+          1.3548,
+          1.6308,
+          1.5504,
+          1.9918
+        ],
+        "tb_to_plenum_dp_kpa": 1.632,
+        "tb_to_plenum_dp_psi": 0.2367,
+        "max_mach_3d": 0.165,
+        "max_vel_3d_ms": 59.7,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.302265437268634,
+          "normal_p95_m_s": 20.44533500740536,
+          "normal_max_m_s": 20.46941880688688,
+          "mass_flow_g_s": 70.61,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.3548
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 19.953530366878702,
+          "normal_p95_m_s": 20.087854541975798,
+          "normal_max_m_s": 20.111724692006,
+          "mass_flow_g_s": 69.397,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.6308
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 20.081435610392333,
+          "normal_p95_m_s": 20.196814202780143,
+          "normal_max_m_s": 20.21513679835593,
+          "mass_flow_g_s": 69.842,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.5504
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.508900821289348,
+          "normal_p95_m_s": 19.604891006245275,
+          "normal_max_m_s": 19.61274347393843,
+          "mass_flow_g_s": 67.851,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.9918
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.30226543728991,
+              "normal_p95_m_s": 25.243915511425957,
+              "normal_max_m_s": 25.576731685879498,
+              "mass_flow_g_s": 70.61004652401625
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.95353036687284,
+              "normal_p95_m_s": 23.03818103120515,
+              "normal_max_m_s": 23.391115920281884,
+              "mass_flow_g_s": 69.39716712281026
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.081435610390866,
+              "normal_p95_m_s": 24.3494612154908,
+              "normal_max_m_s": 25.015294940132762,
+              "mass_flow_g_s": 69.84201379390566
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.508900821280907,
+              "normal_p95_m_s": 24.27714782424068,
+              "normal_max_m_s": 25.405424955821506,
+              "mass_flow_g_s": 67.85077255924921
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 19.23372515111862,
+              "normal_p95_m_s": 26.43011035837198,
+              "normal_max_m_s": 27.666529941430483,
+              "mass_flow_g_s": 70.61004652402309
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 18.139573060793538,
+              "normal_p95_m_s": 22.55787358110237,
+              "normal_max_m_s": 23.731594857304774,
+              "mass_flow_g_s": 69.39716712281044
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 17.894348563714395,
+              "normal_p95_m_s": 23.15267843306587,
+              "normal_max_m_s": 23.95025456055038,
+              "mass_flow_g_s": 69.84201379390473
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 17.046612368108452,
+              "normal_p95_m_s": 23.33021670233536,
+              "normal_max_m_s": 24.302237811881053,
+              "mass_flow_g_s": 67.8507725592449
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 16.46129630050741,
+              "normal_p95_m_s": 21.920473083799067,
+              "normal_max_m_s": 22.448633901708007,
+              "mass_flow_g_s": 70.61004652402517
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 14.71981748375597,
+              "normal_p95_m_s": 17.34418060587213,
+              "normal_max_m_s": 18.469302194218464,
+              "mass_flow_g_s": 69.3971671227976
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 12.63866576877724,
+              "normal_p95_m_s": 16.816820781460553,
+              "normal_max_m_s": 17.23851225290439,
+              "mass_flow_g_s": 69.8420137939044
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 12.19306301329929,
+              "normal_p95_m_s": 18.527178722862605,
+              "normal_max_m_s": 19.228263831621934,
+              "mass_flow_g_s": 67.85077255924209
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 16.76333843446486,
+              "normal_p95_m_s": 22.51844998742604,
+              "normal_max_m_s": 22.9190939529716,
+              "mass_flow_g_s": 70.61004652403857
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 15.89219232759035,
+              "normal_p95_m_s": 21.50680918505379,
+              "normal_max_m_s": 23.194387065514142,
+              "mass_flow_g_s": 69.39716712277756
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 14.23093862153701,
+              "normal_p95_m_s": 18.671737388132517,
+              "normal_max_m_s": 19.54721482805729,
+              "mass_flow_g_s": 69.84201379390652
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 13.71719588996115,
+              "normal_p95_m_s": 22.102141029258156,
+              "normal_max_m_s": 24.84892564064434,
+              "mass_flow_g_s": 67.85077255923936
+            }
+          ]
+        }
+      },
+      "elapsed_s": 75.51333549997071
+    },
+    "dx4_shift2_7000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 2,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 223,
+        "n_fluid_cells": 45632,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 176,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 6.91e-05,
+          "final_face_continuity_rel": 0.0,
+          "cell_vel_imbalance_ratio": 1.85201,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.98e-07,
+          "dp_history_tail_kpa": [
+            1.4339,
+            1.434,
+            1.4341,
+            1.4342,
+            1.4343
+          ],
+          "spread_history_tail_pct": [
+            4.733,
+            4.732,
+            4.732,
+            4.731,
+            4.731
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 9219.62
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.070873,
+          0.069895,
+          0.069343,
+          0.067589
+        ],
+        "cyl_forward_flow_kgs": [
+          0.070873,
+          0.069895,
+          0.069343,
+          0.067589
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.521,
+          25.169,
+          24.97,
+          24.339
+        ],
+        "cyl_maldistribution_spread_pct": 4.731,
+        "cyl_dp_total_kpa": [
+          1.1029,
+          1.3309,
+          1.4559,
+          1.8473
+        ],
+        "tb_to_plenum_dp_kpa": 1.4343,
+        "tb_to_plenum_dp_psi": 0.208,
+        "max_mach_3d": 0.158,
+        "max_vel_3d_ms": 57.2,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.377903860858652,
+          "normal_p95_m_s": 20.51006332417573,
+          "normal_max_m_s": 20.529768095891384,
+          "mass_flow_g_s": 70.873,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.1029
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 20.096781703989063,
+          "normal_p95_m_s": 20.22821807514839,
+          "normal_max_m_s": 20.246150369390126,
+          "mass_flow_g_s": 69.895,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.3309
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 19.937855734185696,
+          "normal_p95_m_s": 20.064535432279133,
+          "normal_max_m_s": 20.08133973900966,
+          "mass_flow_g_s": 69.343,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.4559
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.433590936808102,
+          "normal_p95_m_s": 19.542552149632996,
+          "normal_max_m_s": 19.552639928518058,
+          "mass_flow_g_s": 67.589,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.8473
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -120.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.37790386085772,
+              "normal_p95_m_s": 24.102893686884865,
+              "normal_max_m_s": 24.522710410701684,
+              "mass_flow_g_s": 70.87311236874295
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.096781703991454,
+              "normal_p95_m_s": 22.504806237736545,
+              "normal_max_m_s": 22.702634609167127,
+              "mass_flow_g_s": 69.8953865756992
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.937855734191192,
+              "normal_p95_m_s": 23.093261308563296,
+              "normal_max_m_s": 23.493058666525567,
+              "mass_flow_g_s": 69.34265170204027
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.433590936801323,
+              "normal_p95_m_s": 22.757685436853663,
+              "normal_max_m_s": 23.5642965380142,
+              "mass_flow_g_s": 67.58884935352387
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -100.0,
+          "cylinders": [
+            {
+              "area_mm2": 1488,
+              "normal_mean_m_s": 19.72055212341054,
+              "normal_p95_m_s": 26.639116993333932,
+              "normal_max_m_s": 27.87308894050833,
+              "mass_flow_g_s": 70.87311236874238
+            },
+            {
+              "area_mm2": 1600,
+              "normal_mean_m_s": 18.087103533591584,
+              "normal_p95_m_s": 22.429983757879583,
+              "normal_max_m_s": 22.672769348207567,
+              "mass_flow_g_s": 69.8953865756964
+            },
+            {
+              "area_mm2": 1600,
+              "normal_mean_m_s": 17.944070160773972,
+              "normal_p95_m_s": 22.642392989526424,
+              "normal_max_m_s": 23.104682358071248,
+              "mass_flow_g_s": 69.3426517020476
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 17.666900851636836,
+              "normal_p95_m_s": 23.484572667152786,
+              "normal_max_m_s": 24.913282704490285,
+              "mass_flow_g_s": 67.58884935352106
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -80.0,
+          "cylinders": [
+            {
+              "area_mm2": 1664,
+              "normal_mean_m_s": 17.634724494972495,
+              "normal_p95_m_s": 22.306923549289927,
+              "normal_max_m_s": 22.720580460243553,
+              "mass_flow_g_s": 70.87311236874082
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 14.825494699665152,
+              "normal_p95_m_s": 17.17122085436021,
+              "normal_max_m_s": 17.390263146085527,
+              "mass_flow_g_s": 69.89538657569602
+            },
+            {
+              "area_mm2": 2240,
+              "normal_mean_m_s": 12.817192971981259,
+              "normal_p95_m_s": 16.33644352825541,
+              "normal_max_m_s": 16.778233347732765,
+              "mass_flow_g_s": 69.3426517020468
+            },
+            {
+              "area_mm2": 2240,
+              "normal_mean_m_s": 12.493022745085826,
+              "normal_p95_m_s": 17.892649917109892,
+              "normal_max_m_s": 18.678459745046723,
+              "mass_flow_g_s": 67.58884935351986
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -60.0,
+          "cylinders": [
+            {
+              "area_mm2": 1840,
+              "normal_mean_m_s": 15.94792476066954,
+              "normal_p95_m_s": 21.433015772850847,
+              "normal_max_m_s": 21.82910325874171,
+              "mass_flow_g_s": 70.8731123687353
+            },
+            {
+              "area_mm2": 1872,
+              "normal_mean_m_s": 15.459062849222821,
+              "normal_p95_m_s": 19.256261532476994,
+              "normal_max_m_s": 20.65229382665008,
+              "mass_flow_g_s": 69.89538657569298
+            },
+            {
+              "area_mm2": 2128,
+              "normal_mean_m_s": 13.491782075770026,
+              "normal_p95_m_s": 18.547809574913416,
+              "normal_max_m_s": 19.64648767733762,
+              "mass_flow_g_s": 69.34265170204823
+            },
+            {
+              "area_mm2": 2128,
+              "normal_mean_m_s": 13.150550257984884,
+              "normal_p95_m_s": 21.402915731626123,
+              "normal_max_m_s": 24.289758840538493,
+              "mass_flow_g_s": 67.58884935351885
+            }
+          ]
+        }
+      },
+      "elapsed_s": 71.87445800000569
+    },
+    "dx2.5_shift0_7000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 2.5,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 378,
+        "n_fluid_cells": 188527,
+        "boundary_diagnostics": {
+          "dx_mm": 2.5,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 451,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            231,
+            231,
+            231,
+            231
+          ],
+          "outlet_areas_mm2_all": [
+            1443.75,
+            1443.75,
+            1443.75,
+            1443.75
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.000122,
+          "final_face_continuity_rel": 0.0,
+          "cell_vel_imbalance_ratio": 1.6326,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.99e-07,
+          "dp_history_tail_kpa": [
+            1.3813,
+            1.3812,
+            1.3811,
+            1.381,
+            1.3809
+          ],
+          "spread_history_tail_pct": [
+            5.463,
+            5.464,
+            5.464,
+            5.465,
+            5.466
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 8915.65
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.071122,
+          0.069975,
+          0.069276,
+          0.067327
+        ],
+        "cyl_forward_flow_kgs": [
+          0.071122,
+          0.069975,
+          0.069276,
+          0.067327
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.611,
+          25.198,
+          24.946,
+          24.245
+        ],
+        "cyl_maldistribution_spread_pct": 5.466,
+        "cyl_dp_total_kpa": [
+          1.0117,
+          1.2606,
+          1.4152,
+          1.8362
+        ],
+        "tb_to_plenum_dp_kpa": 1.3809,
+        "tb_to_plenum_dp_psi": 0.2003,
+        "max_mach_3d": 0.165,
+        "max_vel_3d_ms": 59.6,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.39635096447332,
+          "normal_p95_m_s": 20.516507500049713,
+          "normal_max_m_s": 20.53314845297703,
+          "mass_flow_g_s": 71.122,
+          "area_mm2": 1443.75,
+          "total_pressure_loss_kpa": 1.0117
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 20.067371127412002,
+          "normal_p95_m_s": 20.204110706116822,
+          "normal_max_m_s": 20.22496225891749,
+          "mass_flow_g_s": 69.975,
+          "area_mm2": 1443.75,
+          "total_pressure_loss_kpa": 1.2606
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 19.86690143908911,
+          "normal_p95_m_s": 19.98533667648841,
+          "normal_max_m_s": 20.000644419576716,
+          "mass_flow_g_s": 69.27600000000001,
+          "area_mm2": 1443.75,
+          "total_pressure_loss_kpa": 1.4152
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.308116153599254,
+          "normal_p95_m_s": 19.406758037641914,
+          "normal_max_m_s": 19.420023620982185,
+          "mass_flow_g_s": 67.327,
+          "area_mm2": 1443.75,
+          "total_pressure_loss_kpa": 1.8362
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.75,
+          "cylinders": [
+            {
+              "area_mm2": 1443.75,
+              "normal_mean_m_s": 20.396350964474415,
+              "normal_p95_m_s": 25.712607285073844,
+              "normal_max_m_s": 26.417851966178382,
+              "mass_flow_g_s": 71.12200274976716
+            },
+            {
+              "area_mm2": 1437.5,
+              "normal_mean_m_s": 20.15462056710207,
+              "normal_p95_m_s": 23.305323673669044,
+              "normal_max_m_s": 23.571062410191907,
+              "mass_flow_g_s": 69.97485123641448
+            },
+            {
+              "area_mm2": 1437.5,
+              "normal_mean_m_s": 19.953279271433278,
+              "normal_p95_m_s": 24.08504368183137,
+              "normal_max_m_s": 24.535576366157933,
+              "mass_flow_g_s": 69.27581415133199
+            },
+            {
+              "area_mm2": 1443.75,
+              "normal_mean_m_s": 19.308116153598107,
+              "normal_p95_m_s": 24.352160421912686,
+              "normal_max_m_s": 25.386283664128527,
+              "mass_flow_g_s": 67.32733186249204
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.75,
+          "cylinders": [
+            {
+              "area_mm2": 1512.5,
+              "normal_mean_m_s": 19.46924410245391,
+              "normal_p95_m_s": 26.461462564766386,
+              "normal_max_m_s": 27.684503184121006,
+              "mass_flow_g_s": 71.12200274977104
+            },
+            {
+              "area_mm2": 1550.0,
+              "normal_mean_m_s": 18.69178520336246,
+              "normal_p95_m_s": 22.323931966133355,
+              "normal_max_m_s": 24.774213117006617,
+              "mass_flow_g_s": 69.97485123642073
+            },
+            {
+              "area_mm2": 1650.0,
+              "normal_mean_m_s": 17.383538759203198,
+              "normal_p95_m_s": 21.317912482214908,
+              "normal_max_m_s": 21.682276747389274,
+              "mass_flow_g_s": 69.27581415133184
+            },
+            {
+              "area_mm2": 1656.25,
+              "normal_mean_m_s": 16.830848420683314,
+              "normal_p95_m_s": 23.588824445591243,
+              "normal_max_m_s": 24.53565175139953,
+              "mass_flow_g_s": 67.32733186249077
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.75,
+          "cylinders": [
+            {
+              "area_mm2": 1787.5,
+              "normal_mean_m_s": 16.47397577899936,
+              "normal_p95_m_s": 22.556416994217543,
+              "normal_max_m_s": 23.189059997705645,
+              "mass_flow_g_s": 71.12200274977062
+            },
+            {
+              "area_mm2": 2018.75,
+              "normal_mean_m_s": 14.351587400725206,
+              "normal_p95_m_s": 16.750580885457847,
+              "normal_max_m_s": 17.59853256705148,
+              "mass_flow_g_s": 69.97485123642602
+            },
+            {
+              "area_mm2": 2300.0,
+              "normal_mean_m_s": 12.470799544644834,
+              "normal_p95_m_s": 16.239808507197072,
+              "normal_max_m_s": 17.02160868972181,
+              "mass_flow_g_s": 69.27581415132663
+            },
+            {
+              "area_mm2": 2368.75,
+              "normal_mean_m_s": 11.768271323167673,
+              "normal_p95_m_s": 18.735759539366416,
+              "normal_max_m_s": 20.00801413150749,
+              "mass_flow_g_s": 67.32733186248275
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.75,
+          "cylinders": [
+            {
+              "area_mm2": 1831.25,
+              "normal_mean_m_s": 16.080399565849554,
+              "normal_p95_m_s": 22.063659186243733,
+              "normal_max_m_s": 22.736325777805412,
+              "mass_flow_g_s": 71.12200274977214
+            },
+            {
+              "area_mm2": 1881.25,
+              "normal_mean_m_s": 15.400540632673126,
+              "normal_p95_m_s": 18.967673245794078,
+              "normal_max_m_s": 20.53099823696139,
+              "mass_flow_g_s": 69.9748512364316
+            },
+            {
+              "area_mm2": 2112.5,
+              "normal_mean_m_s": 13.577675243874024,
+              "normal_p95_m_s": 19.140536155949256,
+              "normal_max_m_s": 20.58727940783743,
+              "mass_flow_g_s": 69.27581415132846
+            },
+            {
+              "area_mm2": 2162.5,
+              "normal_mean_m_s": 12.890678703700123,
+              "normal_p95_m_s": 21.853668559574526,
+              "normal_max_m_s": 24.20354230787858,
+              "mass_flow_g_s": 67.32733186247813
+            }
+          ]
+        }
+      },
+      "elapsed_s": 572.190090499993
+    },
+    "dx4_shift0_7000rpm_k7": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 7,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 210,
+        "n_fluid_cells": 46000,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001035,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.83074,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.99e-07,
+          "dp_history_tail_kpa": [
+            1.6704,
+            1.6706,
+            1.6707,
+            1.6708,
+            1.6709
+          ],
+          "spread_history_tail_pct": [
+            6.916,
+            6.913,
+            6.909,
+            6.906,
+            6.903
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 5861.84
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.07147,
+          0.069371,
+          0.070182,
+          0.066677
+        ],
+        "cyl_forward_flow_kgs": [
+          0.07147,
+          0.069371,
+          0.070182,
+          0.066677
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.736,
+          24.98,
+          25.272,
+          24.011
+        ],
+        "cyl_maldistribution_spread_pct": 6.903,
+        "cyl_dp_total_kpa": [
+          1.4099,
+          1.6697,
+          1.5934,
+          2.0107
+        ],
+        "tb_to_plenum_dp_kpa": 1.6709,
+        "tb_to_plenum_dp_psi": 0.2423,
+        "max_mach_3d": 0.165,
+        "max_vel_3d_ms": 59.7,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=7); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.54954986353011,
+          "normal_p95_m_s": 20.891080124083295,
+          "normal_max_m_s": 20.926206549434756,
+          "mass_flow_g_s": 71.47,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.4099
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 19.94596137415361,
+          "normal_p95_m_s": 20.255485467601833,
+          "normal_max_m_s": 20.29413791337379,
+          "mass_flow_g_s": 69.371,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.6697
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 20.179104105140276,
+          "normal_p95_m_s": 20.450713751613545,
+          "normal_max_m_s": 20.48232749652738,
+          "mass_flow_g_s": 70.18199999999999,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.5934
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.17151689300174,
+          "normal_p95_m_s": 19.386268745149525,
+          "normal_max_m_s": 19.398608531606136,
+          "mass_flow_g_s": 66.677,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 2.0107
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.549549863532604,
+              "normal_p95_m_s": 25.710282995246246,
+              "normal_max_m_s": 26.112683428164782,
+              "mass_flow_g_s": 71.47008674443374
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.945961374154365,
+              "normal_p95_m_s": 23.190838486553645,
+              "normal_max_m_s": 23.53867596875509,
+              "mass_flow_g_s": 69.37084262569232
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.179104105141903,
+              "normal_p95_m_s": 24.58843667024166,
+              "normal_max_m_s": 25.310865453851417,
+              "mass_flow_g_s": 70.18169888863574
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.17151689300098,
+              "normal_p95_m_s": 24.009158988561637,
+              "normal_max_m_s": 25.118791953923196,
+              "mass_flow_g_s": 66.6773717412033
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 19.46799460755688,
+              "normal_p95_m_s": 26.686493825650448,
+              "normal_max_m_s": 27.967763286500254,
+              "mass_flow_g_s": 71.47008674443256
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 18.132692158323096,
+              "normal_p95_m_s": 22.596650989896812,
+              "normal_max_m_s": 23.749708847198818,
+              "mass_flow_g_s": 69.37084262569593
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 17.98137989566877,
+              "normal_p95_m_s": 23.31016141120132,
+              "normal_max_m_s": 24.10420220555976,
+              "mass_flow_g_s": 70.18169888862703
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 16.75181087737859,
+              "normal_p95_m_s": 22.957857902472885,
+              "normal_max_m_s": 23.927028090671058,
+              "mass_flow_g_s": 66.67737174119968
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 16.661797186645472,
+              "normal_p95_m_s": 22.118759807661526,
+              "normal_max_m_s": 22.6499401336232,
+              "mass_flow_g_s": 71.47008674442264
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 14.714233800606188,
+              "normal_p95_m_s": 17.378684083174303,
+              "normal_max_m_s": 18.505550941726927,
+              "mass_flow_g_s": 69.3708426256947
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 12.7001354507895,
+              "normal_p95_m_s": 16.954026889553283,
+              "normal_max_m_s": 17.390788080900904,
+              "mass_flow_g_s": 70.18169888864067
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 11.982198058124421,
+              "normal_p95_m_s": 18.252794601212187,
+              "normal_max_m_s": 18.940444797916623,
+              "mass_flow_g_s": 66.67737174119667
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 16.96751823594299,
+              "normal_p95_m_s": 22.714687146580765,
+              "normal_max_m_s": 23.113543641739994,
+              "mass_flow_g_s": 71.470086744428
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 15.886163926319224,
+              "normal_p95_m_s": 21.464527781323255,
+              "normal_max_m_s": 23.18634137187081,
+              "mass_flow_g_s": 69.37084262569924
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 14.300152515456995,
+              "normal_p95_m_s": 18.787659243005923,
+              "normal_max_m_s": 19.658740302513785,
+              "mass_flow_g_s": 70.18169888864605
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 13.479972815389122,
+              "normal_p95_m_s": 21.81727441618244,
+              "normal_max_m_s": 24.54436326762288,
+              "mass_flow_g_s": 66.67737174119246
+            }
+          ]
+        }
+      },
+      "elapsed_s": 75.24426939996192
+    },
+    "dx4_shift0_3000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 3000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.11901428571428571,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 157,
+        "n_fluid_cells": 46000,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001963,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.69287,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.98e-07,
+          "dp_history_tail_kpa": [
+            0.3173,
+            0.3173,
+            0.3173,
+            0.3173,
+            0.3173
+          ],
+          "spread_history_tail_pct": [
+            4.006,
+            4.007,
+            4.007,
+            4.008,
+            4.008
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 1744.0
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.030172,
+          0.029942,
+          0.02992,
+          0.02898
+        ],
+        "cyl_forward_flow_kgs": [
+          0.030172,
+          0.029942,
+          0.02992,
+          0.02898
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.352,
+          25.158,
+          25.14,
+          24.35
+        ],
+        "cyl_maldistribution_spread_pct": 4.008,
+        "cyl_dp_total_kpa": [
+          0.2773,
+          0.2978,
+          0.3027,
+          0.3915
+        ],
+        "tb_to_plenum_dp_kpa": 0.3173,
+        "tb_to_plenum_dp_psi": 0.046,
+        "max_mach_3d": 0.07,
+        "max_vel_3d_ms": 25.3,
+        "mean_tb_vel_ms": 14.85,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 8.67538617401264,
+          "normal_p95_m_s": 8.722093736736916,
+          "normal_max_m_s": 8.728776234731768,
+          "mass_flow_g_s": 30.172,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.2773
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 8.609059565166016,
+          "normal_p95_m_s": 8.664999131702983,
+          "normal_max_m_s": 8.67404504915463,
+          "mass_flow_g_s": 29.942,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.2978
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 8.602856297521882,
+          "normal_p95_m_s": 8.650670356551826,
+          "normal_max_m_s": 8.657328081603115,
+          "mass_flow_g_s": 29.919999999999998,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.3027
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 8.332468921497092,
+          "normal_p95_m_s": 8.374519971499016,
+          "normal_max_m_s": 8.380826960144665,
+          "mass_flow_g_s": 28.98,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.3915
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 8.675386174014733,
+              "normal_p95_m_s": 10.472379950400724,
+              "normal_max_m_s": 10.656511021792289,
+              "mass_flow_g_s": 30.17246638081379
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 8.609059565175585,
+              "normal_p95_m_s": 10.337308975461777,
+              "normal_max_m_s": 10.541544059753088,
+              "mass_flow_g_s": 29.941786462339746
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 8.602856297522104,
+              "normal_p95_m_s": 10.339625974180407,
+              "normal_max_m_s": 10.552345007828283,
+              "mass_flow_g_s": 29.92021187407687
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 8.332468921498698,
+              "normal_p95_m_s": 10.277219372236903,
+              "normal_max_m_s": 10.597662608868399,
+              "mass_flow_g_s": 28.979820997034526
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 8.21878690170045,
+              "normal_p95_m_s": 10.926583971617703,
+              "normal_max_m_s": 11.631204821870323,
+              "mass_flow_g_s": 30.172466380822165
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 7.8264177865202615,
+              "normal_p95_m_s": 10.405451817074418,
+              "normal_max_m_s": 11.07384380668858,
+              "mass_flow_g_s": 29.941786462328277
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 7.665911552247107,
+              "normal_p95_m_s": 9.923814388922157,
+              "normal_max_m_s": 10.27603883377879,
+              "mass_flow_g_s": 29.920211874075648
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 7.280798086746222,
+              "normal_p95_m_s": 9.969830601565965,
+              "normal_max_m_s": 10.293177319083341,
+              "mass_flow_g_s": 28.97982099703368
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 7.034096897850974,
+              "normal_p95_m_s": 9.041039489162678,
+              "normal_max_m_s": 9.229543360906465,
+              "mass_flow_g_s": 30.1724663808189
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 6.350945580868874,
+              "normal_p95_m_s": 8.213865311069522,
+              "normal_max_m_s": 8.453091746957286,
+              "mass_flow_g_s": 29.941786462347473
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 5.414385082355628,
+              "normal_p95_m_s": 7.534167923234294,
+              "normal_max_m_s": 7.792306943136585,
+              "mass_flow_g_s": 29.920211874071672
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 5.207793075937374,
+              "normal_p95_m_s": 7.8925477740960215,
+              "normal_max_m_s": 8.254838142884434,
+              "mass_flow_g_s": 28.979820997038363
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 7.163162895979623,
+              "normal_p95_m_s": 9.492015427067424,
+              "normal_max_m_s": 9.678014544213097,
+              "mass_flow_g_s": 30.172466380831292
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 6.856773105009068,
+              "normal_p95_m_s": 9.054869187093873,
+              "normal_max_m_s": 9.35586832377889,
+              "mass_flow_g_s": 29.94178646234833
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 6.096512336825776,
+              "normal_p95_m_s": 8.2405006144924,
+              "normal_max_m_s": 8.47515821729784,
+              "mass_flow_g_s": 29.920211874072393
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 5.858767210429864,
+              "normal_p95_m_s": 9.496302569870577,
+              "normal_max_m_s": 10.30541583990753,
+              "mass_flow_g_s": 28.979820997039933
+            }
+          ]
+        }
+      },
+      "elapsed_s": 49.78154569998151
+    },
+    "dx4_shift0_5000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 5000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.19835714285714287,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 154,
+        "n_fluid_cells": 46000,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.000197,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.83528,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 1e-06,
+          "dp_history_tail_kpa": [
+            0.8389,
+            0.8389,
+            0.8388,
+            0.8388,
+            0.8388
+          ],
+          "spread_history_tail_pct": [
+            4.254,
+            4.253,
+            4.252,
+            4.251,
+            4.25
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 4797.01
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.050471,
+          0.049692,
+          0.049831,
+          0.048363
+        ],
+        "cyl_forward_flow_kgs": [
+          0.050471,
+          0.049692,
+          0.049831,
+          0.048363
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.444,
+          25.052,
+          25.122,
+          24.382
+        ],
+        "cyl_maldistribution_spread_pct": 4.25,
+        "cyl_dp_total_kpa": [
+          0.695,
+          0.8184,
+          0.805,
+          1.0366
+        ],
+        "tb_to_plenum_dp_kpa": 0.8388,
+        "tb_to_plenum_dp_psi": 0.1217,
+        "max_mach_3d": 0.118,
+        "max_vel_3d_ms": 42.5,
+        "mean_tb_vel_ms": 24.75,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 14.511711071248161,
+          "normal_p95_m_s": 14.602864546657361,
+          "normal_max_m_s": 14.61664850804948,
+          "mass_flow_g_s": 50.471000000000004,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.695
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 14.287818262614557,
+          "normal_p95_m_s": 14.382381086168364,
+          "normal_max_m_s": 14.398739519049933,
+          "mass_flow_g_s": 49.692,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.8184
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 14.327634155926154,
+          "normal_p95_m_s": 14.409599950644681,
+          "normal_max_m_s": 14.421901810459465,
+          "mass_flow_g_s": 49.831,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 0.805
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 13.905788107260163,
+          "normal_p95_m_s": 13.97346778521016,
+          "normal_max_m_s": 13.98223000940269,
+          "mass_flow_g_s": 48.36300000000001,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.0366
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 14.511711071245632,
+              "normal_p95_m_s": 17.798694857643298,
+              "normal_max_m_s": 18.15484365400585,
+              "mass_flow_g_s": 50.47085001665294
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 14.28781826262004,
+              "normal_p95_m_s": 16.708067202922102,
+              "normal_max_m_s": 16.936426986682708,
+              "mass_flow_g_s": 49.692164422068565
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 14.327634155914318,
+              "normal_p95_m_s": 17.35374379383753,
+              "normal_max_m_s": 17.77874463617794,
+              "mass_flow_g_s": 49.83064168149502
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 13.905788107252503,
+              "normal_p95_m_s": 17.25763125233086,
+              "normal_max_m_s": 18.012169580965985,
+              "mass_flow_g_s": 48.36348673694025
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 13.747936804339188,
+              "normal_p95_m_s": 18.748995169845635,
+              "normal_max_m_s": 19.735078259744174,
+              "mass_flow_g_s": 50.47085001665742
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 12.988925693292808,
+              "normal_p95_m_s": 16.349753771407652,
+              "normal_max_m_s": 17.245811077069778,
+              "mass_flow_g_s": 49.69216442207569
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 12.767198752792435,
+              "normal_p95_m_s": 16.588560428275812,
+              "normal_max_m_s": 17.124457775911146,
+              "mass_flow_g_s": 49.830641681485254
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 12.150688637404416,
+              "normal_p95_m_s": 16.670006065874666,
+              "normal_max_m_s": 17.32330857975377,
+              "mass_flow_g_s": 48.36348673693754
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 11.76625221993015,
+              "normal_p95_m_s": 15.541242058005544,
+              "normal_max_m_s": 15.868535804209865,
+              "mass_flow_g_s": 50.470850016658346
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 10.540193800297454,
+              "normal_p95_m_s": 12.561215565452718,
+              "normal_max_m_s": 13.327841082144289,
+              "mass_flow_g_s": 49.692164422087345
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 9.017392126099116,
+              "normal_p95_m_s": 12.183665204281917,
+              "normal_max_m_s": 12.482432793372618,
+              "mass_flow_g_s": 49.830641681490576
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 8.691117567031302,
+              "normal_p95_m_s": 13.276289642743718,
+              "normal_max_m_s": 13.766068902408211,
+              "mass_flow_g_s": 48.36348673693184
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 11.982146756075942,
+              "normal_p95_m_s": 16.035625646111097,
+              "normal_max_m_s": 16.214627984194408,
+              "mass_flow_g_s": 50.47085001665954
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 11.37967826226976,
+              "normal_p95_m_s": 14.84011394905612,
+              "normal_max_m_s": 16.110983537402284,
+              "mass_flow_g_s": 49.69216442209482
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 10.153441527811681,
+              "normal_p95_m_s": 13.478854175702576,
+              "normal_max_m_s": 14.002022672142626,
+              "mass_flow_g_s": 49.830641681487094
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 9.777507262909243,
+              "normal_p95_m_s": 15.801835133191124,
+              "normal_max_m_s": 17.59912565341638,
+              "mass_flow_g_s": 48.36348673692703
+            }
+          ]
+        }
+      },
+      "elapsed_s": 50.41697150003165
+    },
+    "dx4_shift0_7500rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 7500,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2975357142857143,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 207,
+        "n_fluid_cells": 46000,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001222,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.94946,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 9.99e-07,
+          "dp_history_tail_kpa": [
+            1.8752,
+            1.8754,
+            1.8755,
+            1.8756,
+            1.8758
+          ],
+          "spread_history_tail_pct": [
+            3.877,
+            3.876,
+            3.875,
+            3.874,
+            3.874
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 10778.7
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.075625,
+          0.074312,
+          0.074855,
+          0.072744
+        ],
+        "cyl_forward_flow_kgs": [
+          0.075625,
+          0.074312,
+          0.074855,
+          0.072744
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.417,
+          24.976,
+          25.158,
+          24.449
+        ],
+        "cyl_maldistribution_spread_pct": 3.874,
+        "cyl_dp_total_kpa": [
+          1.5636,
+          1.8837,
+          1.7769,
+          2.2788
+        ],
+        "tb_to_plenum_dp_kpa": 1.8758,
+        "tb_to_plenum_dp_psi": 0.2721,
+        "max_mach_3d": 0.177,
+        "max_vel_3d_ms": 64.0,
+        "mean_tb_vel_ms": 37.12,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 21.744225152375478,
+          "normal_p95_m_s": 21.90023621523406,
+          "normal_max_m_s": 21.927243899871222,
+          "mass_flow_g_s": 75.625,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.5636
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 21.366639691323346,
+          "normal_p95_m_s": 21.51212673382704,
+          "normal_max_m_s": 21.538435387293795,
+          "mass_flow_g_s": 74.312,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.8837
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 21.52282517670229,
+          "normal_p95_m_s": 21.64685248861504,
+          "normal_max_m_s": 21.66676245099292,
+          "mass_flow_g_s": 74.855,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.7769
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 20.91573737514873,
+          "normal_p95_m_s": 21.019042717342625,
+          "normal_max_m_s": 21.026470195014323,
+          "mass_flow_g_s": 72.744,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 2.2788
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 21.74422515237381,
+              "normal_p95_m_s": 27.03578586202333,
+              "normal_max_m_s": 27.430428384242717,
+              "mass_flow_g_s": 75.62509486344052
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 21.366639691329507,
+              "normal_p95_m_s": 24.698885575446226,
+              "normal_max_m_s": 25.06523930448273,
+              "mass_flow_g_s": 74.31187555530555
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 21.522825176693804,
+              "normal_p95_m_s": 26.09426573464684,
+              "normal_max_m_s": 26.82803404946913,
+              "mass_flow_g_s": 74.85507919048672
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.915737375140683,
+              "normal_p95_m_s": 26.043791139388944,
+              "normal_max_m_s": 27.25656795342035,
+              "mass_flow_g_s": 72.74366467646435
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 20.59979224961716,
+              "normal_p95_m_s": 28.347624842366102,
+              "normal_max_m_s": 29.76086518782239,
+              "mass_flow_g_s": 75.62509486344001
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 19.424217901210206,
+              "normal_p95_m_s": 24.23547544395818,
+              "normal_max_m_s": 25.498265103662376,
+              "mass_flow_g_s": 74.31187555531153
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 19.17875510794058,
+              "normal_p95_m_s": 24.78936495342209,
+              "normal_max_m_s": 25.65957496647537,
+              "mass_flow_g_s": 74.8550791904696
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 18.275887026820673,
+              "normal_p95_m_s": 24.99406738825154,
+              "normal_max_m_s": 26.043132503730295,
+              "mass_flow_g_s": 72.74366467645923
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 17.630452826247794,
+              "normal_p95_m_s": 23.53016829765726,
+              "normal_max_m_s": 24.07688864881381,
+              "mass_flow_g_s": 75.6250948634352
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 15.762275182126455,
+              "normal_p95_m_s": 18.69753870456613,
+              "normal_max_m_s": 19.89243214689617,
+              "mass_flow_g_s": 74.31187555529672
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 13.545834027288018,
+              "normal_p95_m_s": 17.968164251472054,
+              "normal_max_m_s": 18.41814399407246,
+              "mass_flow_g_s": 74.85507919047683
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 13.072335859460956,
+              "normal_p95_m_s": 19.82703237218799,
+              "normal_max_m_s": 20.589417515605405,
+              "mass_flow_g_s": 72.74366467645339
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 17.95394737352117,
+              "normal_p95_m_s": 24.092754851798613,
+              "normal_max_m_s": 24.575793833234385,
+              "mass_flow_g_s": 75.62509486344688
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 17.017677630257992,
+              "normal_p95_m_s": 23.02433895915374,
+              "normal_max_m_s": 24.975576447748544,
+              "mass_flow_g_s": 74.31187555528614
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 15.25239579450654,
+              "normal_p95_m_s": 20.039569038862414,
+              "normal_max_m_s": 20.943732584676738,
+              "mass_flow_g_s": 74.85507919048241
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 14.706377841891664,
+              "normal_p95_m_s": 23.678365720229714,
+              "normal_max_m_s": 26.658962703446836,
+              "mass_flow_g_s": 72.74366467644393
+            }
+          ]
+        }
+      },
+      "elapsed_s": 80.75136380002368
+    }
+  },
+  "lumped_rpm_sweep": [
+    {
+      "rpm": 3000,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.119,
+      "total_mass_flow_lbmin": 15.74,
+      "cyl_mass_flow_kgs": [
+        0.02985,
+        0.02982,
+        0.02979,
+        0.02957
+      ],
+      "cyl_ve": [
+        0.983,
+        0.9822,
+        0.981,
+        0.9738
+      ],
+      "ve_maldistribution_spread_pct": 0.95,
+      "cyl_net_admitted_mass_g": [
+        1.1122,
+        1.1121,
+        1.112,
+        1.1118
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.1006,
+        0.1006,
+        0.1005,
+        0.1
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.9157,
+        0.9156,
+        0.9155,
+        0.9153
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9801,
+        0.9801,
+        0.98,
+        0.9798
+      ],
+      "ve_maldistribution_720ca_pct": 0.04,
+      "periodic_state_residual_pct": 0.0,
+      "runner_discharge_coeff_cd": 0.9042,
+      "k_runner_total": [
+        0.1893,
+        0.1956,
+        0.2018,
+        0.3114
+      ],
+      "dp_total_kpa": 0.404,
+      "dp_total_psi": 0.059,
+      "dp_tb_diffuser_kpa": 0.057,
+      "plenum_static_pressure_kpa": [
+        225.306,
+        225.296,
+        225.275,
+        225.241
+      ],
+      "peak_runner_vel_throat_ms": 57.9,
+      "peak_runner_vel_exit_ms": 62.4,
+      "peak_mach_throat": 0.16,
+      "peak_mach_exit": 0.173,
+      "plenum_ripple_kpa": 2.14,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 4000,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.1587,
+      "total_mass_flow_lbmin": 20.99,
+      "cyl_mass_flow_kgs": [
+        0.0398,
+        0.03977,
+        0.03972,
+        0.03943
+      ],
+      "cyl_ve": [
+        0.983,
+        0.9822,
+        0.981,
+        0.9738
+      ],
+      "ve_maldistribution_spread_pct": 0.94,
+      "cyl_net_admitted_mass_g": [
+        1.1326,
+        1.1325,
+        1.1323,
+        1.1329
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.074,
+        0.074,
+        0.074,
+        0.0732
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.9325,
+        0.9324,
+        0.9323,
+        0.9328
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.98,
+        0.9799,
+        0.9798,
+        0.9803
+      ],
+      "ve_maldistribution_720ca_pct": 0.05,
+      "periodic_state_residual_pct": 0.0,
+      "runner_discharge_coeff_cd": 0.9048,
+      "k_runner_total": [
+        0.1878,
+        0.1941,
+        0.2003,
+        0.3099
+      ],
+      "dp_total_kpa": 0.716,
+      "dp_total_psi": 0.104,
+      "dp_tb_diffuser_kpa": 0.101,
+      "plenum_static_pressure_kpa": [
+        225.21,
+        225.191,
+        225.154,
+        225.093
+      ],
+      "peak_runner_vel_throat_ms": 76.6,
+      "peak_runner_vel_exit_ms": 82.6,
+      "peak_mach_throat": 0.212,
+      "peak_mach_exit": 0.228,
+      "plenum_ripple_kpa": 2.26,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 5000,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.1984,
+      "total_mass_flow_lbmin": 26.24,
+      "cyl_mass_flow_kgs": [
+        0.04975,
+        0.04971,
+        0.04965,
+        0.04928
+      ],
+      "cyl_ve": [
+        0.983,
+        0.9822,
+        0.981,
+        0.9738
+      ],
+      "ve_maldistribution_spread_pct": 0.93,
+      "cyl_net_admitted_mass_g": [
+        1.1498,
+        1.1496,
+        1.1494,
+        1.1485
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.054,
+        0.0539,
+        0.0539,
+        0.0525
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.9467,
+        0.9465,
+        0.9464,
+        0.9456
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9804,
+        0.9802,
+        0.9801,
+        0.9793
+      ],
+      "ve_maldistribution_720ca_pct": 0.11,
+      "periodic_state_residual_pct": 0.0001,
+      "runner_discharge_coeff_cd": 0.9052,
+      "k_runner_total": [
+        0.1868,
+        0.1931,
+        0.1993,
+        0.3089
+      ],
+      "dp_total_kpa": 1.115,
+      "dp_total_psi": 0.162,
+      "dp_tb_diffuser_kpa": 0.157,
+      "plenum_static_pressure_kpa": [
+        225.086,
+        225.057,
+        224.999,
+        224.904
+      ],
+      "peak_runner_vel_throat_ms": 94.8,
+      "peak_runner_vel_exit_ms": 102.2,
+      "peak_mach_throat": 0.262,
+      "peak_mach_exit": 0.283,
+      "plenum_ripple_kpa": 5.07,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 6000,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.2381,
+      "total_mass_flow_lbmin": 31.49,
+      "cyl_mass_flow_kgs": [
+        0.05969,
+        0.05965,
+        0.05958,
+        0.05915
+      ],
+      "cyl_ve": [
+        0.9829,
+        0.9821,
+        0.981,
+        0.9739
+      ],
+      "ve_maldistribution_spread_pct": 0.92,
+      "cyl_net_admitted_mass_g": [
+        1.1582,
+        1.1577,
+        1.1571,
+        1.1532
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.0421,
+        0.0421,
+        0.042,
+        0.0407
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.9536,
+        0.9531,
+        0.9527,
+        0.9494
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9814,
+        0.981,
+        0.9805,
+        0.9771
+      ],
+      "ve_maldistribution_720ca_pct": 0.44,
+      "periodic_state_residual_pct": 0.0,
+      "runner_discharge_coeff_cd": 0.9054,
+      "k_runner_total": [
+        0.1861,
+        0.1924,
+        0.1986,
+        0.3083
+      ],
+      "dp_total_kpa": 1.603,
+      "dp_total_psi": 0.232,
+      "dp_tb_diffuser_kpa": 0.227,
+      "plenum_static_pressure_kpa": [
+        224.934,
+        224.892,
+        224.808,
+        224.672
+      ],
+      "peak_runner_vel_throat_ms": 101.7,
+      "peak_runner_vel_exit_ms": 109.6,
+      "peak_mach_throat": 0.281,
+      "peak_mach_exit": 0.303,
+      "plenum_ripple_kpa": 5.68,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 6500,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.2579,
+      "total_mass_flow_lbmin": 34.11,
+      "cyl_mass_flow_kgs": [
+        0.06466,
+        0.06461,
+        0.06454,
+        0.06408
+      ],
+      "cyl_ve": [
+        0.9829,
+        0.9821,
+        0.981,
+        0.9739
+      ],
+      "ve_maldistribution_spread_pct": 0.91,
+      "cyl_net_admitted_mass_g": [
+        1.1502,
+        1.1497,
+        1.1492,
+        1.1433
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.0242,
+        0.0243,
+        0.0241,
+        0.0232
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.947,
+        0.9465,
+        0.9462,
+        0.9413
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9818,
+        0.9813,
+        0.981,
+        0.9759
+      ],
+      "ve_maldistribution_720ca_pct": 0.6,
+      "periodic_state_residual_pct": 0.0,
+      "runner_discharge_coeff_cd": 0.9055,
+      "k_runner_total": [
+        0.1859,
+        0.1921,
+        0.1984,
+        0.308
+      ],
+      "dp_total_kpa": 1.88,
+      "dp_total_psi": 0.273,
+      "dp_tb_diffuser_kpa": 0.266,
+      "plenum_static_pressure_kpa": [
+        224.848,
+        224.799,
+        224.701,
+        224.54
+      ],
+      "peak_runner_vel_throat_ms": 110.7,
+      "peak_runner_vel_exit_ms": 119.3,
+      "peak_mach_throat": 0.306,
+      "peak_mach_exit": 0.33,
+      "plenum_ripple_kpa": 6.37,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 7000,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.2777,
+      "total_mass_flow_lbmin": 36.74,
+      "cyl_mass_flow_kgs": [
+        0.06964,
+        0.06958,
+        0.06951,
+        0.06901
+      ],
+      "cyl_ve": [
+        0.9828,
+        0.9821,
+        0.9811,
+        0.974
+      ],
+      "ve_maldistribution_spread_pct": 0.9,
+      "cyl_net_admitted_mass_g": [
+        1.1357,
+        1.1352,
+        1.1343,
+        1.1275
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.023,
+        0.0229,
+        0.023,
+        0.023
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.935,
+        0.9347,
+        0.9339,
+        0.9283
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9822,
+        0.9818,
+        0.981,
+        0.9751
+      ],
+      "ve_maldistribution_720ca_pct": 0.73,
+      "periodic_state_residual_pct": 0.0,
+      "runner_discharge_coeff_cd": 0.9056,
+      "k_runner_total": [
+        0.1856,
+        0.1919,
+        0.1981,
+        0.3078
+      ],
+      "dp_total_kpa": 2.179,
+      "dp_total_psi": 0.316,
+      "dp_tb_diffuser_kpa": 0.308,
+      "plenum_static_pressure_kpa": [
+        224.755,
+        224.698,
+        224.584,
+        224.398
+      ],
+      "peak_runner_vel_throat_ms": 100.1,
+      "peak_runner_vel_exit_ms": 107.9,
+      "peak_mach_throat": 0.277,
+      "peak_mach_exit": 0.298,
+      "plenum_ripple_kpa": 4.63,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    },
+    {
+      "rpm": 7500,
+      "boost_psi": 18.0,
+      "p0_in_kpa": 225.43,
+      "t0_in_c": 52.0,
+      "rho0_kgm3": 2.415,
+      "flow_mode": "prescribed_load_relative_distribution",
+      "network_mass_residual_pct": 0.0,
+      "total_mass_flow_kgs": 0.2976,
+      "total_mass_flow_lbmin": 39.36,
+      "cyl_mass_flow_kgs": [
+        0.07461,
+        0.07455,
+        0.07447,
+        0.07394
+      ],
+      "cyl_ve": [
+        0.9828,
+        0.9821,
+        0.9811,
+        0.974
+      ],
+      "ve_maldistribution_spread_pct": 0.9,
+      "cyl_net_admitted_mass_g": [
+        1.1048,
+        1.1043,
+        1.1031,
+        1.0955
+      ],
+      "cyl_reverse_backflow_mass_g": [
+        0.0289,
+        0.0288,
+        0.029,
+        0.0285
+      ],
+      "unscaled_net_admitted_mass_ratio": [
+        0.9096,
+        0.9092,
+        0.9082,
+        0.9019
+      ],
+      "cyl_ve_720ca_pulsating": [
+        0.9826,
+        0.9821,
+        0.981,
+        0.9743
+      ],
+      "ve_maldistribution_720ca_pct": 0.84,
+      "periodic_state_residual_pct": 0.001,
+      "runner_discharge_coeff_cd": 0.9057,
+      "k_runner_total": [
+        0.1854,
+        0.1917,
+        0.1979,
+        0.3076
+      ],
+      "dp_total_kpa": 2.5,
+      "dp_total_psi": 0.363,
+      "dp_tb_diffuser_kpa": 0.354,
+      "plenum_static_pressure_kpa": [
+        224.656,
+        224.59,
+        224.459,
+        224.245
+      ],
+      "peak_runner_vel_throat_ms": 105.9,
+      "peak_runner_vel_exit_ms": 114.1,
+      "peak_mach_throat": 0.293,
+      "peak_mach_exit": 0.316,
+      "plenum_ripple_kpa": 7.64,
+      "upper_runner_arc_length_mm": 133.6,
+      "physical_runner_length_mm": 268.6,
+      "effective_acoustic_length_mm": 294.3,
+      "helmholtz_freq_hz": 119.3,
+      "helmholtz_3rd_harmonic_rpm": 4772.0,
+      "quarter_wave_4th_harmonic_rpm": 9212.0
+    }
+  ],
+  "virtual_plenum_guide_cases": {
+    "guide32_dx4_shift0_7000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 0,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 184,
+        "n_fluid_cells": 45477,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 183,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001234,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.99811,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 1e-06,
+          "dp_history_tail_kpa": [
+            1.8368,
+            1.8371,
+            1.8372,
+            1.8373,
+            1.8374
+          ],
+          "spread_history_tail_pct": [
+            2.21,
+            2.209,
+            2.208,
+            2.207,
+            2.206
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 9596.96
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.069821,
+          0.069353,
+          0.070029,
+          0.068497
+        ],
+        "cyl_forward_flow_kgs": [
+          0.069821,
+          0.069353,
+          0.070029,
+          0.068497
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.143,
+          24.974,
+          25.218,
+          24.666
+        ],
+        "cyl_maldistribution_spread_pct": 2.206,
+        "cyl_dp_total_kpa": [
+          1.7395,
+          1.8376,
+          1.7137,
+          2.0588
+        ],
+        "tb_to_plenum_dp_kpa": 1.8374,
+        "tb_to_plenum_dp_psi": 0.2665,
+        "max_mach_3d": 0.165,
+        "max_vel_3d_ms": 59.7,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.07533259729173,
+          "normal_p95_m_s": 20.221827462815693,
+          "normal_max_m_s": 20.24705764326098,
+          "mass_flow_g_s": 69.821,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.7395
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 19.940734123424996,
+          "normal_p95_m_s": 20.088191252413036,
+          "normal_max_m_s": 20.11922885462881,
+          "mass_flow_g_s": 69.353,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.8376
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 20.13525762500088,
+          "normal_p95_m_s": 20.257193104074688,
+          "normal_max_m_s": 20.278722939970095,
+          "mass_flow_g_s": 70.029,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.7137
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.694807890140837,
+          "normal_p95_m_s": 19.79088627186342,
+          "normal_max_m_s": 19.80451804583169,
+          "mass_flow_g_s": 68.497,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 2.0588
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -118.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.075332597268183,
+              "normal_p95_m_s": 24.070196724502058,
+              "normal_max_m_s": 24.507784941907357,
+              "mass_flow_g_s": 69.82078788481384
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.94073412343019,
+              "normal_p95_m_s": 23.66012578200675,
+              "normal_max_m_s": 24.026714362152877,
+              "mass_flow_g_s": 69.35266256504998
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.135257624997536,
+              "normal_p95_m_s": 24.88827549644895,
+              "normal_max_m_s": 25.77278864558182,
+              "mass_flow_g_s": 70.02920349286471
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.694807890137174,
+              "normal_p95_m_s": 24.669389181667984,
+              "normal_max_m_s": 25.86278572225052,
+              "mass_flow_g_s": 68.4973460572478
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -98.0,
+          "cylinders": [
+            {
+              "area_mm2": 1520,
+              "normal_mean_m_s": 19.018736144777364,
+              "normal_p95_m_s": 24.84754369621192,
+              "normal_max_m_s": 26.585352801396414,
+              "mass_flow_g_s": 69.82078788480277
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 18.127940112209988,
+              "normal_p95_m_s": 23.809275474239296,
+              "normal_max_m_s": 25.02174824575712,
+              "mass_flow_g_s": 69.35266256505275
+            },
+            {
+              "area_mm2": 1616,
+              "normal_mean_m_s": 17.942308774747556,
+              "normal_p95_m_s": 24.330877129137267,
+              "normal_max_m_s": 25.363603626381757,
+              "mass_flow_g_s": 70.02920349285408
+            },
+            {
+              "area_mm2": 1648,
+              "normal_mean_m_s": 17.2090554379835,
+              "normal_p95_m_s": 23.85633812049326,
+              "normal_max_m_s": 24.976422211916873,
+              "mass_flow_g_s": 68.49734605724606
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -78.0,
+          "cylinders": [
+            {
+              "area_mm2": 1776,
+              "normal_mean_m_s": 16.27729670048308,
+              "normal_p95_m_s": 20.743437954146145,
+              "normal_max_m_s": 21.025555234640688,
+              "mass_flow_g_s": 69.82078788479397
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 14.710377632036234,
+              "normal_p95_m_s": 18.815760540803826,
+              "normal_max_m_s": 20.1765174305497,
+              "mass_flow_g_s": 69.35266256503853
+            },
+            {
+              "area_mm2": 2288,
+              "normal_mean_m_s": 12.672539763983217,
+              "normal_p95_m_s": 18.57284763377501,
+              "normal_max_m_s": 19.01992693119976,
+              "mass_flow_g_s": 70.02920349285782
+            },
+            {
+              "area_mm2": 2304,
+              "normal_mean_m_s": 12.309254931335191,
+              "normal_p95_m_s": 18.984646917873093,
+              "normal_max_m_s": 19.744429161416548,
+              "mass_flow_g_s": 68.49734605724478
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -58.0,
+          "cylinders": [
+            {
+              "area_mm2": 1744,
+              "normal_mean_m_s": 16.57596269499108,
+              "normal_p95_m_s": 21.282208474902234,
+              "normal_max_m_s": 21.59255347221226,
+              "mass_flow_g_s": 69.82078788480965
+            },
+            {
+              "area_mm2": 1808,
+              "normal_mean_m_s": 15.882000629278446,
+              "normal_p95_m_s": 22.684212997128277,
+              "normal_max_m_s": 24.171292717165716,
+              "mass_flow_g_s": 69.35266256504022
+            },
+            {
+              "area_mm2": 2032,
+              "normal_mean_m_s": 14.269080206688583,
+              "normal_p95_m_s": 19.60034591320581,
+              "normal_max_m_s": 20.190637292353856,
+              "mass_flow_g_s": 70.02920349285202
+            },
+            {
+              "area_mm2": 2048,
+              "normal_mean_m_s": 13.847911797752047,
+              "normal_p95_m_s": 22.311283197937936,
+              "normal_max_m_s": 25.021766536835813,
+              "mass_flow_g_s": 68.49734605724456
+            }
+          ]
+        }
+      },
+      "elapsed_s": 67.79726140003186,
+      "parameter_overrides": {
+        "plenum.rear_wall_flow_guide.depth_mm": {
+          "original": 24.0,
+          "tested": 32.0
+        },
+        "notes": "Virtual solid added along the existing guide only. Reused obstructions from the verified baseline mesh. Candidate was not exported."
+      }
+    },
+    "guide32_dx4_shift2_7000rpm_k14": {
+      "sources_sha256": {
+        "intake_manifold_v2_parameters.json": "232eb85865ff676df3e00403b0b63855039a5837655bae517da3e562d3f3831b",
+        "stl\\manifest.json": "23f1b325aeebb629b28f8e8a4201ad59694e8d7c84d80ec641fe878286168c48",
+        "verify_airflow_v2.py": "7b5db1b74bc6f0280b15915274b0edef084a4584467528bff756a1b79622bf84",
+        "generate_intake_manifold_v2.py": "c4047907ee726d43bb37c7a5325c6904f9e8ed4ed311cf949083c39f0cf173bb",
+        "stl\\airflow_verification.json": "a7c0a0f478d8477a03a963beaabd50def7108ac9e2be8d84a8538db959534b17",
+        "stl/svt_intake_manifold_v2_split_left_cyl1_2.stl": "b4b80e97aea6bb5244490637eae0d0b837e3a5190820afd2a117f186e72fd59b",
+        "stl/svt_intake_manifold_v2_split_right_cyl3_4_tb.stl": "47e124754433dcf6485c4a97247ce196456f4a48f0c35a256f1345ce2544f4f8"
+      },
+      "inputs": {
+        "grid_mm": 4,
+        "shift_mm": 2,
+        "rpm_flow_equivalent": 7000,
+        "valve_loss_k": 14,
+        "boost_psig": 18.0,
+        "temperature_c": 52.0,
+        "density_kg_m3": 2.415235614076,
+        "total_mass_kg_s": 0.2777,
+        "outlets": "All four at equal modeled outlet pressure",
+        "amg_preconditioner": true
+      },
+      "result": {
+        "status": "CONVERGED",
+        "converged": true,
+        "outer_iterations": 322,
+        "n_fluid_cells": 45120,
+        "boundary_diagnostics": {
+          "dx_mm": 4,
+          "grid_offset_mm": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "n_connected_components": 1,
+          "n_inlet_cells": 176,
+          "active_cyls": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "outlet_face_counts_all": [
+            90,
+            90,
+            90,
+            90
+          ],
+          "outlet_areas_mm2_all": [
+            1440,
+            1440,
+            1440,
+            1440
+          ],
+          "empty_active_outlets": [],
+          "disjoint_outlets": true,
+          "inlet_to_outlet_connected": true
+        },
+        "convergence": {
+          "final_momentum_rel_res": 0.0001678,
+          "final_face_continuity_rel": 1e-10,
+          "cell_vel_imbalance_ratio": 1.91987,
+          "cg_max_info": 0,
+          "cg_max_rel_res": 1e-08,
+          "bicgstab_max_info": 0,
+          "bicgstab_max_rel_res": 1e-06,
+          "dp_history_tail_kpa": [
+            1.6292,
+            1.6294,
+            1.6295,
+            1.6296,
+            1.6297
+          ],
+          "spread_history_tail_pct": [
+            3.931,
+            3.93,
+            3.929,
+            3.928,
+            3.927
+          ]
+        },
+        "reference_planes": {
+          "inlet_section_dist_from_tb_face_mm": [
+            -22.0,
+            -14.0
+          ],
+          "outlet_section_y_mm": [
+            -124.0,
+            -116.0
+          ],
+          "porous_zone_y_max_mm": -126.0,
+          "inlet_flux_weighted_p0_rel_pa": 9417.08
+        },
+        "mass_conservation_error_pct": 0.0,
+        "cyl_mass_flow_raw_kgs": [
+          0.07094,
+          0.06908,
+          0.069467,
+          0.068213
+        ],
+        "cyl_forward_flow_kgs": [
+          0.07094,
+          0.06908,
+          0.069467,
+          0.068213
+        ],
+        "cyl_reverse_flow_kgs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "cyl_flow_share_pct": [
+          25.545,
+          24.876,
+          25.015,
+          24.564
+        ],
+        "cyl_maldistribution_spread_pct": 3.927,
+        "cyl_dp_total_kpa": [
+          1.2815,
+          1.7079,
+          1.6219,
+          1.9075
+        ],
+        "tb_to_plenum_dp_kpa": 1.6297,
+        "tb_to_plenum_dp_psi": 0.2364,
+        "max_mach_3d": 0.158,
+        "max_vel_3d_ms": 57.2,
+        "mean_tb_vel_ms": 34.65,
+        "model_assumptions": "Steady incompressible screening FVM (rho=2.415 kg/m^3, uniform nu_eff=0.0045 m^2/s, Colebrook wall drag mult=1.4, outlet porous valve K=14); flux-weighted total pressure planes outside source & porous zones."
+      },
+      "outlet_speed": [
+        {
+          "cylinder": 1,
+          "normal_mean_m_s": 20.397010591688428,
+          "normal_p95_m_s": 20.53801910519326,
+          "normal_max_m_s": 20.556971817013636,
+          "mass_flow_g_s": 70.94,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.2815
+        },
+        {
+          "cylinder": 2,
+          "normal_mean_m_s": 19.862403059950772,
+          "normal_p95_m_s": 19.99209678453549,
+          "normal_max_m_s": 20.01037889551694,
+          "mass_flow_g_s": 69.08,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.7079
+        },
+        {
+          "cylinder": 3,
+          "normal_mean_m_s": 19.973634711218974,
+          "normal_p95_m_s": 20.10526986013417,
+          "normal_max_m_s": 20.1231292515118,
+          "mass_flow_g_s": 69.467,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.6219
+        },
+        {
+          "cylinder": 4,
+          "normal_mean_m_s": 19.61308387301431,
+          "normal_p95_m_s": 19.720918730212166,
+          "normal_max_m_s": 19.735871463040215,
+          "mass_flow_g_s": 68.213,
+          "area_mm2": 1440,
+          "total_pressure_loss_kpa": 1.9075
+        }
+      ],
+      "runner_face_sections": {
+        "28": {
+          "y_mm": -120.0,
+          "cylinders": [
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 20.397010591681696,
+              "normal_p95_m_s": 24.260207551112124,
+              "normal_max_m_s": 24.63952642989365,
+              "mass_flow_g_s": 70.93956441846962
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.86240305994592,
+              "normal_p95_m_s": 21.99025472105538,
+              "normal_max_m_s": 22.22073076317461,
+              "mass_flow_g_s": 69.08023188217945
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.97363471121807,
+              "normal_p95_m_s": 23.38305319837435,
+              "normal_max_m_s": 23.951410733874756,
+              "mass_flow_g_s": 69.46708881179302
+            },
+            {
+              "area_mm2": 1440,
+              "normal_mean_m_s": 19.613083873009003,
+              "normal_p95_m_s": 23.19971761462077,
+              "normal_max_m_s": 24.007753405557974,
+              "mass_flow_g_s": 68.21311488760942
+            }
+          ]
+        },
+        "48": {
+          "y_mm": -100.0,
+          "cylinders": [
+            {
+              "area_mm2": 1488,
+              "normal_mean_m_s": 19.73904250807981,
+              "normal_p95_m_s": 26.90050918543335,
+              "normal_max_m_s": 28.2388664584884,
+              "mass_flow_g_s": 70.93956441847232
+            },
+            {
+              "area_mm2": 1600,
+              "normal_mean_m_s": 17.876162753951625,
+              "normal_p95_m_s": 21.529137534205518,
+              "normal_max_m_s": 21.98420984101799,
+              "mass_flow_g_s": 69.0802318821806
+            },
+            {
+              "area_mm2": 1600,
+              "normal_mean_m_s": 17.976271240096224,
+              "normal_p95_m_s": 23.342810294325233,
+              "normal_max_m_s": 24.117131533171648,
+              "mass_flow_g_s": 69.46708881179286
+            },
+            {
+              "area_mm2": 1584,
+              "normal_mean_m_s": 17.830076248190913,
+              "normal_p95_m_s": 24.153357027580036,
+              "normal_max_m_s": 25.63930814535539,
+              "mass_flow_g_s": 68.21311488761289
+            }
+          ]
+        },
+        "68": {
+          "y_mm": -80.0,
+          "cylinders": [
+            {
+              "area_mm2": 1664,
+              "normal_mean_m_s": 17.651259165879015,
+              "normal_p95_m_s": 22.64078862068899,
+              "normal_max_m_s": 23.093322420271722,
+              "mass_flow_g_s": 70.93956441847213
+            },
+            {
+              "area_mm2": 1952,
+              "normal_mean_m_s": 14.652592421273635,
+              "normal_p95_m_s": 17.4979839611339,
+              "normal_max_m_s": 18.26046094973324,
+              "mass_flow_g_s": 69.08023188218912
+            },
+            {
+              "area_mm2": 2240,
+              "normal_mean_m_s": 12.840193742926775,
+              "normal_p95_m_s": 17.120833800330384,
+              "normal_max_m_s": 17.428801838653172,
+              "mass_flow_g_s": 69.46708881179772
+            },
+            {
+              "area_mm2": 2240,
+              "normal_mean_m_s": 12.608411061220892,
+              "normal_p95_m_s": 18.517045352920213,
+              "normal_max_m_s": 19.37034989930698,
+              "mass_flow_g_s": 68.21311488761386
+            }
+          ]
+        },
+        "88": {
+          "y_mm": -60.0,
+          "cylinders": [
+            {
+              "area_mm2": 1840,
+              "normal_mean_m_s": 15.962877854360627,
+              "normal_p95_m_s": 21.66009328998477,
+              "normal_max_m_s": 22.063798271633683,
+              "mass_flow_g_s": 70.93956441847423
+            },
+            {
+              "area_mm2": 1872,
+              "normal_mean_m_s": 15.27877158457487,
+              "normal_p95_m_s": 20.783537622250382,
+              "normal_max_m_s": 22.512438643076624,
+              "mass_flow_g_s": 69.08023188218435
+            },
+            {
+              "area_mm2": 2128,
+              "normal_mean_m_s": 13.515993413606727,
+              "normal_p95_m_s": 19.51939466613396,
+              "normal_max_m_s": 20.498075731035435,
+              "mass_flow_g_s": 69.46708881179565
+            },
+            {
+              "area_mm2": 2128,
+              "normal_mean_m_s": 13.27201164339097,
+              "normal_p95_m_s": 21.62165331065164,
+              "normal_max_m_s": 24.539589309971756,
+              "mass_flow_g_s": 68.21311488761671
+            }
+          ]
+        }
+      },
+      "elapsed_s": 115.40472750004847,
+      "parameter_overrides": {
+        "plenum.rear_wall_flow_guide.depth_mm": {
+          "original": 24.0,
+          "tested": 32.0
+        },
+        "notes": "Virtual solid added along the existing guide only. Reused obstructions from the verified baseline mesh. Candidate was not exported."
+      }
+    }
+  },
+  "pressure_preconditioner_sha256": "d50ad1dc2184b880ef12fe8c7728958d5a111f30697c5ab578b632d489cc5d16"
+}

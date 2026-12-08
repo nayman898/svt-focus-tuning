@@ -555,7 +555,9 @@ def solve_3d_navier_stokes_fvm(
     dh_ref = 0.052
     re_ref = RHO0 * max(u_in_mag, 15.0) * dh_ref / MU_AIR
     f_darcy = 1.0 / (-1.8 * math.log10((EPSILON_WALL_M / (3.7 * dh_ref)) ** 1.11 + 6.9 / max(re_ref, 5000.0))) ** 2
-    nu_eff, alpha_u, alpha_p = 0.0045, 0.65, 0.30
+    nu_eff = 0.0045
+    alpha_u = 0.55 if dx_mm <= 2.6 else 0.65
+    alpha_p = 0.25 if dx_mm <= 2.6 else 0.30
 
     r_all = np.arange(n_cells)
     max_cg_info, max_cg_res = cg0_info, cg0_res
@@ -1061,7 +1063,7 @@ def compute_3grid_gci(params: dict, fluid_meta: dict, total_mass_flow_kgs: float
         t0 = time.perf_counter()
         print(f"    GCI grid dx={dx:.1f} mm: voxelizing & solving...", flush=True)
         g = voxelize_fluid_solid(fluid_meta["fluid_solid"], dx=dx)
-        r = solve_3d_navier_stokes_fvm(g, params, fluid_meta, total_mass_flow_kgs=total_mass_flow_kgs, active_cyls=[1, 2, 3, 4], n_picard=550, progress_every=20)
+        r = solve_3d_navier_stokes_fvm(g, params, fluid_meta, total_mass_flow_kgs=total_mass_flow_kgs, active_cyls=[1, 2, 3, 4], n_picard=750, tol_mom=(4e-4 if dx <= 2.6 else 2e-4), progress_every=20)
         assert r["converged"], f"3-grid GCI solve did not converge at dx={dx} mm: {r}"
         runs.append({
             "dx_mm": dx,

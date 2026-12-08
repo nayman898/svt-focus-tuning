@@ -14,25 +14,25 @@
 This Track 2 design adapts the printed composite modular split-plenum C-scroll architecture to **Naturally Aspirated (NA)** Zetec-R builds retaining a **2-length (Dual-Stage / DSI) runner system**:
 
 - **Equal-Length Dual-Path Runners (Cyl 1–4 @ `92.0 mm` pitch):**
-  - **Long C-Scroll Path (`530.0 mm` total / `395.0 mm` upper, `±0.0 mm` spread):** Exits the lower-rear of the dropped plenum (`Z = -12.0 mm`), wraps behind (`+Y`) and beneath (`-Z`, `z_bot` down to `-91.4 mm`) the plenum, and tapers smoothly into the underside of the common runner (`Y = -95.0, Z = +54.0 mm`) behind the pure `27.0 mm` boot land (`Y ∈ [-146, -119]`).
-  - **Short Bypass Path (`313.4 mm` total / `178.4 mm` upper, `±0.0 mm` spread):** Exits the lower-front (`-Y`) wall of the dropped plenum at `10.0°` through a **100% continuous `360°` sealed `Ø44.0 mm` butterfly valve housing** (`Y = -39.0, Z = -28.0 mm`) and sweeps smoothly up into each elevated spigot (`Z = +68.0 mm`).
-- **1.854 L Dropped Tapered Plenum (`-68 mm` below spigots, `Z ∈ [-42, +42] mm`):** Dropped `-68 mm` below the boot spigots (matching Stage-2 V2 underhood/strut-bar clearance, `Z_max <= 94.5 mm` at spigot retention beads) with a clean, hatch-free roof.
+  - **Long C-Scroll Path (`535.0 mm` total / `400.0 mm` upper, `±0.0 mm` spread):** `Ø40.5 mm` ID C-scroll exiting the lower-rear of the dropped plenum (`Z = -12.0 mm`), wrapping behind (`+Y`) and beneath (`-Z`, `z_bot` down to `-101.2 mm`) the plenum, and merging into the underside of the common runner (`Y = -100.0, Z = +56.0 mm`) behind the pure `27.0 mm` boot land (`Y ∈ [-146, -119]`).
+  - **Short Bypass Path (`303.3 mm` total / `168.3 mm` upper, `±0.0 mm` spread):** Exits the lower-front (`-Y`) wall of the dropped plenum at `14.0°` through a **100% continuous `360°` sealed `Ø44.5 mm` butterfly valve housing** (`Y = -40.0, Z = -24.0 mm`) and sweeps smoothly up into each elevated spigot (`Z = +68.0 mm`).
+- **2.478 L Dropped Tapered Plenum (`Z ∈ [-54, +42] mm`):** Dropped below the boot spigots (matching Stage-2 V2 underhood/strut-bar clearance, `Z_max <= 94.5 mm` at spigot retention beads) with a rear-wall flow guide.
 - **Factory `+X` (TB-Side) IMRC Actuation & Flush `-X` Blind Bearing Pocket:**
-  - **`+X` (Cyl 4 / TB) End:** Houses the `688-2RS` bearing, `8 × 16 × 5 mm` FKM/Viton TC double-lip seal, `svt_na_dsi_seal_retainer_plate.stl`, `6061-T6` actuator lever, and factory-style IMRC cable bracket boss tucked cleanly **underneath** the `+14°` upward-pitched TB neck (`>= 27 mm` clear air gap to TB flange & body).
+  - **`+X` (Cyl 4 / TB) End:** Houses the `688-2RS` bearing, `8 × 16 × 5 mm` FKM/Viton TC double-lip seal, `svt_na_dsi_seal_retainer_plate.stl`, `6061-T6` actuator lever, and factory-style IMRC cable bracket pad tucked cleanly **underneath** the `30.0°` upward-pitched TB neck (`0.0 mm³` interference with installed TB flange & body).
   - **`-X` (Cyl 1) End:** Uses a flush internal blind `688-2RS` bearing pocket (`X = -165.2..-160.0 mm`, solid sealed end wall to `X = -170 mm`) with **zero external hardware**.
-- **Top Service Hatches (`left_seat_z = 48.0 mm`, `right_seat_z = 48.0 mm`):** Coplanar O-ringed bolt-on roof hatches (`104 × 32 mm` opening) give direct top-down access to install, align, loctite, and stake/peen the `M3` butterfly valve screws without unbolting the manifold or splitting `X = 0`.
-- **Two-Piece Split for `256 × 256 × 256 mm` Beds:** Splits along `X = 0` between Cyl 2 & 3 (`8× M6` fasteners + `2× Ø6.0 mm` dowel pins + `371.2 mm` continuous O-ring groove). Both print-oriented halves fit cleanly on the **Elegoo Centauri Carbon 2** (`256³ mm` bed).
+- **Top Service Hatches (`left_seat_z = 54.0 mm`, `right_seat_z = 54.0 mm`):** Coplanar O-ringed bolt-on roof hatches (`92 × 20 mm` opening, `Y = -10.0 mm`, `8.0 mm` blind M5 insert pilots with `4.0 mm` solid roof floor) give direct top-down access to install, align, loctite, and stake/peen the `M3` butterfly valve screws without unbolting the manifold or splitting `X = 0`.
+- **Two-Piece Split for `256 × 256 × 256 mm` Beds:** Splits along `X = 0` between Cyl 2 & 3 (`8× M6` fasteners + `2× Ø6.0 mm` dowel pins + `402.7 mm` continuous O-ring groove). Both print-oriented halves (`219.99 × 236.25 × 193.48 mm` left, `213.39 × 254.35 × 252.13 mm` right) fit cleanly on the **Elegoo Centauri Carbon 2** (`256³ mm` bed).
 - **Drop-In NA & V2-Matched Vehicle Interfaces:**
   - `4×` MarraSport / Massive `2.00" × 2.00"` silicone coupler spigots (`Ø50.8 × 50.8 mm` OD / `Ø42.8 × 42.8 mm` ID with retention beads).
-  - **V2 3D-Angled `Ø65.0 mm` TB Neck & Eccentric Flat-Face Flange:** `62.0 mm` swept C1 cubic-Bezier neck angled **`32.0°` forward (`-Y`) / `14.0°` upward (`+Z`)**, `96 × 100 × 12 mm` (`R8`) flat-face flange (`oring_groove.enabled = false`), `79 × 79 mm` `Ø7.0 mm` bolt pattern with **`[5.0, -7.0] mm` bore eccentricity** and `6.25 mm` rear socket relief (matching real BBK / OEM SVT `65 mm` TB).
-  - **V2 Top-Mounted `2-bolt Ford IACV` Pedestal:** (`X = 156.0, Y = 20.0 mm`, `46.0 mm` M6 spacing, dual `Ø13.0 mm` ports, `6.0 mm` supply floor wall, `+Y` rear `1/4-18 NPT` side tap, Motorcraft `CG-756` gasket).
+  - **V2 3D-Angled `Ø65.0 mm` TB Neck & Eccentric Flat-Face Flange:** `62.0 mm` swept C1 cubic-Bezier neck (`codex_neck_blend` 116-station loft) angled **`32.0°` forward (`-Y`) / `30.0°` OEM upward pitch (`+Z`)**, `96 × 100 × 12 mm` (`R8`) flat-face flange (`oring_groove.enabled = false`), `79 × 79 mm` `Ø7.0 mm` bolt pattern with **`[5.0, -7.0] mm` bore eccentricity** and `6.25 mm` rear socket relief (matching real BBK / OEM SVT `65 mm` TB).
+  - **V2 Top-Mounted `2-bolt Ford IACV` Pedestal:** (`X = 156.0, Y = 20.0 mm`, `top_z = 73.5 mm`, `46.0 mm` M6 spacing, dual `Ø13.0 mm` ports, `11.8 mm` supply floor wall, internal `Ø12.4 mm` flange feed duct with cast-in `-Z` fairing web, Motorcraft `CG-756` gasket).
   - **Rear-Top (`+Z`) NPT Vacuum/PCV/Sensor Pads (behind hatches, `Z = 56 mm`):**
     - **Primary Pad (`X = +56.0, Y = +32.0 mm`):** Brake Booster (`1/4-18 NPT`), PCV Crankcase Vent (`1/4-18 NPT`), Fuel Rail Pressure Sensor FRPS (`1/8-27 NPT`).
     - **Aux Pad (`X = -52.0, Y = +26.0 mm`):** EVAP Canister Purge (`1/8-27 NPT`), DSI Vacuum-Pod / Aux MAP Reference (`1/8-27 NPT`).
 
-| CAD & Flow Cross-Sections | 3D CFD & NA Acoustic Crossover | Exterior Polish & V2 TB/IACV |
-| :---: | :---: | :---: |
-| ![Overview](fitment/01_na_dsi_manifold_overview.png) | ![Verification](fitment/03_na_dsi_airflow_verification.png) | ![Exterior](fitment/05_na_dsi_exterior_transitions_closeup.png) |
+| CAD & Flow Cross-Sections | 3D CFD & NA Acoustic Crossover | Exterior Polish & V2 TB/IACV | Real-STL 3D Full Audit |
+| :---: | :---: | :---: | :---: |
+| ![Overview](fitment/01_na_dsi_manifold_overview.png) | ![Verification](fitment/03_na_dsi_airflow_verification.png) | ![Exterior](fitment/05_na_dsi_exterior_transitions_closeup.png) | ![3D Audit](fitment/06_na_dsi_3d_full_audit.png) |
 
 > [!TIP]
 > **Full Buy-Ready BOM:** See [PARTS_LIST.md](PARTS_LIST.md) for the complete itemized list of printed parts, CNC metal valve hardware, bearings, seals, OEM gaskets, fasteners, couplers, NPT fittings, and both Path A (OEM IMRC) & Path B (vacuum pod + 12V solenoid) actuation hardware.
@@ -41,19 +41,19 @@ This Track 2 design adapts the printed composite modular split-plenum C-scroll a
 
 ## 2. Verified 3D FVM CFD, Acoustic Crossover & Structural Audit
 
-Verified by [verify_na_dsi_airflow.py](verify_na_dsi_airflow.py) (`121.13 s` runtime, results saved to [stl/na_dsi_airflow_verification.json](stl/na_dsi_airflow_verification.json)):
+Verified by [verify_na_dsi_airflow.py](verify_na_dsi_airflow.py) (`155.47 s` runtime, results saved to [stl/na_dsi_airflow_verification.json](stl/na_dsi_airflow_verification.json)):
 
 ### 2.1 Dual-Mode 3D Finite-Volume Navier-Stokes Results (`101.325 kPa`, `25 °C`, `1.1839 kg/m³`)
 
 | Metric | Long Mode (`4,200 RPM`, Valves Closed) | Short Mode (`7,000 RPM`, Valves Open) |
 | --- | :---: | :---: |
-| **Fluid Mesh Cells** | `74,876` | `75,656` |
+| **Fluid Mesh Cells** | `83,150` | `83,910` |
 | **Leaked Valve Throat Voxels** | **`0`** (100% sealed) | N/A |
 | **Mass Conservation Error** | **`0.0%`** | **`0.0%`** |
-| **Cylinder Flow Share [Cyl 1, 2, 3, 4] (%)** | `[24.63, 24.93, 25.01, 25.43]` | `[25.33, 25.22, 25.09, 24.36]` |
-| **3D Cylinder Maldistribution Spread** | **`3.21%`** | **`3.90%`** |
-| **TB-to-Plenum / Upper ΔP** | `0.662 kPa` | **`1.2352 kPa`** (`-37.9%` vs OEM `1.99 kPa`) |
-| **Flow Path Split (Short / C-Scroll)** | `0.0% / 100.0%` | `60.0% / 40.0%` |
+| **Cylinder Flow Share [Cyl 1, 2, 3, 4] (%)** | `[24.82, 24.83, 24.94, 25.41]` | `[25.15, 25.08, 25.02, 24.75]` |
+| **3D Cylinder Maldistribution Spread** | **`2.38%`** | **`1.57%`** |
+| **TB-to-Plenum / Upper ΔP** | `0.8169 kPa` | **`1.3607 kPa`** (`-31.6%` vs OEM `1.99 kPa`) |
+| **Flow Path Split (Short / C-Scroll)** | `0.0% / 100.0%` | `74.2% / 25.8%` |
 | **Peak Air Speed / Mach** | `27.7 m/s` (`M = 0.080`) | `46.9 m/s` (`M = 0.135`) |
 | **Mean TB Entry Velocity** | `19.92 m/s` | `34.25 m/s` |
 

@@ -175,11 +175,11 @@
     "bore_diameter_mm": 65.0,
     "neck_length_mm": 62.0,
     "forward_toward_head_deg": 32.0,
-    "upward_pitch_deg": 14.0,
+    "upward_pitch_deg": 30.0,
     "flange_back_offset_mm": [
-      47.582859547016604,
-      -32.113427178854394,
-      27.935375164797343
+      41.0,
+      -35.5,
+      36.0
     ],
     "neck_wall_thickness_mm": 6.5,
     "flange_width_mm": 96.0,
@@ -203,21 +203,22 @@
       "enabled": true,
       "x_center_mm": 156.0,
       "y_center_mm": 10.0,
-      "pad_length_x_mm": 48.0,
-      "pad_width_y_mm": 68.0,
+      "pad_length_x_mm": 44.0,
+      "pad_width_y_mm": 64.0,
       "pad_corner_radius_mm": 8.0,
-      "top_z_mm": 65.6,
+      "top_z_mm": 73.5,
       "base_z_mm": 18.0,
-      "skirt_flare_neg_x_mm": 14.0,
+      "skirt_flare_neg_x_mm": 4.0,
       "skirt_flare_pos_x_mm": 4.0,
-      "base_width_y_mm": 80.0,
+      "base_width_y_mm": 68.0,
       "top_chamfer_mm": 2.2,
       "bolt_spacing_y_mm": 46.0,
       "bolt_pilot_diameter_mm": 5.2,
       "bolt_depth_mm": 14.0,
       "port_spacing_x_mm": 22.0,
       "port_diameter_mm": 13.0,
-      "supply_pocket_bottom_z_mm": 48.0,
+      "supply_pocket_bottom_z_mm": 53.8,
+      "supply_elbow_z_mm": 60.0,
       "side_supply_tap_diameter_mm": 11.1,
       "side_supply_tap_z_mm": 54.5,
       "side_supply_tap_face": "pos_y",
@@ -2653,9 +2654,9 @@
       ],
       "route_path_xyz_mm": [
         [
-          175.0,
-          -28.0,
-          53.8
+          172.0,
+          -22.0,
+          62.2
         ]
       ],
       "round_transition_approach_uv_mm": [],
@@ -2676,7 +2677,7 @@
     "bolt_angles_deg": [
       25.0,
       108.0,
-      150.0,
+      200.0,
       228.0,
       285.0,
       335.0

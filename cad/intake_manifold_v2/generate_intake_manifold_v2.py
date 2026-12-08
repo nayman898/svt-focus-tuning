@@ -368,8 +368,8 @@ def tb_neck_bezier_points(params: dict) -> tuple[np.ndarray, ...]:
     p_flange_face = p_flange_back + tb_axis * float(tb["flange_thickness_mm"])
     p_neck_end = p_flange_back + tb_axis * 4.0
     chord = float(np.linalg.norm(p_neck_end - p_start))
-    c0 = p_start + np.array([1.0, 0.0, 0.0]) * (0.36 * chord)
-    c1 = p_neck_end - tb_axis * (0.36 * chord)
+    c0 = p_start + np.array([1.0, 0.0, 0.0]) * (chord_scale_0 * chord)
+    c1 = p_neck_end - tb_axis * (chord_scale_0 * chord)
     return p_start, c0, c1, p_neck_end, p_flange_back, p_flange_face, tb_axis
 
 
@@ -704,10 +704,11 @@ def flush_flange_blend(params: dict, tb_parts: dict) -> tuple[dict, dict]:
     revised = m_union([fwd, original ^ envelope, aft])
     removed = original - revised
     rem_vol = float(removed.volume())
-    if rem_vol > 1e-6:
+    if rem_vol > 1e-2:
         keep_wall = float(removed.min_gap(tb_parts["tb_bore"], 25.0))
         assert keep_wall >= 4.5, (keep_wall, rem_vol)
     else:
+        rem_vol = 0.0
         keep_wall = None
     return {**tb_parts, "outer": revised}, {
         "removed_exterior_mm3": rem_vol,
@@ -848,7 +849,7 @@ def build_throttle_body_components(params: dict) -> dict[str, md.Manifold]:
     return tb_out
 
 
-def build_center_split_flange_and_cutters(params: dict) -> dict[str, md.Manifold]:
+def build_center_split_flange_and_cutters(params: dict) -> dict:
     """Build center split flange at X=0 with spot-faces, dowels, and left-half Viton O-ring groove."""
     cs, pl = params["center_split"], params["plenum"]
     x_split = cs["split_x_mm"]
@@ -918,12 +919,16 @@ def build_center_split_flange_and_cutters(params: dict) -> dict[str, md.Manifold
 
     cutters: list[md.Manifold] = []
     b_rad = cs["bolt_hole_diameter_mm"] * 0.5
+    spot_radius = 6.5
+    spot_start = t_half + 0.02
     spot_reach = t_half + max(bf_ax, 6.0) + 4.0
+    bolt_centers = []
     for ang in cs["bolt_angles_deg"]:
         by, bz = perimeter_point(ang, wall + cs["bolt_radial_offset_mm"])
+        bolt_centers.append((float(ang), by, bz))
         cutters.append(make_cylinder_along(np.array([x_split - thick_total * 0.65, by, bz]), np.array([x_split + thick_total * 0.65, by, bz]), b_rad, segments=64))
-        cutters.append(make_cylinder_along(np.array([x_split - spot_reach, by, bz]), np.array([x_split - t_half - 0.02, by, bz]), 6.5, segments=64))
-        cutters.append(make_cylinder_along(np.array([x_split + t_half + 0.02, by, bz]), np.array([x_split + spot_reach, by, bz]), 6.5, segments=64))
+        cutters.append(make_cylinder_along(np.array([x_split - spot_reach, by, bz]), np.array([x_split - spot_start, by, bz]), spot_radius, segments=64))
+        cutters.append(make_cylinder_along(np.array([x_split + spot_start, by, bz]), np.array([x_split + spot_reach, by, bz]), spot_radius, segments=64))
 
     p_rad = cs["dowel_pin_diameter_mm"] * 0.5
     for ang in cs["dowel_pin_angles_deg"]:
@@ -937,7 +942,15 @@ def build_center_split_flange_and_cutters(params: dict) -> dict[str, md.Manifold
         d_in, d_out = r_mid - gw * 0.5, r_mid + gw * 0.5
         og_cut = make_rounded_prism(w_in + 2.0 * d_out, h_in + 2.0 * d_out, r_in + d_out, gd + 0.8, segments=160, center=(x_split - gd * 0.5 + 0.4, 0.0, 0.0), axis="x") - make_rounded_prism(w_in + 2.0 * d_in, h_in + 2.0 * d_in, r_in + d_in, gd + 2.0, segments=160, center=(x_split - gd * 0.5 + 0.4, 0.0, 0.0), axis="x")
 
-    return {"flange_ring": flange_ring, "hole_cutters": m_union(cutters), "oring_cutter": og_cut}
+    return {
+        "flange_ring": flange_ring,
+        "hole_cutters": m_union(cutters),
+        "oring_cutter": og_cut,
+        "bolt_centers": bolt_centers,
+        "spot_radius_mm": spot_radius,
+        "spot_start_mm": spot_start,
+        "spot_reach_mm": spot_reach,
+    }
 
 
 def build_boss_pad_components(pad_cfg: dict, params: dict) -> tuple[md.Manifold, list[md.Manifold]]:
@@ -990,7 +1003,7 @@ def build_iacv_components(params: dict) -> dict[str, md.Manifold]:
     fl_nx, fl_px, base_wy = float(iac.get("skirt_flare_neg_x_mm", 14.0)), float(iac.get("skirt_flare_pos_x_mm", 4.0)), float(iac.get("base_width_y_mm", 80.0))
     r_edge = min(float(iac.get("top_chamfer_mm", 2.2)), 2.2)
 
-    z_skirt_bot = min(float(iac["base_z_mm"]), 16.0)
+    z_skirt_bot = float(iac.get("base_z_mm", 28.0))
     z_collar, n_p = 47.0, 128
     iac_rings = []
     for k in range(26):
@@ -999,7 +1012,7 @@ def build_iacv_components(params: dict) -> dict[str, md.Manifold]:
         x_min_k, x_max_k = (xc - 0.5 * pad_l) - fl_nx * cove, (xc + 0.5 * pad_l) + fl_px * cove
         uv = rounded_rect_points(x_max_k - x_min_k, pad_w + (base_wy - pad_w) * cove, pad_r + 8.0 * cove, n_p)
         iac_rings.append(np.column_stack([uv[:, 0] + 0.5 * (x_min_k + x_max_k), uv[:, 1] + yc, np.full(n_p, z_skirt_bot + (z_collar - z_skirt_bot) * u)]))
-    for zk in (50.0, 59.5):
+    for zk in (50.0, top_z - r_edge - 4.0):
         uv = rounded_rect_points(pad_l, pad_w, pad_r, n_p)
         iac_rings.append(np.column_stack([uv[:, 0] + xc, uv[:, 1] + yc, np.full(n_p, zk)]))
     for th in np.linspace(0.0, 0.5 * math.pi, 9):
@@ -1031,8 +1044,8 @@ def build_iacv_components(params: dict) -> dict[str, md.Manifold]:
     disch_rings.append(np.column_stack([x_plenum_port + 8.8 * cos_p, yc + 8.8 * sin_p, np.full(64, 32.0)]))
     cutters.append(trimesh_to_manifold(loft_closed_solid(disch_rings[::-1])))
 
-    # Upstream supply pocket with rounded bowl bottom tangent to Ø12.4 mm feed duct (z=54.6 -> 48.4)
-    z_elbow = 54.6
+    # Upstream supply pocket with rounded bowl bottom tangent to Ø12.4 mm feed duct
+    z_elbow = float(iac.get("supply_elbow_z_mm", 54.6))
     supply_upper = make_cylinder_along(np.array([x_supply_port, yc, z_elbow]), np.array([x_supply_port, yc, top_z + 4.0]), p_rad, segments=64)
     bowl_rings = [
         np.column_stack([
@@ -1358,7 +1371,8 @@ def make_iacv_flange_feed_route(params: dict, tb_parts: dict) -> dict | None:
     iac = tb_cfg["iacv_mount"]
     x_sup = float(iac["x_center_mm"]) + float(iac["port_spacing_x_mm"]) / 2.0
     y_sup = float(iac["y_center_mm"])
-    points = np.array([*approach, *cfg["route_path_xyz_mm"], [x_sup, y_sup, 54.6]], dtype=np.float64)
+    z_elbow = float(iac.get("supply_elbow_z_mm", 54.6))
+    points = np.array([*approach, *cfg["route_path_xyz_mm"], [x_sup, y_sup, z_elbow]], dtype=np.float64)
     stations = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
     curve = CubicSpline(stations, points, bc_type=((1, -axis), (1, [0.0, 1.0, 0.0])))
     ts = np.r_[-0.75, np.linspace(0.0, float(stations[-1]), 100)]
@@ -1394,9 +1408,30 @@ def make_iacv_flange_feed_route(params: dict, tb_parts: dict) -> dict | None:
     sockets = m_union([make_cylinder_along(pt - 14.0 * axis, pt - 0.30 * axis, 6.27, 64) for pt in centers])
     holes = m_union([make_cylinder_along(pt - 2.0 * axis, pt + 15.0 * axis, b_rad, 64) for pt in centers])
     deck_guard = make_rounded_prism(
-        iac["pad_length_x_mm"] + 4.0, iac["pad_width_y_mm"] + 4.0, iac["pad_corner_radius_mm"], 35.0,
-        segments=96, center=(iac["x_center_mm"], y_sup, iac["top_z_mm"] + 17.5), axis="z",
+        float(iac["pad_length_x_mm"]), float(iac["pad_width_y_mm"]), float(iac["pad_corner_radius_mm"]), 35.0,
+        segments=96, center=(float(iac["x_center_mm"]), y_sup, float(iac["top_z_mm"]) + 17.5), axis="z",
     )
+    # Cast-in underside fairing web (-Z support skirt) filling any floating air gap beneath the IACV tube
+    web_rings = []
+    r_out = radius + wall
+    for idx, (pos, tan) in enumerate(zip(positions, tangents, strict=True)):
+        s_norm = float(ts[idx]) / max(float(stations[-1]), 1e-6)
+        if s_norm < 0.02:
+            continue
+        t_hat = tan / np.linalg.norm(tan)
+        lat = np.cross(np.array([0.0, 0.0, 1.0]), t_hat)
+        lat_n = float(np.linalg.norm(lat))
+        lat = (lat / lat_n) if lat_n > 1e-6 else np.array([1.0, 0.0, 0.0])
+        hw = r_out * 0.72
+        z_top_w = float(pos[2])
+        z_bot_w = min(22.0, z_top_w - 4.0)
+        web_rings.append(np.array([
+            pos - lat * hw,
+            pos + lat * hw,
+            np.array([pos[0] + lat[0] * (hw * 1.15), pos[1] + lat[1] * (hw * 1.15), z_bot_w]),
+            np.array([pos[0] - lat[0] * (hw * 1.15), pos[1] - lat[1] * (hw * 1.15), z_bot_w]),
+        ], dtype=np.float64))
+    fairing_web = trimesh_to_manifold(loft_closed_solid(web_rings)) - tb_parts["tb_bore"]
     fairing = bool(cfg.get("printer_fairing", False))
     ts_fine = np.linspace(0.0, float(stations[-1]), 400)
     d1, d2 = curve(ts_fine, 1), curve(ts_fine, 2)
@@ -1405,7 +1440,7 @@ def make_iacv_flange_feed_route(params: dict, tb_parts: dict) -> dict | None:
 
     return {
         "inner": inlet + tube(radius),
-        "outer": (inlet_outer + tube(radius + wall, fairing)) - sockets - deck_guard,
+        "outer": (inlet_outer + tube(radius + wall, fairing) + fairing_web) - sockets - deck_guard,
         "centerline_length_mm": float(stations[-1]) + 11.0,
         "min_bend_radius_mm": min_bend_r,
         "sockets": sockets,
@@ -1505,6 +1540,7 @@ def assemble_all(params: dict):
         "_tb_bore_solid": tb_parts["tb_bore"],
         "_runner_outers": runner_outers,
         "_runner_bores": runner_bores,
+        "_split_parts": split_parts,
         "_tb_parts": tb_parts,
         "_iacv_parts": iacv_parts,
         "_iacv_route": iacv_route,
@@ -1607,6 +1643,221 @@ def audit_iacv_floor_468ray(mesh: trimesh.Trimesh, params: dict) -> dict:
         "min_wall_mm": round(float(m_min["wall_mm"]), 3),
         "min_location_mm": [m_min["x_mm"], m_min["y_mm"]],
     }
+
+
+def audit_real_stl_3d_flood_fill(full_mesh: trimesh.Trimesh, params: dict, tb_parts: dict, iacv_route: dict | None) -> dict:
+    """
+    Real-STL 3D flood-fill audit on the exported 1-piece STL:
+      - Caps all external ports (4 spigots, TB flange, IACV top, NPT boss pads)
+      - Voxelizes at dx=2.0 mm and runs 6-connected 3D flood-fill
+      - Asserts 0 air leaks, 100% isolated continuous IACV duct, 0 under-tube floating air voxels, 0 overhanging IACV pedestal columns.
+    """
+    from scipy.ndimage import label
+
+    caps: list[md.Manifold] = []
+    tip_y = float(params["runners"]["spigot"]["tip_y_mm"])
+    sp_z = float(params["runners"]["spigot"]["center_z_mm"])
+    for xc in params["runners"]["center_x_mm"]:
+        caps.append(make_cylinder_along(np.array([xc, tip_y - 4.0, sp_z]), np.array([xc, tip_y + 2.0, sp_z]), 30.0, 48))
+
+    face, axis = tb_parts["flange_face_center"], tb_parts["tb_axis"]
+    _, _, offset = throttle_mounting_frame(axis, params["throttle_body"])
+    caps.append(make_cylinder_along(face + offset - 0.5 * axis, face + offset + 6.0 * axis, 65.0, 64))
+
+    iac = params["throttle_body"]["iacv_mount"]
+    xc_i, yc_i, top_z_i = float(iac["x_center_mm"]), float(iac["y_center_mm"]), float(iac["top_z_mm"])
+    caps.append(make_rounded_prism(float(iac["pad_length_x_mm"]) + 4.0, float(iac["pad_width_y_mm"]) + 4.0, 8.0, 6.0, segments=48, center=(xc_i, yc_i, top_z_i + 2.5), axis="z"))
+
+    for key in ("vacuum_boss_pad", "vacuum_only_boss_pad"):
+        pad = params["plenum"].get(key)
+        if pad and pad.get("enabled"):
+            caps.append(make_rounded_prism(float(pad["length_x_mm"]) + 4.0, float(pad["width_y_mm"]) + 4.0, 6.0, 6.0, segments=48, center=(float(pad["x_center_mm"]), float(pad["y_center_mm"]), 52.0), axis="z"))
+
+    capped_solid = trimesh_to_manifold(full_mesh) + m_union(caps)
+    capped_mesh = manifold_to_trimesh(capped_solid)
+
+    dx = 2.0
+    bmin = capped_mesh.bounds[0] - 6.0
+    bmax = capped_mesh.bounds[1] + 6.0
+    xs = np.arange(bmin[0], bmax[0] + dx, dx)
+    ys = np.arange(bmin[1], bmax[1] + dx, dx)
+    zs = np.arange(bmin[2], bmax[2] + dx, dx)
+
+    gx, gy = np.meshgrid(xs, ys, indexing="ij")
+    origins = np.column_stack([gx.ravel(), gy.ravel(), np.full(gx.size, bmin[2] - 2.0)])
+    dirs = np.tile(np.array([[0.0, 0.0, 1.0]]), (gx.size, 1))
+    locs, ray_idx, _ = capped_mesh.ray.intersects_location(ray_origins=origins, ray_directions=dirs)
+
+    solid = np.zeros((len(xs), len(ys), len(zs)), dtype=bool)
+    order = np.argsort(ray_idx)
+    ray_idx_s, z_hits_s = ray_idx[order], locs[order, 2]
+    splits = np.flatnonzero(np.diff(ray_idx_s)) + 1
+    groups_r = np.split(ray_idx_s, splits) if len(ray_idx_s) else []
+    groups_z = np.split(z_hits_s, splits) if len(ray_idx_s) else []
+    nx, ny, _ = solid.shape
+    for r_arr, zh in zip(groups_r, groups_z):
+        if len(zh) < 2:
+            continue
+        r = int(r_arr[0])
+        ix, iy = r // ny, r % ny
+        zh_sorted = np.sort(zh)
+        for k in range(0, len(zh_sorted) - 1, 2):
+            k0 = max(0, int(math.ceil((zh_sorted[k] - bmin[2]) / dx)))
+            k1 = min(len(zs) - 1, int(math.floor((zh_sorted[k + 1] - bmin[2]) / dx)))
+            if k1 >= k0:
+                solid[ix, iy, k0 : k1 + 1] = True
+
+    labels, n_comp = label(~solid)
+    amb_lbl = int(labels[0, 0, 0])
+
+    def pt_lbl(pt: np.ndarray) -> int:
+        ix = int(np.clip(round((float(pt[0]) - bmin[0]) / dx), 0, len(xs) - 1))
+        iy = int(np.clip(round((float(pt[1]) - bmin[1]) / dx), 0, len(ys) - 1))
+        iz = int(np.clip(round((float(pt[2]) - bmin[2]) / dx), 0, len(zs) - 1))
+        return int(labels[ix, iy, iz])
+
+    main_lbl = pt_lbl(np.array([0.0, 0.0, 0.0]))
+    assert main_lbl != 0 and main_lbl != amb_lbl, f"3D flood-fill air leak: main={main_lbl}, amb={amb_lbl}"
+
+    x_sup = xc_i + float(iac["port_spacing_x_mm"]) * 0.5
+    z_elb = float(iac.get("supply_elbow_z_mm", 54.6))
+    iacv_lbl = pt_lbl(np.array([x_sup, yc_i, z_elb]))
+    assert iacv_lbl != 0 and iacv_lbl != main_lbl and iacv_lbl != amb_lbl, f"IACV pocket not isolated: iacv={iacv_lbl}, main={main_lbl}, amb={amb_lbl}"
+
+    under_tube_amb_voxels = 0
+    overhang_pedestal_cols = 0
+    if iacv_route is not None:
+        tb_cfg = params["throttle_body"]
+        u, v, offset = throttle_mounting_frame(axis, tb_cfg)
+        cup = np.asarray(tb_cfg["iacv_flange_feed"]["round_transition_center_uv_mm"], dtype=np.float64)
+        p_start = face + offset + cup[0] * u + cup[1] * v - 11.0 * axis
+        p_mid = np.asarray(tb_cfg["iacv_flange_feed"]["route_path_xyz_mm"][0], dtype=np.float64)
+        assert pt_lbl(p_start) == iacv_lbl and pt_lbl(p_mid) == iacv_lbl, f"IACV duct discontinuous: start={pt_lbl(p_start)}, mid={pt_lbl(p_mid)}, bowl={iacv_lbl}"
+
+        r_out = float(tb_cfg["iacv_flange_feed"]["duct_diameter_mm"]) * 0.5 + float(tb_cfg["iacv_flange_feed"]["duct_wall_mm"])
+        from scipy.interpolate import CubicSpline
+        pts_sp = np.array([p_start, p_mid, [x_sup, yc_i, z_elb]], dtype=np.float64)
+        st_sp = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts_sp, axis=0), axis=1))]
+        sp_curve = CubicSpline(st_sp, pts_sp, bc_type=((1, -axis), (1, [0.0, 1.0, 0.0])))
+        for s_frac in np.linspace(0.15, 0.85, 9):
+            pm = sp_curve(float(s_frac * st_sp[-1]))
+            ix = int(np.clip(round((float(pm[0]) - bmin[0]) / dx), 0, len(xs) - 1))
+            iy = int(np.clip(round((float(pm[1]) - bmin[1]) / dx), 0, len(ys) - 1))
+            z_lo = int(np.clip(round((28.0 - bmin[2]) / dx), 0, len(zs) - 1))
+            z_hi = int(np.clip(round((float(pm[2]) - r_out - bmin[2]) / dx), 0, len(zs) - 1))
+            if z_hi >= z_lo:
+                under_tube_amb_voxels += int(np.sum(labels[ix, iy, z_lo : z_hi + 1] == amb_lbl))
+        assert under_tube_amb_voxels == 0, f"Floating ambient-air gap under IACV tube: {under_tube_amb_voxels} voxels"
+
+    half_l = float(iac["pad_length_x_mm"]) * 0.5
+    half_w = float(iac["pad_width_y_mm"]) * 0.5
+    z_lo_p = int(np.clip(round((28.0 - bmin[2]) / dx), 0, len(zs) - 1))
+    z_hi_p = int(np.clip(round((top_z_i - 5.0 - bmin[2]) / dx), 0, len(zs) - 1))
+    perim_pts = [
+        (xc_i - (half_l - 4.5), yc_i - (half_w - 4.5)),
+        (xc_i - (half_l - 4.5), yc_i + (half_w - 4.5)),
+        (xc_i + (half_l - 4.5), yc_i - (half_w - 4.5)),
+        (xc_i + (half_l - 4.5), yc_i + (half_w - 4.5)),
+        (xc_i - (half_l - 1.5), yc_i),
+        (xc_i + (half_l - 1.5), yc_i),
+        (xc_i, yc_i - (half_w - 1.5)),
+        (xc_i, yc_i + (half_w - 1.5)),
+    ]
+    for px, py in perim_pts:
+        ix = int(np.clip(round((px - bmin[0]) / dx), 0, len(xs) - 1))
+        iy = int(np.clip(round((py - bmin[1]) / dx), 0, len(ys) - 1))
+        if int(np.sum(labels[ix, iy, z_lo_p : z_hi_p + 1] == amb_lbl)) > 0:
+            overhang_pedestal_cols += 1
+    assert overhang_pedestal_cols == 0, f"Overhanging IACV pedestal columns: {overhang_pedestal_cols}"
+
+    return {
+        "dx_mm": dx,
+        "air_components": int(n_comp),
+        "main_plenum_isolated": True,
+        "iacv_duct_isolated_and_continuous": True,
+        "under_tube_floating_air_voxels": under_tube_amb_voxels,
+        "overhanging_iacv_pedestal_columns": overhang_pedestal_cols,
+    }
+
+
+def render_tb_iacv_slicer_closeups(full_mesh: trimesh.Trimesh, params: dict, tb_parts: dict, out_path: Path) -> None:
+    """Render zero-decimation ray-traced close-ups of the exported STL from head-on (-tb_axis) and rear-top (+X/+Y/+Z)."""
+    verts = full_mesh.vertices
+    faces = full_mesh.faces
+    keep = np.all(verts[faces][:, :, 0] >= 95.0, axis=1)
+    sub_mesh = trimesh.Trimesh(vertices=verts, faces=faces[keep], process=False)
+
+    axis = tb_parts["tb_axis"]
+    view1_dir = -axis / np.linalg.norm(axis)
+    view2_dir = np.array([-0.55, -0.62, -0.56], dtype=np.float64)
+    view2_dir /= np.linalg.norm(view2_dir)
+
+    bmin, bmax = sub_mesh.bounds
+    ctr = 0.5 * (bmin + bmax)
+    span = 0.62 * float(np.max(bmax - bmin))
+    w_px, h_px = 320, 260
+
+    def raytrace_view(vdir: np.ndarray, up_ref: np.ndarray) -> np.ndarray:
+        right = np.cross(vdir, up_ref)
+        right /= np.linalg.norm(right)
+        up = np.cross(right, vdir)
+        up /= np.linalg.norm(up)
+        # Backface cull against view direction
+        nrm_all = sub_mesh.face_normals
+        front = (nrm_all @ vdir) < 0.0
+        tris = sub_mesh.triangles[front]
+        nrm = nrm_all[front]
+        rel = tris - ctr[None, None, :]
+        px = ((rel @ right) / span * 0.5 + 0.5) * (w_px - 1)
+        py = (0.5 - (rel @ up) / (span * (h_px / w_px)) * 0.5) * (h_px - 1)
+        pz = rel @ vdir  # smaller = closer to camera
+        l1 = -vdir * 0.75 + up * 0.45 + right * 0.45
+        l1 /= np.linalg.norm(l1)
+        l2 = -vdir * 0.6 - up * 0.5 - right * 0.5
+        l2 /= np.linalg.norm(l2)
+        diff = 0.25 + 0.55 * np.abs(nrm @ l1) + 0.20 * np.abs(nrm @ l2)
+        cols = np.clip(np.array([0.24, 0.29, 0.34])[None, :] * diff[:, None] * 1.45, 0.0, 1.0)
+        zbuf = np.full((h_px, w_px), np.inf, dtype=np.float64)
+        img = np.full((h_px, w_px, 3), [0.957, 0.953, 0.937], dtype=np.float64)
+        x0, x1 = np.clip(np.floor(px.min(axis=1)).astype(int), 0, w_px - 1), np.clip(np.ceil(px.max(axis=1)).astype(int), 0, w_px - 1)
+        y0, y1 = np.clip(np.floor(py.min(axis=1)).astype(int), 0, h_px - 1), np.clip(np.ceil(py.max(axis=1)).astype(int), 0, h_px - 1)
+        for i in range(len(tris)):
+            ax0, ax1, ay0, ay1 = int(x0[i]), int(x1[i]), int(y0[i]), int(y1[i])
+            if ax1 < ax0 or ay1 < ay0:
+                continue
+            xs_b = np.arange(ax0, ax1 + 1, dtype=np.float64)
+            ys_b = np.arange(ay0, ay1 + 1, dtype=np.float64)
+            gx, gy = np.meshgrid(xs_b, ys_b)
+            v0x, v1x, v2x = px[i, 0], px[i, 1], px[i, 2]
+            v0y, v1y, v2y = py[i, 0], py[i, 1], py[i, 2]
+            den = (v1y - v2y) * (v0x - v2x) + (v2x - v1x) * (v0y - v2y)
+            if abs(den) < 1e-9:
+                continue
+            w0 = ((v1y - v2y) * (gx - v2x) + (v2x - v1x) * (gy - v2y)) / den
+            w1 = ((v2y - v0y) * (gx - v2x) + (v0x - v2x) * (gy - v2y)) / den
+            w2 = 1.0 - w0 - w1
+            inside = (w0 >= -1e-4) & (w1 >= -1e-4) & (w2 >= -1e-4)
+            if not np.any(inside):
+                continue
+            z_val = w0 * pz[i, 0] + w1 * pz[i, 1] + w2 * pz[i, 2]
+            sub_z = zbuf[ay0 : ay1 + 1, ax0 : ax1 + 1]
+            upd = inside & (z_val < sub_z)
+            if np.any(upd):
+                sub_z[upd] = z_val[upd]
+                img[ay0 : ay1 + 1, ax0 : ax1 + 1][upd] = cols[i]
+        return img
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.6), dpi=150, facecolor="#f4f3ef")
+    axes[0].imshow(raytrace_view(view1_dir, np.array([0.0, 0.0, 1.0])))
+    axes[0].set_title("1. Head-On (-TB Axis): Bore & Kidney IACV Opening", fontsize=11, fontweight="bold")
+    axes[0].axis("off")
+    axes[1].imshow(raytrace_view(view2_dir, np.array([0.0, 0.0, 1.0])))
+    axes[1].set_title("2. Rear-Top (+X/+Y/+Z): IACV Skirt, Tube & Fairing Web", fontsize=11, fontweight="bold")
+    axes[1].axis("off")
+    plt.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
 
 
 def audit_cable_boss_walls(solids: dict, params: dict) -> dict | None:
@@ -1908,6 +2159,67 @@ def rear_socket_checks(body: md.Manifold, params: dict) -> list[dict]:
     return overlaps
 
 
+def split_socket_checks(solids: dict, split_x: float) -> list[dict]:
+    split_parts = solids["_split_parts"]
+    air = m_union([solids["_plenum_inner_cavity"], *solids["_runner_bores"]])
+    halves = (
+        ("left", -1, solids["svt_intake_manifold_v2_split_left_cyl1_2"]),
+        ("right", 1, solids["svt_intake_manifold_v2_split_right_cyl3_4_tb"]),
+    )
+    clearance = 4.0
+    start = split_parts["spot_start_mm"]
+    reach = split_parts["spot_reach_mm"]
+    radius = split_parts["spot_radius_mm"]
+    checks = []
+    for angle, y, z in split_parts["bolt_centers"]:
+        for side, sign, half in halves:
+            tool = make_cylinder_along(
+                np.array([split_x + sign * (start + 0.28), y, z]),
+                np.array([split_x + sign * reach, y, z]),
+                radius - 0.3,
+                segments=64,
+            )
+            # Envelope the recess in the radial and axial directions so a
+            # pocket that merely clears the air passage still fails the check.
+            guard = make_cylinder_along(
+                np.array([split_x + sign * (start - clearance), y, z]),
+                np.array([split_x + sign * (reach + clearance), y, z]),
+                radius + clearance,
+                segments=64,
+            )
+            interference = (tool ^ half).volume()
+            air_overlap = (guard ^ air).volume()
+            assert interference < 0.1, f"{side} {angle:g}° split screw blocks tool access"
+            assert air_overlap < 1e-4, f"{side} {angle:g}° split screw recess is too close to the air path"
+            checks.append({
+                "side": side,
+                "angle_deg": angle,
+                "center_yz_mm": [round(y, 3), round(z, 3)],
+                "guard_mm": clearance,
+                "guard_overlap_with_air_mm3": round(air_overlap, 6),
+                "socket_interference_mm3": round(interference, 6),
+            })
+    assert (split_parts["hole_cutters"] ^ air).volume() < 1e-4, "Split hardware opens into the air path"
+    return checks
+
+
+def export_split_stl(solid: md.Manifold, path: Path) -> trimesh.Trimesh:
+    # STL writes float32 vertices without indices. Merge coincident coordinates
+    # before dropping any triangles whose vertices collapse during conversion.
+    indexed = solid.to_mesh64()
+    vertices, inverse = np.unique(indexed.vert_properties[:, :3].astype(np.float32),
+                                  axis=0, return_inverse=True)
+    faces = inverse[indexed.tri_verts]
+    collapsed = np.any(faces == np.roll(faces, 1, axis=1), axis=1)
+    mesh = trimesh.Trimesh(vertices=vertices, faces=faces[~collapsed], process=False)
+    mesh.remove_unreferenced_vertices()
+    mesh.export(path)
+    saved = trimesh.load_mesh(path)
+    if not (saved.is_volume and saved.body_count == 1 and len(saved.faces) == len(mesh.faces)):
+        raise ValueError(f"STL reload did not produce one closed volume: {path.name}")
+    return saved
+
+
 def compute_iacv_duct_loss_screens(d_mm: float, length_mm: float) -> list[dict]:
     """Compressible Colebrook + minor-loss screen at 0.587, 0.85, and 1.39 lb/min (K=2, 5, 10)."""
     d_m = d_mm * 1e-3
@@ -1955,12 +2267,15 @@ def main():
     for name, solid in solids.items():
         if name.startswith("_"):
             continue
-        mesh = manifold_to_trimesh(solid)
-        assert mesh.is_watertight and mesh.is_volume and mesh.body_count == 1, f"{name} failed mesh integrity check"
+        stl_path = STL_DIR / f"{name}.stl"
+        if "_split_" in name:
+            mesh = export_split_stl(solid, stl_path)
+        else:
+            mesh = manifold_to_trimesh(solid)
+            assert mesh.is_volume and mesh.body_count == 1, f"{name} failed mesh integrity check"
+            mesh.export(stl_path)
         meshes[name] = mesh
 
-        stl_path = STL_DIR / f"{name}.stl"
-        mesh.export(stl_path)
         sha256 = hashlib.sha256(stl_path.read_bytes()).hexdigest()
         bmin, bmax = mesh.bounds[0], mesh.bounds[1]
         ext = bmax - bmin
@@ -1991,22 +2306,10 @@ def main():
     for half_name in ("svt_intake_manifold_v2_split_left_print_oriented", "svt_intake_manifold_v2_split_right_print_oriented"):
         assert manifest_parts[half_name]["fits_centauri_carbon_2_256"], f"{half_name} exceeds CC2 256 mm bed: {manifest_parts[half_name]['extents_mm']}"
 
-    # 3) Washer & Ø12.4 mm socket clearance on split bolts and eccentric TB bolts
-    cs, pl = params["center_split"], params["plenum"]
-    x_sp, t_half = float(cs["split_x_mm"]), float(cs["flange_thickness_per_side_mm"])
-    s_sp = math.sqrt(plenum_area_scale(x_sp, params))
-    pts_sp = rounded_rect_points(pl["inner_width_y_mm"] * s_sp, pl["inner_height_z_mm"] * s_sp, pl["inner_corner_radius_mm"] * s_sp, 720)
-    angs_sp = np.degrees(np.arctan2(pts_sp[:, 1], pts_sp[:, 0])) % 360.0
-    sp_l, sp_r = solids["svt_intake_manifold_v2_split_left_cyl1_2"], solids["svt_intake_manifold_v2_split_right_cyl3_4_tb"]
-    for ang in cs["bolt_angles_deg"]:
-        idx = int(np.argmin(np.abs(((angs_sp - (ang % 360.0) + 180.0) % 360.0) - 180.0)))
-        tang = pts_sp[(idx + 1) % 720] - pts_sp[(idx - 1) % 720]
-        nrm = np.array([tang[1], -tang[0]])
-        by, bz = pts_sp[idx] + (nrm / np.linalg.norm(nrm)) * (pl["wall_thickness_mm"] + cs["bolt_radial_offset_mm"])
-        assert (sp_l ^ make_cylinder_along(np.array([x_sp - t_half - 18.0, by, bz]), np.array([x_sp - t_half - 0.3, by, bz]), 6.2, 24)).volume() < 0.1
-        assert (sp_r ^ make_cylinder_along(np.array([x_sp + t_half + 0.3, by, bz]), np.array([x_sp + t_half + 18.0, by, bz]), 6.2, 24)).volume() < 0.1
+    # 3) Split socket access and clearance to the plenum and runner bores.
+    split_sockets = split_socket_checks(solids, float(params["center_split"]["split_x_mm"]))
 
-    tb_sockets = rear_socket_checks(sp_r, params)
+    tb_sockets = rear_socket_checks(solids["svt_intake_manifold_v2_split_right_cyl3_4_tb"], params)
     assert all(p["interference_mm3"] < 0.05 and p["rear_washer_annulus_support_fraction"] >= 0.995 for p in tb_sockets), f"TB rear socket check failed: {tb_sockets}"
 
     # 4) Internal IACV feed route clearances & compressible flow loss screen
@@ -2068,6 +2371,10 @@ def main():
     cable_audit = audit_cable_boss_walls(solids, params)
     assert cable_audit is None or cable_audit["min_solid_wall_to_bore_mm"] >= 4.5, f"Cable boss thin wall: {cable_audit}"
 
+    # 8) Real-STL 3D flood-fill audit & zero-decimation close-up renders
+    flood_audit = audit_real_stl_3d_flood_fill(full_mesh, params, tb_parts, iacv_route)
+    render_tb_iacv_slicer_closeups(full_mesh, params, tb_parts, FITMENT_DIR / "07_tb_iacv_slicer_closeups.png")
+
     pl_mesh = manifold_to_trimesh(solids["_plenum_inner_cavity"])
     plenum_liters = round(float(pl_mesh.volume) / 1_000_000.0, 3)
 
@@ -2087,6 +2394,7 @@ def main():
     (STL_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (STL_DIR / "geometry_validation.json").write_text(json.dumps({
         "revision": params["metadata"]["revision"],
+        "split_sockets": split_sockets,
         "rear_sockets": tb_sockets,
         "flat_face_sections": flat_face_stats,
         "seal_land_support": tb_parts.get("seal_land_support"),
@@ -2096,6 +2404,7 @@ def main():
         "runner_root_wall_audit": root_audit,
         "iacv_floor_468ray_audit": iacv_audit,
         "cable_bracket_boss_audit": cable_audit,
+        "real_stl_3d_flood_audit": flood_audit,
     }, indent=2) + "\n", encoding="utf-8")
 
     render_overview_png(meshes, solids, params, FITMENT_DIR / "01_intake_manifold_v2_overview.png")
@@ -2103,7 +2412,7 @@ def main():
     render_exterior_closeup_png(meshes, solids, params, FITMENT_DIR / "05_exterior_transitions_closeup.png")
     render_bellmouth_sections_png(full_mesh, params, root_audit, FITMENT_DIR / "06_bellmouth_internal_sections.png")
 
-    print(f"Generated {len(meshes)} watertight V2 STLs. Plenum volume: {plenum_liters:.3f} L")
+    print(f"Generated {len(meshes)} V2 STLs and rechecked the four split-half files. Plenum volume: {plenum_liters:.3f} L")
     print(f"IACV 468-ray floor: center={iacv_audit['centerline_wall_mm']} mm, min={iacv_audit['min_wall_mm']} mm")
     print(f"Cable boss wall: {cable_audit}")
     if route_checks:

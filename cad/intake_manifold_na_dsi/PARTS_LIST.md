@@ -8,10 +8,10 @@ Everything required to print, machine, assemble, seal, actuate, and bench-test t
 
 | Qty | Item / File | Material / Spec | Notes |
 | :---: | --- | --- | --- |
-| `1` | `stl/svt_na_dsi_manifold_split_left_print_oriented.stl` | **PPA-CF** or **PAHT-CF** (`1002.58 cm³`, `~1.26 kg` w/ right) | Left half (`203.62 × 232.00 × 193.48 mm`, CC2 `256³` fit) |
-| `1` | `stl/svt_na_dsi_manifold_split_right_print_oriented.stl` | **PPA-CF** or **PAHT-CF** (`1195.72 cm³`) | Right half + V2 flat-face TB/IACV (`197.94 × 246.69 × 253.73 mm`, CC2 `256³` fit) |
-| `2` | `stl/svt_na_dsi_service_hatch_left.stl` & `right.stl` | **PPA-CF** or **PAHT-CF** (`28.35 cm³` each) | Top service hatch lids (`122.0 × 48.0 × 5.7 mm`) |
-| `1` | `stl/svt_na_dsi_seal_retainer_plate.stl` | **PPA-CF** or **PAHT-CF** (`5.51 cm³`) | `+X` (TB-side) Viton lip-seal retainer plate (`40.0 × 32.0 × 5.0 mm`) |
+| `1` | `stl/svt_na_dsi_manifold_split_left_print_oriented.stl` | **PPA-CF** or **PAHT-CF** (`937.06 cm³`, `~1.17 kg` w/ right) | Left half (`219.99 × 236.25 × 193.48 mm`, CC2 `256³` fit) |
+| `1` | `stl/svt_na_dsi_manifold_split_right_print_oriented.stl` | **PPA-CF** or **PAHT-CF** (`1171.17 cm³`) | Right half + V2 flat-face `30°` TB/IACV (`213.39 × 254.35 × 252.13 mm`, CC2 `256³` fit) |
+| `2` | `stl/svt_na_dsi_service_hatch_left.stl` & `right.stl` | **PPA-CF** or **PAHT-CF** (`21.78 cm³` each) | Top service hatch lids (`114.0 × 42.0 × 5.7 mm`) |
+| `1` | `stl/svt_na_dsi_seal_retainer_plate.stl` | **PPA-CF** or **PAHT-CF** (`4.43 cm³`) | `+X` (TB-side) Viton lip-seal retainer plate (`28.0 × 38.0 × 5.0 mm`) |
 | `1` | `stl/svt_na_dsi_actuator_bracket_universal.stl` | **PPA-CF** or **PAHT-CF** (`10.39 cm³`) | `+X` (TB-side) IMRC actuator bracket (`51.0 × 46.0 × 26.0 mm`) |
 | `1` set | Fitment Gauges (`5×` STLs in `stl/`) | PLA / PETG / PPA-CF | `runner_boot`, `tb_flange` / `flat_face_iacv_fit_coupon`, `iacv_flange`, `valve_bore`, `alignment_dowel_pins` |
 | `2.5–3 kg` | **PPA-CF** or **PAHT-CF** filament (`1.75 mm`) | Dried `< 15% RH` | `6` perimeters, `40–50%` gyroid infill, `290–310 °C` hardened nozzle |
