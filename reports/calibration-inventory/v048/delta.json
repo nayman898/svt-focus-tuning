@@ -1,0 +1,138 @@
+{
+  "version": "v048",
+  "file": "v048-cranking-warmup-idle-vct.hpt",
+  "parent": "v047",
+  "parent_file": "v047-settled-idle-air-filter.hpt",
+  "bytes": 252733,
+  "sha256": "3FBBED6410FEFDBA4F2753AABA3439369D3E601F4313ADCBB7A276CC039A5221",
+  "parent_sha256": "6CD330F47B9CD834C133B3925A35B45C64DA36BD42FD82E6B0DA96FC8F21A7D8",
+  "parent_bytes": 252221,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Branched from verified v047 (retaining v046 boost fueling ramp/margin and v047 ECM 44325 Disabled) to address cold-start, warm/hot cranking, and warm-idle stability: (1) [ECM] 44519 Fuel Cranking vs. ECT removes the inherited 64 F 2.78x flooding cliff (0.930 -> 0.335 lambda) and smooths 64-150 F monotonically (0.930 / 0.945 / 0.965 / 0.985 lambda) while preserving cold cranking <= 63.99 F (where 52 F log already commanded 0.583 lambda via lost-fuel tables); (2) [ECM] 12462 Closed Loop Enable Delay extends 62/85/120 F delays (48/48/40 -> 80/75/55 s) to stop the 20:1 AFR / 100% IAC lean hang seen on the 2026-12-03 68 F cold start before the downstream-of-turbo O2 sensor reaches switching temp (~105 s ERT); (3) [ECM] 44412 VCT Angle vs. RPM vs. Load zeroes 1,000 RPM at 0.20 and 0.30 load (-10.00 -> 0.00 deg) to park the intake phaser across all idle loads without touching 1,500-7,200 RPM spool/lockout; (4) [ECM] 44568 Spark Maximum Cold Start vs. ECT vs. ERT folds in v044's +3 deg warm-restart spark ceiling headroom at 150 F / 30 s and 97.5 s (-39.00 -> -36.00 deg).",
+  "parameters": [
+    {
+      "id": 44519,
+      "name": "Fuel Cranking vs. ECT",
+      "kind": "table",
+      "units": "lambda",
+      "changes": [
+        {
+          "row": 7,
+          "col": 1,
+          "old_value": "0.335",
+          "new_value": "0.930",
+          "note": "64.00 F: eliminate 2.78x flood cliff"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "old_value": "0.430",
+          "new_value": "0.945",
+          "note": "90.00 F: monotonic warm crank"
+        },
+        {
+          "row": 9,
+          "col": 1,
+          "old_value": "0.647",
+          "new_value": "0.965",
+          "note": "120.00 F: monotonic warm restart"
+        },
+        {
+          "row": 10,
+          "col": 1,
+          "old_value": "0.764",
+          "new_value": "0.985",
+          "note": "150.00 F: monotonic hot restart"
+        }
+      ]
+    },
+    {
+      "id": 12462,
+      "name": "Closed Loop Enable Delay",
+      "kind": "table",
+      "units": "s",
+      "changes": [
+        {
+          "row": 6,
+          "col": 1,
+          "old_value": "48",
+          "new_value": "80",
+          "note": "62 F: allow post-turbo O2 sensor to warm before CL"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "old_value": "48",
+          "new_value": "75",
+          "note": "85 F: prevent premature CL lean hang"
+        },
+        {
+          "row": 8,
+          "col": 1,
+          "old_value": "40",
+          "new_value": "55",
+          "note": "120 F: smooth warm-start O2 warmup margin"
+        }
+      ]
+    },
+    {
+      "id": 44412,
+      "name": "VCT Angle vs. RPM vs. Load",
+      "kind": "table",
+      "units": "deg",
+      "changes": [
+        {
+          "row": 2,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "-10.00",
+          "new_value": "0.00",
+          "note": "Load 0.20: zero idle intake VCT"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "-10.00",
+          "new_value": "0.00",
+          "note": "Load 0.30: zero idle intake VCT for fan/load stability"
+        }
+      ]
+    },
+    {
+      "id": 44568,
+      "name": "Spark Maximum Cold Start vs. ECT vs. ERT",
+      "kind": "table",
+      "units": "deg",
+      "changes": [
+        {
+          "row": 3,
+          "col": 4,
+          "old_value": "-39.00",
+          "new_value": "-36.00",
+          "note": "30.0 s @ 150 F: +3 deg warm-restart spark headroom"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "old_value": "-39.00",
+          "new_value": "-36.00",
+          "note": "97.5 s @ 150 F: +3 deg warm-restart spark headroom"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "ECM 44519 Fuel Cranking vs. ECT: 4 cells updated",
+    "ECM 12462 Closed Loop Enable Delay: 3 cells updated",
+    "ECM 44412 VCT Angle vs. RPM vs. Load: 2 cells updated",
+    "ECM 44568 Spark Maximum Cold Start vs. ECT vs. ERT: 2 cells updated"
+  ],
+  "comparison": [
+    "Notes",
+    "Fuel Cranking vs. ECT",
+    "Closed Loop Enable Delay",
+    "VCT Angle vs. RPM vs. Load",
+    "Spark Maximum Cold Start vs. ECT vs. ERT"
+  ]
+}

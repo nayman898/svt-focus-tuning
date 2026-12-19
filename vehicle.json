@@ -3,11 +3,11 @@
   "model": "Focus SVT",
   "model_year": 2004,
   "current_calibration_stock_status": "Previous-owner modified tune; owner clarified SVT Base (from chuck) is a fresh ECU read with their MIL changes already included; preserved as v001",
-  "prepared_test_revision": "v037-spool-vct.hpt",
-  "candidate_test_revision": "v037: Spool-Advance VCT (1000-3500 RPM) & High-RPM Thermal Lockout (4500-7200 RPM)",
-  "installed_tune": "v037-spool-vct.hpt",
+  "prepared_test_revision": "v053-revmatch-burble-cleanup.hpt; candidate prepared for owner entry and flash",
+  "candidate_test_revision": "v053 from exact v052: Derived from paired-20261211-121001-c67c5663-v052-drive and full 342-parameter v29.26 remnant audit: (1) Restores street burbles by reverting v040/v042's raised [ECM] 44605 2,000/3,000 RPM decel spark cells to 4.00 / -8.00 deg and lowering [ECM] 32720 Open Loop Decel Load vs. RPM from 0.13 to 0.06 so closed-throttle engine braking (0.08-0.12 Load) stays fueled until [ECM] 44496 (2.80 s) expires instead of cutting fuel in 0.6-1.2 s. (2) Keeps v052's stop-start takeoff win ([ECM] 33264=1.200) while raising [ECM] 33262 Accelerator Pump Tip-In Threshold 0.002 -> 0.060 lb/min so idle MAF ripple (+/-0.020 lb/min) never triggers it. (3) Enables [ECM] 44324 Cylair Anticipation Logic to eliminate ~200 ms Load-behind-MAF lag on fast rev-match blips. (4) Raises [ECM] 44214 Idle Minimum VSS (3 -> 10 mph) and [ECM] 44248 Idle Dashpot Minimum VSS to Enable (4 -> 12 mph) so closed-loop RPM Ctrl (STIT) engages while rolling to a stop. (5) Closes the last two v29.26 remnants: [ECM] 44588/[ECM] 44590 0.80 Load summer IAT/ECT spark protection zero holes and [ECM] 44511 3,500 RPM 1.02-1.03 lean-of-stoich cells.",
+  "installed_tune": "v046-boost-fuel-ramp-margin.hpt",
   "production_tune": "v037-spool-vct.hpt",
-  "prepared_candidate": "None (v037 verified and established as active production tune baseline)",
+  "prepared_candidate": "v053-revmatch-burble-cleanup.hpt",
   "channel_population_owner_observation": "Owner reports some Scanner readings do not populate initially but eventually do; blank snapshots are missing observations and do not establish unsupported channels.",
   "owner_load_test_observations": "Owner reports abnormal running after fan OFF near LogWorks54 s in load-step session; headlights held longer than planned had no perceptible idle effect on/off; interior blower caused subtle idle change. Exact headlight/blower times and HVAC mode not recorded. Saved trace retains closed loop and shows a sustained displayed lean excursion around fan-off. See reports/2026-10-26-v005-fan-off-review.md.",
   "v005_warm_review_summary": "Saved VCM warm segment sustains CL Active/Ready Yes and Stoich. Delayed LogWorks file contains historical Session1 plus current Session2; only Session2 analyzed. Provisional native-clock mapping LW elapsed = VCM offset -99 s; overlap AFR mean 14.796, central 90 percent 13.61-16.08, range 12.47-18.83. LogWorks display reference Gasoline14.7 checked. RPM/load and voltage dips remain; no MAF/fuel correction or road/boost acceptance. See reports/2026-10-26-v005-closed-loop-review.md.",
@@ -47,7 +47,15 @@
     "type": "turbocharger",
     "turbo_model": "Pulsar G25-550 clone",
     "boost_pressure_psi": "12.0 psi target (v026/v028 testing; 16 psi SCG-1 cut verified)",
-    "wastegate_and_boost_control": "Innovate SCG-1 controller; internal wastegate actuator on Pulsar G25-550 (~10 psi base mechanical spring)"
+    "wastegate_and_boost_control": "Innovate SCG-1 controller; internal wastegate actuator on Pulsar G25-550 (~10 psi base mechanical spring)",
+    "blow_off_valve": {
+      "date": "2026-11-22",
+      "brand": "Genuine Greddy, owner reported",
+      "replaced": "Knockoff BOV",
+      "venting": "Atmosphere",
+      "location": "Upstream of MAF, not between MAF and throttle body, owner confirmed",
+      "functional_effect": "Unknown; replacement does not establish leak, spring-setting, or causal change."
+    }
   },
   "fuel_system": {
     "layout": "return style",
@@ -191,10 +199,10 @@
     "decision": "Prepared separate v007 target-only1000rpm trial, preserving all fuel/airflow/O2/spark/fan/startup settings. No flash or v007 engine test performed."
   },
   "installed_calibration": {
-    "version": "v015",
-    "file": "tunes/v015-restore-closed-loop.hpt",
-    "owner_confirmed": "2026-10-30 write complete",
-    "ECU_readback": false
+    "version": "v046",
+    "file": "tunes/v046-boost-fuel-ramp-margin.hpt",
+    "ECU_readback": false,
+    "evidence": "Owner-labeled 2026-12-03 cold-start and paired drive/WOT captures (paired-20261203-123308 and paired-20261203-124106); WOT ramp 0.44 s and 10.51 median SCG AFR at 19.23 psi / 38.96 lb/min verified; v047 prepared for settled-idle filter trial."
   },
   "startup_delay_review": {
     "report": "docs/closed-loop-startup-temperature.md",
@@ -531,7 +539,7 @@
     "inventory_delta": "../reports/calibration-inventory/v022/delta.json",
     "source_report": "../reports/2026-11-02-v021-baseline-review.md"
   },
-  "latest_owner_reported_calibration": "Latest capture owner-labeled v023; physical stall reported. Exact v021 rollback recommended, not confirmed.",
+  "latest_owner_reported_calibration": "2026-11-22 owner-confirmed v038-ps-disable.hpt.",
   "v023_trial": {
     "version": "v023",
     "file": "v023-idle-spark-10deg.hpt",
@@ -658,11 +666,26 @@
     "report": "reports/2026-11-05-v035-pull-review.md"
   },
   "v037_production": {
-    "status": "Official production tune; verified on road 2026-11-05 across 8%, 10%, and 12% WGDC (17.31 psi peak, 16.2 psi sustained, all-time record 35.63 lb/min airflow, 11.07 AFR, 0.0 knock retard, 190-192F flat ECT).",
+    "status": "Historical designation only; not renewed acceptance after 2026-11-22 instability. Official production tune; verified on road 2026-11-05 across 8%, 10%, and 12% WGDC (17.31 psi peak, 16.2 psi sustained, all-time record 35.63 lb/min airflow, 11.07 AFR, 0.0 knock retard, 190-192F flat ECT).",
     "installation_evidence": "Flashed by owner, validated across three progressive boost sessions (paired-20261105-175422-6cbce4b6, paired-20261105-180235-971d7164, paired-20261105-180658-1e20916e)",
     "report": "reports/2026-11-05-v037-spool-and-boost-review.md",
     "file": "v037-spool-vct.hpt",
     "bytes": 268157,
     "sha256": "F81325ADF88757E6AD3901BD1A479595B161B18CD13DDB2DC8C53BCAC79C9621"
-  }
+  },
+  "installed_tune_evidence": "2026-11-25 owner-labeled v042 captures. Vehicle reported to stall at idle. The separate 16:46 trace includes a 303 RPM dip and recovery.",
+  "production_tune_status": "v037 historical production designation retained for provenance; no renewed acceptance after 2026-11-22 instability.",
+  "latest_review": "reports/2026-11-22-v038-crank-idle-stall-review.md",
+  "latest_v038_review": {
+    "date": "2026-11-22",
+    "report": "reports/2026-11-22-v038-crank-idle-stall-review.md",
+    "sources": [
+      "logs/2026-11-22-v038-crank-idle",
+      "logs/2026-11-22-v038-rev-stall"
+    ],
+    "owner_observations": "Long crank, slow idle stumbles and oscillation; second capture stalls after approximately 3500 RPM rev shortly after warm restart.",
+    "decision": "Not accepted as stable baseline; root cause unresolved; no new numeric candidate prepared.",
+    "installation_evidence": "Owner report; not ECU readback"
+  },
+  "idle_priority": "Resolve persistent felt and audible settled-idle hunting before throttle-release behavior. Treat inherited v29.26 settings as unvalidated and review later edits against outcomes."
 }

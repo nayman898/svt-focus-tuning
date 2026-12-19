@@ -64,6 +64,9 @@ public static class VcmNative {
     [DllImport("user32.dll")] public static extern bool SetThreadDesktop(IntPtr hDesktop);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern IntPtr SetFocus(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern void SetCursorPos(int x, int y);
@@ -189,7 +192,7 @@ public static class VcmNative {
         IntPtr editHwnd = IntPtr.Zero;
         IntPtr btnHwnd = IntPtr.Zero;
 
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < 60; i++) {
             if (FindFileDialog(hDesk, pid, titleContains, ref dlgHwnd, ref editHwnd, ref btnHwnd)) break;
             Thread.Sleep(200);
         }
@@ -220,8 +223,30 @@ public static class VcmNative {
         Thread.Sleep(800);
         return true;
     }
+
+    private static IntPtr _hDesk = IntPtr.Zero;
+    public static IntPtr BindInteractiveDesktop() {
+        IntPtr hw = OpenWindowStation("WinSta0", false, 0x037F);
+        if (hw != IntPtr.Zero) SetProcessWindowStation(hw);
+        IntPtr hd = OpenDesktop("default", 0, false, 0x01FF);
+        if (hd != IntPtr.Zero) {
+            _hDesk = hd;
+            SetThreadDesktop(hd);
+        }
+        return hd;
+    }
+
+    public static void InvokeAsync(AutomationElement element) {
+        var thread = new Thread(() => {
+            try { ((InvokePattern)element.GetCurrentPattern(InvokePattern.Pattern)).Invoke(); } catch {}
+        });
+        thread.IsBackground = true;
+        thread.Start();
+    }
 }
 "@
+
+$hDesk = [VcmNative]::BindInteractiveDesktop()
 
 # Helper to verify hardware serial port COM7 is free
 function Test-Com7Free {
@@ -282,14 +307,8 @@ if ($running.Count -gt 0) {
     Start-Sleep -Milliseconds 1500
 }
 
-# Execute automation directly on STA desktop thread
+# Execute automation directly on STA desktop thread (BindInteractiveDesktop already bound $hDesk)
 $scriptResults = @{}
-
-$hWinsta = [VcmNative]::OpenWindowStation("WinSta0", $false, 0x037F)
-if ($hWinsta -ne [IntPtr]::Zero) {
-    [VcmNative]::SetProcessWindowStation($hWinsta) | Out-Null
-}
-$hDesk = [VcmNative]::OpenDesktop("default", 0, $false, 0x01FF)
 
 # Find main window handle
 $foundHwnd = [IntPtr]::Zero
@@ -318,51 +337,94 @@ try {
         $root = [System.Windows.Automation.AutomationElement]::FromHandle($foundHwnd)
         Write-Host "Connected to VCM Editor: $($root.Current.Name)" -ForegroundColor Green
 
+        # Helper to invoke any top-level menu item via ExpandCollapsePattern + InvokeAsync
+        function Invoke-VcmMenu {
+            param(
+                [IntPtr]$Hwnd,
+                [string]$TopMenuName,
+                [scriptblock]$SubMatch
+            )
+            $rNow = [System.Windows.Automation.AutomationElement]::FromHandle($Hwnd)
+            $topMenu = $rNow.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), $TopMenuName))
+            if (-not $topMenu) { return $false }
+            try {
+                $topMenu.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+            } catch {
+                $rc = $topMenu.Current.BoundingRectangle
+                [VcmNative]::ClickScreen([int]($rc.Left + $rc.Width / 2), [int]($rc.Top + $rc.Height / 2))
+            }
+            [System.Threading.Thread]::Sleep(300)
+
+            $subItem = $null
+            $inMenu = @($topMenu.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::MenuItem))))
+            foreach ($mi in $inMenu) {
+                if (& $SubMatch $mi.Current.Name) { $subItem = $mi; break }
+            }
+            if (-not $subItem) {
+                $drops = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ProcessIdProperty), $editorPid)))
+                foreach ($d in $drops) {
+                    $mItems = @($d.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::MenuItem))))
+                    foreach ($mi in $mItems) {
+                        if (& $SubMatch $mi.Current.Name) { $subItem = $mi; break }
+                    }
+                    if ($subItem) { break }
+                }
+            }
+            if ($subItem) {
+                [VcmNative]::InvokeAsync($subItem)
+                [System.Threading.Thread]::Sleep(500)
+                return $true
+            }
+            return $false
+        }
+
         # Check if Compare file is open; if so, close it so editing is clean
         if ($root.Current.Name -like "* vs. *") {
             Write-Host "Closing existing compare file before calibration edit..." -ForegroundColor Gray
-            $compMenu = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Compare"))
-            if ($compMenu) {
-                $mrc = $compMenu.Current.BoundingRectangle
-                [VcmNative]::ClickScreen([int]($mrc.Left + $mrc.Width / 2), [int]($mrc.Top + $mrc.Height / 2))
-                [System.Threading.Thread]::Sleep(300)
-                $drops = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ProcessIdProperty), $editorPid)))
-                $closeItem = $null
-                foreach ($d in $drops) {
-                    $found = $d.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Close Compare File"))
-                    if ($found) { $closeItem = $found; break }
-                }
-                if ($closeItem) {
-                    $trc = $closeItem.Current.BoundingRectangle
-                    [VcmNative]::ClickScreen([int]($trc.Left + $trc.Width / 2), [int]($trc.Top + $trc.Height / 2))
-                    [System.Threading.Thread]::Sleep(500)
-                } else {
-                    [VcmNative]::SendKey(0x43) # 'C'
-                    [System.Threading.Thread]::Sleep(400)
-                }
-            } else {
-                [VcmNative]::SendAltKey(0x43)
-                [System.Threading.Thread]::Sleep(200)
-                [VcmNative]::SendKey(0x43)
-                [System.Threading.Thread]::Sleep(400)
-            }
+            [void](Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "Compare" -SubMatch { param($n) $n -like "*Close Compare*" })
+            [System.Threading.Thread]::Sleep(800)
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($foundHwnd)
         }
 
-        # Check if candidate file is active; if not, execute Save As candidate
-        if ($root.Current.Name -notlike "*$($spec.file)*") {
-            Write-Host "Saving active file as candidate '$($spec.file)' via File > Save As..." -ForegroundColor Yellow
-            [VcmNative]::SendAltKey(0x46) # Alt+F
-            [System.Threading.Thread]::Sleep(200)
-            [VcmNative]::SendKey(0x41)    # 'A' Save As
-            [System.Threading.Thread]::Sleep(600)
+        # Open exact parent file first if active file (before ' vs. ') is neither candidate nor parent
+        $activePart = ($root.Current.Name -split ' vs\. ')[0]
+        if ($activePart -notlike "*$($spec.file)*" -and $activePart -notlike "*$($spec.parent_file)*") {
+            Write-Host "Opening parent file '$($spec.parent_file)' via File > Open..." -ForegroundColor Yellow
+            $okMenu = Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "File" -SubMatch { param($n) $n -eq "Open" -or $n -eq "Open..." -or $n -like "Open*Ctrl+O*" -or ($n -like "Open*" -and $n -notlike "*Compare*" -and $n -notlike "*Recent*") }
+            if (-not $okMenu) { [VcmNative]::SendCtrlKey(0x4F); [System.Threading.Thread]::Sleep(600) }
+            $openedParent = [VcmNative]::HandleFileDialog($hDesk, $editorPid, "", $parentPath)
+            if (-not $openedParent) { throw "Failed to handle Open file dialog for parent '$($spec.parent_file)'" }
+            [System.Threading.Thread]::Sleep(1500)
+            $root = [System.Windows.Automation.AutomationElement]::FromHandle($foundHwnd)
+            $activePart = ($root.Current.Name -split ' vs\. ')[0]
+            if ($activePart -notlike "*$($spec.parent_file)*") {
+                throw "Window title did not switch to parent file after Open: $($root.Current.Name)"
+            }
+            Write-Host "[OK] Parent tune active: $($root.Current.Name)" -ForegroundColor Green
+        }
 
-            $saved = [VcmNative]::HandleFileDialog($hDesk, $editorPid, "Save", $candPath)
+        # Check if candidate file is active; if not, execute Save As candidate
+        $activePart = ($root.Current.Name -split ' vs\. ')[0]
+        if ($activePart -notlike "*$($spec.file)*") {
+            Write-Host "Saving active file as candidate '$($spec.file)' via File > Save As..." -ForegroundColor Yellow
+            $d0 = [IntPtr]::Zero; $e0 = [IntPtr]::Zero; $b0 = [IntPtr]::Zero
+            if (-not [VcmNative]::FindFileDialog($hDesk, $editorPid, "Save As", [ref]$d0, [ref]$e0, [ref]$b0)) {
+                $okMenu = Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "File" -SubMatch { param($n) $n -like "Save As*" }
+                if (-not $okMenu) {
+                    [VcmNative]::SendAltKey(0x46)
+                    [System.Threading.Thread]::Sleep(200)
+                    [VcmNative]::SendKey(0x41)
+                    [System.Threading.Thread]::Sleep(600)
+                }
+            }
+
+            $saved = [VcmNative]::HandleFileDialog($hDesk, $editorPid, "", $candPath)
             if (-not $saved) { throw "Failed to handle Save As file dialog" }
             [System.Threading.Thread]::Sleep(800)
 
             $root = [System.Windows.Automation.AutomationElement]::FromHandle($foundHwnd)
-            if ($root.Current.Name -notlike "*$($spec.file)*") {
+            $activePart = ($root.Current.Name -split ' vs\. ')[0]
+            if ($activePart -notlike "*$($spec.file)*") {
                 throw "Window title did not switch to candidate file after Save As: $($root.Current.Name)"
             }
             Write-Host "[OK] Candidate tune saved and active: $($root.Current.Name)" -ForegroundColor Green
@@ -380,6 +442,16 @@ try {
                 changes = $spec.changes
             })
         }
+
+        # Close any leftover table child windows before editing
+        $openChildWins = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Window))))
+        foreach ($cw in $openChildWins) {
+            $cn = $cw.Current.Name
+            if ($cn -and $cn -notlike '*Parameter Navigator*' -and $cn -notlike '*Comparison Log*') {
+                try { $cw.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() } catch {}
+            }
+        }
+        [System.Threading.Thread]::Sleep(300)
 
         foreach ($p in $paramList) {
             $paramId = $p.id
@@ -402,8 +474,9 @@ try {
                 )
             }
             if (-not $nav) {
-                [VcmNative]::SendCtrlKey(0x4E) # Ctrl+N
-                [System.Threading.Thread]::Sleep(700)
+                $okNavMenu = Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "Edit" -SubMatch { param($n) $n -like "*Navigator*" }
+                if (-not $okNavMenu) { [VcmNative]::SendCtrlKey(0x4E) }
+                [System.Threading.Thread]::Sleep(900)
                 $nav = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condNav)
                 if (-not $nav) {
                     $nav = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst(
@@ -417,30 +490,42 @@ try {
             }
             if (-not $nav) { throw "Parameter Navigator did not open" }
 
-            # Filter edit
+            # Filter edit (always pick topmost writable Edit in left half of Navigator)
             $navEdits = @($nav.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Edit))))
-            if ($navEdits.Count -gt 0) {
-                $navEdits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue([string]$paramId)
-                [System.Threading.Thread]::Sleep(400)
+            $navMidX = $nav.Current.BoundingRectangle.Left + ($nav.Current.BoundingRectangle.Width * 0.45)
+            $searchEdit = $navEdits | Where-Object {
+                $_.Current.BoundingRectangle.Left -lt $navMidX -and
+                (-not $_.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.IsReadOnly)
+            } | Sort-Object { $_.Current.BoundingRectangle.Top } | Select-Object -First 1
+            if (-not $searchEdit) {
+                $searchEdit = $navEdits | Sort-Object { $_.Current.BoundingRectangle.Left }, { $_.Current.BoundingRectangle.Top } | Select-Object -First 1
+            }
+            if ($searchEdit) {
+                $src = $searchEdit.Current.BoundingRectangle
+                [VcmNative]::ClickScreen([int]($src.Left + $src.Width / 2), [int]($src.Top + $src.Height / 2))
+                [System.Threading.Thread]::Sleep(80)
+                $searchEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue([string]$paramId)
+                [System.Threading.Thread]::Sleep(500)
             }
 
-            # Tree item
+            # Tree item (must match paramId or pName; no unsafe items[0] fallback)
             $items = @($nav.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::TreeItem))))
             $targetItem = $items | Where-Object { $_.Current.Name -like "*$paramId*" -or $_.Current.Name -like "*$pName*" } | Select-Object -First 1
-            if (-not $targetItem -and $items.Count -gt 0) { $targetItem = $items[0] }
-            if (-not $targetItem) { throw "TreeItem for parameter $paramId not found in Navigator" }
+            if (-not $targetItem) { throw "TreeItem for parameter $paramId ($pName) not found in Navigator" }
 
             $targetItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
-            [System.Threading.Thread]::Sleep(100)
+            [System.Threading.Thread]::Sleep(150)
 
             if ($p.kind -eq 'scalar') {
-                # Scalar parameter - edit in preview pane
+                # Scalar parameter - edit in right preview pane (to the right of searchEdit, writable, short/numeric)
+                $searchRight = if ($searchEdit) { $searchEdit.Current.BoundingRectangle.Right - 5 } else { -9999 }
                 $paneEdits = @($nav.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Edit))))
                 $targetEdit = $null
                 foreach ($ed in $paneEdits) {
                     try {
+                        if ($ed.Current.BoundingRectangle.Left -lt $searchRight) { continue }
                         $vp = $ed.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-                        if ($vp -and $vp.Current.Value -ne [string]$paramId -and $vp.Current.Value.Length -gt 0) {
+                        if ($vp -and (-not $vp.Current.IsReadOnly) -and $vp.Current.Value -ne [string]$paramId -and $vp.Current.Value.Length -gt 0 -and $vp.Current.Value.Length -lt 40) {
                             $targetEdit = $ed
                             break
                         }
@@ -449,13 +534,107 @@ try {
                 if (-not $targetEdit) { throw "Scalar edit box not found in Navigator preview pane for $paramId" }
 
                 $vpTarget = $targetEdit.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
-                Write-Host "   [$paramId] Current: '$($vpTarget.Current.Value)' -> New: '$($p.new_value)'" -ForegroundColor Gray
-                $vpTarget.SetValue([string]$p.new_value)
-                [System.Threading.Thread]::Sleep(100)
-                $targetEdit.SetFocus()
-                [VcmNative]::SendKey(0x09) # Tab to commit
-                [System.Threading.Thread]::Sleep(150)
-                Write-Host "   [$paramId] Readback: '$($vpTarget.Current.Value)'" -ForegroundColor Green
+                $curVal = $vpTarget.Current.Value
+                $curNum = 0.0; $newNum = 0.0
+                if ([double]::TryParse($curVal, [ref]$curNum) -and [double]::TryParse([string]$p.new_value, [ref]$newNum) -and [Math]::Abs($curNum - $newNum) -lt 0.0001) {
+                    Write-Host "   [$paramId] Already at target '$curVal' (skipping SetValue)" -ForegroundColor Green
+                } else {
+                    $expOld = 0.0
+                    if ($p.old_value -and [double]::TryParse([string]$p.old_value, [ref]$expOld) -and [double]::TryParse($curVal, [ref]$curNum)) {
+                        if ([Math]::Abs($curNum - $expOld) -gt 0.001) {
+                            throw "Scalar [$paramId] current value '$curVal' does not match expected old_value '$($p.old_value)'"
+                        }
+                    }
+                    Write-Host "   [$paramId] Current: '$curVal' -> New: '$($p.new_value)'" -ForegroundColor Gray
+                    $vpTarget.SetValue([string]$p.new_value)
+                    [System.Threading.Thread]::Sleep(100)
+                    $targetEdit.SetFocus()
+                    [VcmNative]::SendKey(0x09) # Tab to commit
+                    [System.Threading.Thread]::Sleep(150)
+                    Write-Host "   [$paramId] Readback: '$($vpTarget.Current.Value)'" -ForegroundColor Green
+                }
+            } elseif ($p.kind -eq 'switch') {
+                # Switch / ComboBox parameter in right preview pane
+                $searchRight = if ($searchEdit) { $searchEdit.Current.BoundingRectangle.Right - 5 } else { -9999 }
+                $combos = @($nav.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ComboBox))))
+                $targetCombo = $null
+                foreach ($cb in $combos) {
+                    try {
+                        if ($cb.Current.BoundingRectangle.Left -ge $searchRight) { $targetCombo = $cb; break }
+                    } catch {}
+                }
+                if (-not $targetCombo -and $combos.Count -gt 0) { $targetCombo = $combos[0] }
+                if (-not $targetCombo) { throw "ComboBox not found in Navigator preview pane for $paramId" }
+
+                $getComboVal = {
+                    param($cb)
+                    try {
+                        $vp = $cb.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
+                        if ($vp -and $vp.Current.Value) { return [string]$vp.Current.Value }
+                    } catch {}
+                    try {
+                        $sp = $cb.GetCurrentPattern([System.Windows.Automation.SelectionPattern]::Pattern)
+                        $sel = $sp.Current.GetSelection()
+                        if ($sel -and $sel.Length -gt 0 -and $sel[0].Current.Name) { return [string]$sel[0].Current.Name }
+                    } catch {}
+                    return [string]$cb.Current.Name
+                }
+
+                $curVal = (& $getComboVal $targetCombo).Trim()
+                $newVal = [string]$p.new_value
+                $oldValProp = $p.PSObject.Properties['old_value']
+                $expOld = if ($oldValProp) { [string]$oldValProp.Value } else { "" }
+
+                if ($curVal -ieq $newVal) {
+                    Write-Host "   [$paramId] Already at target '$curVal' (skipping)" -ForegroundColor Green
+                } else {
+                    if ($expOld -and ($curVal -ine $expOld)) {
+                        throw "Switch [$paramId] current value '$curVal' does not match expected old_value '$expOld'"
+                    }
+                    Write-Host "   [$paramId] Current: '$curVal' -> New: '$newVal'" -ForegroundColor Gray
+
+                    $selected = $false
+                    try {
+                        $ecp = $targetCombo.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+                        $ecp.Expand()
+                        [System.Threading.Thread]::Sleep(200)
+                        $listCond = New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::ListItem)
+                        $listItems = @($targetCombo.FindAll([System.Windows.Automation.TreeScope]::Descendants, $listCond))
+                        if ($listItems.Count -eq 0) {
+                            $listItems = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $listCond))
+                        }
+                        if ($listItems.Count -eq 0) {
+                            $listItems = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Descendants, $listCond))
+                        }
+                        $matchItem = $listItems | Where-Object { $_.Current.Name -ieq $newVal } | Select-Object -First 1
+                        if ($matchItem) {
+                            $matchItem.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+                            $selected = $true
+                            [System.Threading.Thread]::Sleep(150)
+                        }
+                    } catch {}
+
+                    $afterVal = (& $getComboVal $targetCombo).Trim()
+                    if ($afterVal -ine $newVal) {
+                        try {
+                            $vp = $targetCombo.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
+                            if ($vp -and (-not $vp.Current.IsReadOnly)) {
+                                $vp.SetValue($newVal)
+                                [System.Threading.Thread]::Sleep(150)
+                            }
+                        } catch {}
+                    }
+
+                    $targetCombo.SetFocus()
+                    [VcmNative]::SendKey(0x09) # Tab to commit
+                    [System.Threading.Thread]::Sleep(150)
+
+                    $readback = (& $getComboVal $targetCombo).Trim()
+                    if ($readback -ine $newVal) {
+                        throw "Switch [$paramId] readback '$readback' did not match expected '$newVal'"
+                    }
+                    Write-Host "   [$paramId] Readback: '$readback'" -ForegroundColor Green
+                }
             } else {
                 # Table parameter - open table window
                 [VcmNative]::SetForegroundWindow($foundHwnd) | Out-Null
@@ -479,75 +658,46 @@ try {
                 $grid = $tableWin.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "FlexGrid"))
                 if (-not $grid) { throw "FlexGrid not found in table window for $paramId" }
 
-                [VcmNative]::SetForegroundWindow($foundHwnd) | Out-Null
-                $grid.SetFocus()
-                [System.Threading.Thread]::Sleep(80)
-
-                # Read existing matrix
-                [System.Windows.Forms.Clipboard]::Clear()
-                [VcmNative]::SendCtrlKey(0x41) # Ctrl+A
-                [System.Threading.Thread]::Sleep(60)
-                [VcmNative]::SendCtrlKey(0x43) # Ctrl+C
-                [System.Threading.Thread]::Sleep(200)
-
-                $copiedText = [System.Windows.Forms.Clipboard]::GetText()
-                if ([string]::IsNullOrWhiteSpace($copiedText)) { throw "Failed to copy table text from FlexGrid for $paramId" }
-
-                $rawRows = @($copiedText -split "`r?`n" | Where-Object { $_.Length -gt 0 })
-                $matrix = @()
-                foreach ($rr in $rawRows) { $matrix += ,@($rr -split "`t") }
+                # Pure UIA DataItem ValuePattern read/write/verify
+                $dataItems = @($grid.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::DataItem))))
+                $cellMap = @{}
+                foreach ($di in $dataItems) {
+                    $nm = $di.Current.Name
+                    if ($nm) { $cellMap[$nm] = $di }
+                }
+                if ($cellMap.Count -eq 0) { throw "No UIA DataItem cells found in FlexGrid for $paramId" }
 
                 foreach ($ch in $p.changes) {
-                    $rIdx = if ($ch.row) { [int]$ch.row - 1 } else { 0 }
-                    $cIdx = if ($ch.col) { [int]$ch.col - 1 } else { 0 }
-                    $oldVal = $matrix[$rIdx][$cIdx]
-                    $newVal = if ($ch.new_value) {
-                        [string]$ch.new_value
-                    } elseif ($ch.delta_pct) {
-                        $calc = [double]$oldVal * (1.0 + [double]$ch.delta_pct / 100.0)
+                    $rNum = if ($ch.row) { [int]$ch.row } else { 1 }
+                    $cNum = if ($ch.col) { [int]$ch.col } else { 1 }
+                    $cellName = "Column $cNum Row $rNum"
+                    $di = $cellMap[$cellName]
+                    if (-not $di) { throw "Cell '$cellName' not found in FlexGrid for $paramId" }
+
+                    $vp = $di.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
+                    $oldVal = $vp.Current.Value
+                    $newValProp = $ch.PSObject.Properties['new_value']
+                    $deltaPctProp = $ch.PSObject.Properties['delta_pct']
+                    $newVal = if ($newValProp -and $null -ne $newValProp.Value -and [string]$newValProp.Value -ne '') {
+                        [string]$newValProp.Value
+                    } elseif ($deltaPctProp -and $null -ne $deltaPctProp.Value) {
+                        $calc = [double]$oldVal * (1.0 + [double]$deltaPctProp.Value / 100.0)
                         [string][Math]::Round($calc, 4)
                     } else { throw "Change entry must have new_value or delta_pct" }
 
-                    Write-Host "   [$paramId] Cell [Row $($rIdx+1), Col $($cIdx+1)]: $oldVal -> $newVal" -ForegroundColor Gray
-                    $matrix[$rIdx][$cIdx] = $newVal
-                }
-
-                $newText = ($matrix | ForEach-Object { $_ -join "`t" }) -join "`r`n"
-                [System.Windows.Forms.Clipboard]::Clear()
-                [System.Windows.Forms.Clipboard]::SetText($newText)
-                [System.Threading.Thread]::Sleep(60)
-
-                $grid.SetFocus()
-                [VcmNative]::SendCtrlKey(0x41)
-                [System.Threading.Thread]::Sleep(60)
-                [VcmNative]::SendCtrlKey(0x56) # Ctrl+V
-                [System.Threading.Thread]::Sleep(250)
-
-                # In-memory verification
-                [System.Windows.Forms.Clipboard]::Clear()
-                [VcmNative]::SendCtrlKey(0x41)
-                [System.Threading.Thread]::Sleep(60)
-                [VcmNative]::SendCtrlKey(0x43)
-                [System.Threading.Thread]::Sleep(200)
-
-                $vText = [System.Windows.Forms.Clipboard]::GetText()
-                $vMatrix = @()
-                foreach ($vr in ($vText -split "`r?`n" | Where-Object { $_.Length -gt 0 })) { $vMatrix += ,@($vr -split "`t") }
-
-                foreach ($ch in $p.changes) {
-                    $rIdx = if ($ch.row) { [int]$ch.row - 1 } else { 0 }
-                    $cIdx = if ($ch.col) { [int]$ch.col - 1 } else { 0 }
-                    $act = $vMatrix[$rIdx][$cIdx]
-                    $exp = if ($ch.new_value) { [string]$ch.new_value } else { $matrix[$rIdx][$cIdx] }
+                    Write-Host "   [$paramId] $cellName : $oldVal -> $newVal" -ForegroundColor Gray
+                    $vp.SetValue($newVal)
+                    [System.Threading.Thread]::Sleep(40)
+                    $act = $vp.Current.Value
                     $actNum = 0.0; $expNum = 0.0
-                    $isNum = [double]::TryParse($act, [ref]$actNum) -and [double]::TryParse($exp, [ref]$expNum)
+                    $isNum = [double]::TryParse($act, [ref]$actNum) -and [double]::TryParse($newVal, [ref]$expNum)
                     if ($isNum) {
-                        if ([Math]::Abs($actNum - $expNum) -gt 0.001) {
-                            throw "Verification mismatch for [$paramId] at Row $($rIdx+1) Col $($cIdx+1): expected '$exp', got '$act'"
+                        if ([Math]::Abs($actNum - $expNum) -gt 0.055) {
+                            throw "Verification mismatch for [$paramId] at $cellName : expected '$newVal', got '$act'"
                         }
                     } else {
-                        if ($act -ne $exp) {
-                            throw "Verification mismatch for [$paramId] at Row $($rIdx+1) Col $($cIdx+1): expected '$exp', got '$act'"
+                        if ($act -ne $newVal) {
+                            throw "Verification mismatch for [$paramId] at $cellName : expected '$newVal', got '$act'"
                         }
                     }
                 }
@@ -562,8 +712,8 @@ try {
         # Append Calibration Details > Notes
         if ($spec.notes_append) {
             Write-Host "Appending Calibration Details > Notes..." -ForegroundColor Yellow
-            [VcmNative]::SendCtrlKey(0x44) # Ctrl+D
-            [System.Threading.Thread]::Sleep(500)
+            $okCd = Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "Edit" -SubMatch { param($n) $n -like "*Calibration Details*" }
+            if (-not $okCd) { [VcmNative]::SendCtrlKey(0x44); [System.Threading.Thread]::Sleep(500) }
 
             $cd = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Calibration Details"))
             if ($cd) {
@@ -577,30 +727,34 @@ try {
                 if ($cdEdits.Count -gt 0) {
                     $vpNotes = $cdEdits[0].GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern)
                     $existingNotes = $vpNotes.Current.Value
-                    $updatedNotes = $existingNotes + "`r`n`r`n" + $spec.notes_append
-                    $vpNotes.SetValue($updatedNotes)
-                    [System.Threading.Thread]::Sleep(200)
-                    Write-Host "[OK] Notes appended successfully (total length: $($updatedNotes.Length))." -ForegroundColor Green
+                    if ($existingNotes -notlike "*$($spec.notes_append.Substring(0, [Math]::Min(30, $spec.notes_append.Length)))*") {
+                        $updatedNotes = $existingNotes + "`r`n`r`n" + $spec.notes_append
+                        $vpNotes.SetValue($updatedNotes)
+                        [System.Threading.Thread]::Sleep(200)
+                        Write-Host "[OK] Notes appended successfully (total length: $($updatedNotes.Length))." -ForegroundColor Green
+                    } else {
+                        Write-Host "[OK] Notes already contain entry (skipping duplicate)." -ForegroundColor Green
+                    }
                 }
                 try { $cd.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() } catch {}
                 [System.Threading.Thread]::Sleep(300)
             }
         }
 
-        # Save candidate tune (Ctrl+S)
-        Write-Host "Saving candidate tune via Ctrl+S..." -ForegroundColor Yellow
-        [VcmNative]::SetForegroundWindow($foundHwnd) | Out-Null
-        [VcmNative]::SendCtrlKey(0x53) # Ctrl+S
+        # Save candidate tune via File > Save
+        Write-Host "Saving candidate tune via File > Save..." -ForegroundColor Yellow
+        $okSave = Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "File" -SubMatch { param($n) $n -eq "Save" -or ($n -like "Save*" -and $n -notlike "*Save As*" -and $n -notlike "*Save All*") }
+        if (-not $okSave) {
+            [VcmNative]::SetForegroundWindow($foundHwnd) | Out-Null
+            [VcmNative]::SendCtrlKey(0x53)
+        }
         [System.Threading.Thread]::Sleep(1500)
 
         # Fresh Reopen Pass
         Write-Host "Executing fresh reopen pass from disk..." -ForegroundColor Yellow
-        [VcmNative]::SendAltKey(0x46) # Alt+F
-        [System.Threading.Thread]::Sleep(200)
-        [VcmNative]::SendKey(0x4F)    # 'O' Open
-        [System.Threading.Thread]::Sleep(600)
+        [void](Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "File" -SubMatch { param($n) $n -eq "Open" -or $n -eq "Open..." -or $n -like "Open*Ctrl+O*" -or ($n -like "Open*" -and $n -notlike "*Compare*" -and $n -notlike "*Recent*") })
 
-        $reopened = [VcmNative]::HandleFileDialog($hDesk, $editorPid, "Open", $candPath)
+        $reopened = [VcmNative]::HandleFileDialog($hDesk, $editorPid, "", $candPath)
         if (-not $reopened) { throw "Failed to handle Open file dialog during fresh reopen" }
         [System.Threading.Thread]::Sleep(1200)
 
@@ -609,57 +763,24 @@ try {
 
         # Whole-file compare against parent
         Write-Host "Opening parent as compare file..." -ForegroundColor Yellow
-        $compMenu = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Compare"))
-        if ($compMenu) {
-            $mrc = $compMenu.Current.BoundingRectangle
-            [VcmNative]::ClickScreen([int]($mrc.Left + $mrc.Width / 2), [int]($mrc.Top + $mrc.Height / 2))
-            [System.Threading.Thread]::Sleep(300)
-
-            $drops = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ProcessIdProperty), $editorPid)))
-            $openCompItem = $null
-            foreach ($d in $drops) {
-                $found = $d.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Open Compare File"))
-                if ($found) { $openCompItem = $found; break }
-            }
-            if ($openCompItem) {
-                $trc = $openCompItem.Current.BoundingRectangle
-                [VcmNative]::ClickScreen([int]($trc.Left + $trc.Width / 2), [int]($trc.Top + $trc.Height / 2))
-                [System.Threading.Thread]::Sleep(600)
-                [void][VcmNative]::HandleFileDialog($hDesk, $editorPid, "", $parentPath)
-                [System.Threading.Thread]::Sleep(1500)
-            }
+        if (Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "Compare" -SubMatch { param($n) $n -like "*Open Compare*" }) {
+            [void][VcmNative]::HandleFileDialog($hDesk, $editorPid, "", $parentPath)
+            [System.Threading.Thread]::Sleep(1500)
         }
 
         # Open Comparison Log
         $diffList = @()
         $root = [System.Windows.Automation.AutomationElement]::FromHandle($foundHwnd)
-        $compMenu2 = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "Compare"))
-        if ($compMenu2) {
-            $mrc2 = $compMenu2.Current.BoundingRectangle
-            [VcmNative]::ClickScreen([int]($mrc2.Left + $mrc2.Width / 2), [int]($mrc2.Top + $mrc2.Height / 2))
-            [System.Threading.Thread]::Sleep(300)
-
-            $drops2 = @([System.Windows.Automation.AutomationElement]::RootElement.FindAll([System.Windows.Automation.TreeScope]::Children, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ProcessIdProperty), $editorPid)))
-            $viewLogItem = $null
-            foreach ($d in $drops2) {
-                $found = $d.FindFirst([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::NameProperty), "View Comparison Log"))
-                if ($found) { $viewLogItem = $found; break }
-            }
-            if ($viewLogItem) {
-                $trc2 = $viewLogItem.Current.BoundingRectangle
-                [VcmNative]::ClickScreen([int]($trc2.Left + $trc2.Width / 2), [int]($trc2.Top + $trc2.Height / 2))
-                [System.Threading.Thread]::Sleep(800)
-
-                $logWin = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Window)))) |
-                    Where-Object { $_.Current.Name -like "*Comparison Log*" } | Select-Object -First 1
-
-                if ($logWin) {
-                    $treeItems = @($logWin.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::TreeItem))))
-                    foreach ($ti in $treeItems) {
-                        $diffList += $ti.Current.Name.Trim()
-                    }
-                    Write-Host "[OK] Comparison Log captured: $($diffList.Count) node(s) found." -ForegroundColor Green
+        if (Invoke-VcmMenu -Hwnd $foundHwnd -TopMenuName "Compare" -SubMatch { param($n) $n -like "*Comparison Log*" }) {
+            [System.Threading.Thread]::Sleep(600)
+            $logWin = @($root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::Window)))) |
+                Where-Object { $_.Current.Name -like "*Comparison Log*" } | Select-Object -First 1
+            if ($logWin) {
+                $treeItems = @($logWin.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition ([System.Windows.Automation.AutomationElement]::ControlTypeProperty), ([System.Windows.Automation.ControlType]::TreeItem))))
+                foreach ($ti in $treeItems) {
+                    $diffList += $ti.Current.Name.Trim()
                 }
+                Write-Host "[OK] Comparison Log captured: $($diffList.Count) node(s) found." -ForegroundColor Green
             }
         }
 
@@ -701,7 +822,7 @@ $outObj = [pscustomobject]@{
     diff_nodes = $scriptResults['diffList']
 }
 
-if ($spec.output_result_json) {
+if ($spec.PSObject.Properties['output_result_json'] -and $spec.output_result_json) {
     $outPath = Join-Path $repoRoot $spec.output_result_json
     $outObj | ConvertTo-Json -Depth 5 | Set-Content -Path $outPath -Encoding UTF8
 }

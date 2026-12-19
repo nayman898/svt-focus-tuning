@@ -8,12 +8,19 @@ narratives in reports rather than prepending them to this instruction file.
 Historical agent notes are preserved in [SESSION_HISTORY.md](SESSION_HISTORY.md);
 they are not current instructions or evidence of a currently active recording.
 
-As of 2026-11-03, v025 is owner-confirmed tested and provisionally retained
-for covered stationary conditions with the new upstream O2 sensor (0 mid-warmup FMEM events,
-centered 952 RPM warm idle). v026 is prepared and verified from v025, but not flashed or tested.
-Its immediate rollback is v025. Read the [v025 review](reports/2026-11-03-v025-test-review.md) and
-[v026 test card](docs/v026-regression-test.md) before further tuning work.
-File verification does not establish that a proposed mechanism or fix is proven.
+As of 2026-11-22, v038-ps-disable.hpt is owner-confirmed installed and tested,
+not ECU-readback confirmed. Live Editor comparison against v037 lists only
+ECM 45797 Power Steering Pressure Switch as different (v038 Disabled).
+The new logs contain long crank/idle stumbles and a warm-restart rev-stall;
+v038 is not accepted as a stable baseline. The v039 startup spark candidate was
+saved, reopened and compared against v038. Installation and testing are pending.
+Use the [parked warm-restart test](docs/v039-regression-test.md).
+Read the [current review](reports/2026-11-22-v038-crank-idle-stall-review.md)
+before selecting further work. v037's production designation is historical.
+Owner reports a genuine Greddy BOV replacing a knockoff, atmospheric upstream
+of the MAF; its functional effect is unknown. Treat inherited settings as
+unvalidated hypotheses, including settings left untouched by earlier revisions.
+File identity and comparison do not prove a mechanism, fix, or ECU installation.
 
 Prioritize stability and drivability; further idle-target reductions remain
 deferred. Water/meth stays OFF and the SCG RPM wire remains disconnected unless

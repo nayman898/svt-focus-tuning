@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session": "candidate-v046-drive-01",
+  "purpose": "Boost WOT Fuel Ramp & High-RPM Enrichment Margin",
+  "tune": {
+    "filename": "v046-boost-fuel-ramp-margin.hpt",
+    "sha256": "D9D624E9C97501248701F6C8C2CB572D4040A1EAF7A61F4E79AB6511F4792E80",
+    "bytes": 251773,
+    "parent_filename": "v042-idle-o2-revert-rev-catch.hpt",
+    "status": "Candidate prepared and verified in VCM Editor; ready for owner flash"
+  },
+  "parent_tune": {
+    "filename": "v042-idle-o2-revert-rev-catch.hpt",
+    "sha256": "B2B3BECD55C871C3FC9E5C0AB644EE85DAF4AAC79E30077919BE8746870370B9",
+    "bytes": 250781
+  },
+  "changes_since_previous_run": "Derived from 52-minute logs/long-drive.csv (312,815 rows, 36.05 lb/min peak, Load 2.21, 0 stalls): (1) [ECM] 44504 Open Loop Delay Blending Ramp at 0.10 takes ~2.0 full seconds after gear shifts to ramp Eq from 1.00 to 0.77, causing 12.4-13.5 AFR while already at 10-14 psi boost (Load 1.4-1.75); raising 44504 to 0.60 (~0.43 s ramp) delivers boost enrichment before boost climbs. (2) Full-boost differential fuel pressure drooped from 45.1 psi (idle) to 38.80 psi (Load 2.20, 35.7 lb/min), and with v035's 0.77 lambda cells at 5,000-7,400 RPM, steady WOT ran ~11.73-12.16 true AFR (12.02-12.45 MPVI) with water/meth OFF; richening [ECM] 44511 Rows 7-8 (53.71% and 68.36% TPS) to 0.74 at 4,000-4,500 RPM and 0.73 at 5,000-7,400 RPM restores safe ~11.1-11.3 true AFR margin under boost while the owner monitors real fuel pressure.",
+  "profile": {
+    "filename": "profiles/2004 Focus SVT - V023 Idle Spark Trial.Channels.xml",
+    "status": "All 18 requested channels required; paired with SCG-1 wideband lambda"
+  },
+  "conditions": {
+    "start_ect_f": "Operating temperature (180-205 F)",
+    "fuel_or_refueling": "93 octane pump gas",
+    "accessories": "Standard driving; A/C OFF during pulls",
+    "boost_controller": {
+      "model": "Innovate SCG-1",
+      "duty_cycle_pct": 6.0,
+      "boost_cut_psi": 16.0,
+      "active_press_psi": 5.0
+    }
+  },
+  "stop_conditions": [
+    "Knock retard > 2.0 deg under boost",
+    "Wideband lambda > 0.80 (> 11.7 AFR) under boost > 8 psi",
+    "Boost spike > 15.5 psi (approaching 16 psi SCG-1 cut)",
+    "Engine stall or severe undershoot (< 700 RPM) on clutch-in"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "driver": "external-vcm-scanner",
+  "capability": "external-only",
+  "adapter_name": "HP Tuners MPVI2 / MPVI3",
+  "protocol": "Ford EEC-V J1850 PWM (HP Tuners VCM Scanner only)",
+  "flashing_tool": "HP Tuners VCM Editor",
+  "logging_tool": "HP Tuners VCM Scanner (+ Innovate LogWorks / SCG-1)",
+  "supports_live_pc": false,
+  "supports_simulator": true,
+  "summary": "This 2004 Focus SVT (Ford EEC-V) has no standalone PC live datalog reader outside of HP Tuners VCM Scanner. Capture logs in VCM Scanner, then import or sync them into Tuning Workbench.",
+  "instructions": [
+    "Connect your HP Tuners MPVI interface to the Focus SVT OBD-II port and record in HP Tuners VCM Scanner.",
+    "Export the log as CSV (and optional paired Innovate SCG-1 / LogWorks wideband CSV) into ../svt-focus-tuning/logs/, or click 'Import CSV Log' below.",
+    "Click 'Standardize Repo Logs' to index new sessions for 3D table overlays and revision comparisons."
+  ],
+  "external_log_formats": [
+    "HP Tuners VCM Scanner CSV (.csv)",
+    "Paired Innovate SCG-1 / LogWorks Wideband CSV (.csv)"
+  ]
+}

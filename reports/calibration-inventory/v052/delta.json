@@ -1,0 +1,279 @@
+{
+  "version": "v052",
+  "file": "v052-dashpot-cold-fuel-revmatch.hpt",
+  "parent": "v051",
+  "parent_file": "v051-cl-idle-maf-spark-reserve.hpt",
+  "bytes": 256749,
+  "sha256": "F0EF2798D264DE835FCDD29FA72499A9FC463A8A82548E53A213A590EAC293B0",
+  "parent_sha256": "D9A1203BB90C0C6CF2D7728BB0B4C91E2DA530EF8CEBA2C35132F3074B6C96B6",
+  "parent_bytes": 255629,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Derived from paired-20261208-145107-aca8b067-v051/vcm.csv, test-ground.csv (45 F), and cold-start-ng-v048.csv (70-90 F): (1) Rolling rev hang (~1,500 RPM until < 3 mph, t=182-195 s) is caused by [ECM] 32986 Idle Dashpot Min (0.35 lb/min at 1,150 RPM -> 0.29 lb/min floor at 950 RPM) and [ECM] 32945 Dashpot Max Clip (0.10-0.60 lb/min across 0-20 mph); lowering both drops rolling coastdown to ~1,050-1,150 RPM while preserving a stall cushion. (2) Rich 11s cold-start warmup (Eq 0.66-0.85 lambda in test-ground.csv & cold-start-ng-v048.csv) comes from stock [ECM] 44516 Cold Enrich Decay subtracting 0.16-0.23 lambda across 25-120 F @ 6-60 s; trimming ~40% lifts cold warmup to ~12.6-13.3 AFR while keeping 0-2 s catch rich. (3) Sluggish downshift rev-matching is caused by DFCO cutting fuel at 22.2 AFR during blips (t=213.7 s & 805.3 s) and 17-20.7 AFR tip-in lean bogs (t=135.7/147.8/909.8 s) with [ECM] 33264=0.000; enabling conservative Accelerator Pump Tip-In ([ECM] 33263 1.000->0.500 s, [ECM] 33264 0.000->1.200) and raising DFCO thresholds ([ECM] 44491 14->30 mph, 44492 10->22 mph, 44496 1.40->2.80 s) keeps downshift blips fueled and widens the v033 -8/-10 deg burble window.",
+  "parameters": [
+    {
+      "id": 32986,
+      "name": "Idle Dashpot Minimum vs. Desired Idle RPM",
+      "kind": "table",
+      "units": "lb/min",
+      "changes": [
+        {
+          "row": 3,
+          "col": 1,
+          "rpm": 1150,
+          "old_value": "0.35",
+          "new_value": "0.14",
+          "note": "1,150 RPM: drop 950-RPM idle dashpot floor 0.29 -> 0.12 lb/min"
+        }
+      ]
+    },
+    {
+      "id": 32945,
+      "name": "Idle Dashpot Max Clip vs. VSS",
+      "kind": "table",
+      "units": "lb/min",
+      "changes": [
+        {
+          "row": 1,
+          "col": 1,
+          "vss": 0,
+          "old_value": "0.10",
+          "new_value": "0.04",
+          "note": "0 mph: minimal residual clip with stall cushion"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "vss": 10,
+          "old_value": "0.10",
+          "new_value": "0.05",
+          "note": "10 mph: stop low-speed 1,330-1,500 RPM coast hang"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "vss": 15,
+          "old_value": "0.10",
+          "new_value": "0.08",
+          "note": "15 mph: smooth rolling drop to ~1,050-1,150 RPM"
+        },
+        {
+          "row": 4,
+          "col": 1,
+          "vss": 20,
+          "old_value": "0.60",
+          "new_value": "0.25",
+          "note": "20 mph: remove 6x jump that held 48-50% IAC at 1,500 RPM"
+        }
+      ]
+    },
+    {
+      "id": 44516,
+      "name": "Fuel Base Cold Enrich Decay vs. ECT vs. ERT",
+      "kind": "table",
+      "units": "lambda",
+      "changes": [
+        {
+          "row": 5,
+          "col": 4,
+          "old_value": "0.23",
+          "new_value": "0.14",
+          "note": "6 s @ 25 F"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "old_value": "0.23",
+          "new_value": "0.14",
+          "note": "6 s @ 40 F"
+        },
+        {
+          "row": 5,
+          "col": 6,
+          "old_value": "0.18",
+          "new_value": "0.11",
+          "note": "6 s @ 60 F"
+        },
+        {
+          "row": 5,
+          "col": 7,
+          "old_value": "0.18",
+          "new_value": "0.10",
+          "note": "6 s @ 90 F"
+        },
+        {
+          "row": 5,
+          "col": 8,
+          "old_value": "0.16",
+          "new_value": "0.09",
+          "note": "6 s @ 120 F"
+        },
+        {
+          "row": 6,
+          "col": 4,
+          "old_value": "0.23",
+          "new_value": "0.13",
+          "note": "10 s @ 25 F"
+        },
+        {
+          "row": 6,
+          "col": 5,
+          "old_value": "0.23",
+          "new_value": "0.13",
+          "note": "10 s @ 40 F"
+        },
+        {
+          "row": 6,
+          "col": 6,
+          "old_value": "0.18",
+          "new_value": "0.10",
+          "note": "10 s @ 60 F"
+        },
+        {
+          "row": 6,
+          "col": 7,
+          "old_value": "0.15",
+          "new_value": "0.09",
+          "note": "10 s @ 90 F"
+        },
+        {
+          "row": 6,
+          "col": 8,
+          "old_value": "0.12",
+          "new_value": "0.07",
+          "note": "10 s @ 120 F"
+        },
+        {
+          "row": 7,
+          "col": 4,
+          "old_value": "0.21",
+          "new_value": "0.11",
+          "note": "30 s @ 25 F"
+        },
+        {
+          "row": 7,
+          "col": 5,
+          "old_value": "0.20",
+          "new_value": "0.10",
+          "note": "30 s @ 40 F"
+        },
+        {
+          "row": 7,
+          "col": 6,
+          "old_value": "0.11",
+          "new_value": "0.07",
+          "note": "30 s @ 60 F"
+        },
+        {
+          "row": 7,
+          "col": 7,
+          "old_value": "0.10",
+          "new_value": "0.06",
+          "note": "30 s @ 90 F"
+        },
+        {
+          "row": 7,
+          "col": 8,
+          "old_value": "0.09",
+          "new_value": "0.05",
+          "note": "30 s @ 120 F"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "old_value": "0.11",
+          "new_value": "0.06",
+          "note": "60 s @ 25 F"
+        },
+        {
+          "row": 8,
+          "col": 5,
+          "old_value": "0.08",
+          "new_value": "0.05",
+          "note": "60 s @ 40 F"
+        },
+        {
+          "row": 8,
+          "col": 6,
+          "old_value": "0.08",
+          "new_value": "0.04",
+          "note": "60 s @ 60 F"
+        },
+        {
+          "row": 8,
+          "col": 7,
+          "old_value": "0.08",
+          "new_value": "0.04",
+          "note": "60 s @ 90 F"
+        },
+        {
+          "row": 8,
+          "col": 8,
+          "old_value": "0.03",
+          "new_value": "0.02",
+          "note": "60 s @ 120 F"
+        }
+      ]
+    },
+    {
+      "id": 33263,
+      "name": "Accelerator Pump Tip In Filter",
+      "kind": "scalar",
+      "units": "s",
+      "old_value": "1.000",
+      "new_value": "0.500"
+    },
+    {
+      "id": 33264,
+      "name": "Accelerator Pump Tip In Multiplier",
+      "kind": "scalar",
+      "units": "",
+      "old_value": "0.000",
+      "new_value": "1.200"
+    },
+    {
+      "id": 44491,
+      "name": "Minimum VSS to Allow DFCO",
+      "kind": "scalar",
+      "units": "mph",
+      "old_value": "14.00",
+      "new_value": "30.00"
+    },
+    {
+      "id": 44492,
+      "name": "Maximum VSS to Disable DFCO",
+      "kind": "scalar",
+      "units": "mph",
+      "old_value": "10.00",
+      "new_value": "22.00"
+    },
+    {
+      "id": 44496,
+      "name": "DFCO Closed Throttle Delay",
+      "kind": "scalar",
+      "units": "s",
+      "old_value": "1.40",
+      "new_value": "2.80"
+    }
+  ],
+  "changes": [
+    "ECM 32986 Idle Dashpot Minimum vs. Desired Idle RPM: 1 cells updated",
+    "ECM 32945 Idle Dashpot Max Clip vs. VSS: 4 cells updated",
+    "ECM 44516 Fuel Base Cold Enrich Decay vs. ECT vs. ERT: 20 cells updated",
+    "ECM 33263 Accelerator Pump Tip In Filter: 0.500",
+    "ECM 33264 Accelerator Pump Tip In Multiplier: 1.200",
+    "ECM 44491 Minimum VSS to Allow DFCO: 30.00",
+    "ECM 44492 Maximum VSS to Disable DFCO: 22.00",
+    "ECM 44496 DFCO Closed Throttle Delay: 2.80"
+  ],
+  "comparison": [
+    "Notes",
+    "Idle Dashpot Minimum vs. Desired Idle RPM",
+    "Idle Dashpot Max Clip vs. VSS",
+    "Fuel Base Cold Enrich Decay vs. ECT vs. ERT",
+    "Accelerator Pump Tip In Filter",
+    "Accelerator Pump Tip In Multiplier",
+    "Minimum VSS to Allow DFCO",
+    "Maximum VSS to Disable DFCO",
+    "DFCO Closed Throttle Delay"
+  ]
+}

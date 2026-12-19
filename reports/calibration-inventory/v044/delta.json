@@ -1,0 +1,29 @@
+{
+  "version": "v044",
+  "parent": "v042",
+  "file": "v044-warm-restart-idle-spark.hpt",
+  "sha256": "76BB164E069CD34649D2EAC7D9EB369E7F468F8EFB5914A6A314AF5B74822165",
+  "bytes": 251597,
+  "parent_sha256": "B2B3BECD55C871C3FC9E5C0AB644EE85DAF4AAC79E30077919BE8746870370B9",
+  "parent_bytes": 250781,
+  "parameter_id": 44568,
+  "changes": [
+    {
+      "ect_f": 150,
+      "runtime_s": 30,
+      "before_deg": -39,
+      "after_deg": -36
+    },
+    {
+      "ect_f": 150,
+      "runtime_s": 97.5,
+      "before_deg": -39,
+      "after_deg": -36
+    }
+  ],
+  "comparison": [
+    "ECM 44568 Spark Maximum Cold Start vs. ECT vs. ERT",
+    "Notes"
+  ],
+  "verification": "Reopened from disk in VCM Editor. The whole-file comparison against v042 lists ECM 44568 only among calibrated parameters. All axes and body values were checked and embedded Notes preserve the parent prefix."
+}

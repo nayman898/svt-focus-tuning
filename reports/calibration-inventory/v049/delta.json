@@ -1,0 +1,285 @@
+{
+  "version": "v049",
+  "file": "v049-hot-restart-idle-return.hpt",
+  "parent": "v048",
+  "parent_file": "v048-cranking-warmup-idle-vct.hpt",
+  "bytes": 254445,
+  "sha256": "913A8F555F2EF0F4541A806829E9AFEB0C41D5272B71E73A2369EA64A3CF1E27",
+  "parent_sha256": "3FBBED6410FEFDBA4F2753AABA3439369D3E601F4313ADCBB7A276CC039A5221",
+  "parent_bytes": 252733,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Derived from 2026-12-08 paired v048 warm-start log (paired-20261208-122457-3b0e611f-v048-warm-start, 194 F start): cranking caught cleanly in <1 s, but (1) [ECM] 32959 Idle RPM Adder vs. Startup ECT commanded +464 RPM (Des 1,408 RPM) for 20 s and took 42 s to crawl back to 944 RPM; reducing 162/254 F adders (550/300 -> 150/100 RPM) yields a gentle ~1,075 RPM hot catch; (2) [ECM] 44568 Spark Maximum Cold Start clamped warm-restart idle spark to 6.0 deg mean (2.5-7.9 deg) for 165 s because 360 F remained -41/-40/-38 deg; raising 150 F and 360 F at 30/97.5/165 s to -31.00 deg restores ~14 deg idle spark headroom matching settled warm idle; (3) [ECM] 44240 & 44243 Idle Airflow Mult (Drive & P/N) commanded 1.60-1.30x excess air at 200 F, pegging STIT at -0.4500 lb/min; tapering 200/210 F cols (2-165 s) to 1.25->1.02x (200 F) and 1.20->1.02x (210 F) eliminates STIT floor saturation and the 165-200 s airflow cliff while leaving all cold columns (-20..120 F) untouched. (4) [ECM] 24020 & 24021 Fan Low Speed Enable/Disable ECT raised from 195.0/190.0 F to 202.0/195.0 F to stop low-speed fan short-cycling at warm idle (190-196 F equilibrium) while preserving boost knock margin. (5) [ECM] 44325 Cylair Use Idle Filter Coeff reverted Disabled -> Enabled after 30-min v048 cruise log (123851-v048-cruise) showed settled warm idle degraded from v046 (SD 36.1, 3.3% <880 RPM) to SD 38.4-43.9 (4.5-10.0% <880 RPM) with a near-stall at t=461 s.",
+  "parameters": [
+    {
+      "id": 32959,
+      "name": "Idle RPM Adder vs. Startup ECT",
+      "kind": "table",
+      "units": "rpm",
+      "changes": [
+        {
+          "row": 6,
+          "col": 1,
+          "old_value": "550",
+          "new_value": "150",
+          "note": "162 F: gentle warm-restart flare instead of 1,408 RPM hang"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "old_value": "300",
+          "new_value": "100",
+          "note": "254 F: smooth hot-restart RPM target"
+        }
+      ]
+    },
+    {
+      "id": 44568,
+      "name": "Spark Maximum Cold Start vs. ECT vs. ERT",
+      "kind": "table",
+      "units": "deg",
+      "changes": [
+        {
+          "row": 3,
+          "col": 4,
+          "old_value": "-36.00",
+          "new_value": "-31.00",
+          "note": "30.0 s @ 150 F: ~14 deg warm-restart idle spark ceiling"
+        },
+        {
+          "row": 4,
+          "col": 4,
+          "old_value": "-36.00",
+          "new_value": "-31.00",
+          "note": "97.5 s @ 150 F: ~14 deg warm-restart idle spark ceiling"
+        },
+        {
+          "row": 5,
+          "col": 4,
+          "old_value": "-38.00",
+          "new_value": "-31.00",
+          "note": "165.0 s @ 150 F: ~14 deg warm-restart idle spark ceiling"
+        },
+        {
+          "row": 3,
+          "col": 5,
+          "old_value": "-41.00",
+          "new_value": "-31.00",
+          "note": "30.0 s @ 360 F: remove 190 F interpolation clamp"
+        },
+        {
+          "row": 4,
+          "col": 5,
+          "old_value": "-40.00",
+          "new_value": "-31.00",
+          "note": "97.5 s @ 360 F: remove 190 F interpolation clamp"
+        },
+        {
+          "row": 5,
+          "col": 5,
+          "old_value": "-38.00",
+          "new_value": "-31.00",
+          "note": "165.0 s @ 360 F: remove 190 F interpolation clamp"
+        }
+      ]
+    },
+    {
+      "id": 44240,
+      "name": "Idle Airflow Mult (Drive) vs. ECT vs. ERT",
+      "kind": "table",
+      "units": "",
+      "changes": [
+        {
+          "row": 1,
+          "col": 6,
+          "old_value": "1.60",
+          "new_value": "1.25",
+          "note": "2 s @ 200 F"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "old_value": "1.50",
+          "new_value": "1.15",
+          "note": "30 s @ 200 F"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "old_value": "1.40",
+          "new_value": "1.10",
+          "note": "72 s @ 200 F"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "old_value": "1.40",
+          "new_value": "1.05",
+          "note": "120 s @ 200 F"
+        },
+        {
+          "row": 5,
+          "col": 6,
+          "old_value": "1.30",
+          "new_value": "1.02",
+          "note": "165 s @ 200 F"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "old_value": "1.40",
+          "new_value": "1.20",
+          "note": "2 s @ 210 F"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "old_value": "1.35",
+          "new_value": "1.12",
+          "note": "30 s @ 210 F"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "old_value": "1.30",
+          "new_value": "1.08",
+          "note": "72 s @ 210 F"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "old_value": "1.30",
+          "new_value": "1.05",
+          "note": "120 s @ 210 F"
+        },
+        {
+          "row": 5,
+          "col": 7,
+          "old_value": "1.25",
+          "new_value": "1.02",
+          "note": "165 s @ 210 F"
+        }
+      ]
+    },
+    {
+      "id": 44243,
+      "name": "Idle Airflow Mult (P/N) vs. ECT vs. ERT",
+      "kind": "table",
+      "units": "",
+      "changes": [
+        {
+          "row": 1,
+          "col": 6,
+          "old_value": "1.60",
+          "new_value": "1.25",
+          "note": "2 s @ 200 F"
+        },
+        {
+          "row": 2,
+          "col": 6,
+          "old_value": "1.50",
+          "new_value": "1.15",
+          "note": "30 s @ 200 F"
+        },
+        {
+          "row": 3,
+          "col": 6,
+          "old_value": "1.40",
+          "new_value": "1.10",
+          "note": "72 s @ 200 F"
+        },
+        {
+          "row": 4,
+          "col": 6,
+          "old_value": "1.40",
+          "new_value": "1.05",
+          "note": "120 s @ 200 F"
+        },
+        {
+          "row": 5,
+          "col": 6,
+          "old_value": "1.30",
+          "new_value": "1.02",
+          "note": "165 s @ 200 F"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "old_value": "1.40",
+          "new_value": "1.20",
+          "note": "2 s @ 210 F"
+        },
+        {
+          "row": 2,
+          "col": 7,
+          "old_value": "1.35",
+          "new_value": "1.12",
+          "note": "30 s @ 210 F"
+        },
+        {
+          "row": 3,
+          "col": 7,
+          "old_value": "1.30",
+          "new_value": "1.08",
+          "note": "72 s @ 210 F"
+        },
+        {
+          "row": 4,
+          "col": 7,
+          "old_value": "1.30",
+          "new_value": "1.05",
+          "note": "120 s @ 210 F"
+        },
+        {
+          "row": 5,
+          "col": 7,
+          "old_value": "1.25",
+          "new_value": "1.02",
+          "note": "165 s @ 210 F"
+        }
+      ]
+    },
+    {
+      "id": 24020,
+      "name": "Fan Low Speed Enable ECT",
+      "kind": "scalar",
+      "old_value": "195.0",
+      "new_value": "202.0",
+      "units": "F"
+    },
+    {
+      "id": 24021,
+      "name": "Fan Low Speed Disable ECT",
+      "kind": "scalar",
+      "old_value": "190.0",
+      "new_value": "195.0",
+      "units": "F"
+    },
+    {
+      "id": 44325,
+      "name": "Cylair Use Idle Filter Coeff",
+      "kind": "switch",
+      "old_value": "Disabled",
+      "new_value": "Enabled",
+      "units": ""
+    }
+  ],
+  "changes": [
+    "ECM 32959 Idle RPM Adder vs. Startup ECT: 2 cells updated",
+    "ECM 44568 Spark Maximum Cold Start vs. ECT vs. ERT: 6 cells updated",
+    "ECM 44240 Idle Airflow Mult (Drive) vs. ECT vs. ERT: 10 cells updated",
+    "ECM 44243 Idle Airflow Mult (P/N) vs. ECT vs. ERT: 10 cells updated",
+    "ECM 24020 Fan Low Speed Enable ECT: 202.0",
+    "ECM 24021 Fan Low Speed Disable ECT: 195.0",
+    "ECM 44325 Cylair Use Idle Filter Coeff: Enabled"
+  ],
+  "comparison": [
+    "Notes",
+    "Idle RPM Adder vs. Startup ECT",
+    "Spark Maximum Cold Start vs. ECT vs. ERT",
+    "Idle Airflow Mult (Drive) vs. ECT vs. ERT",
+    "Idle Airflow Mult (P/N) vs. ECT vs. ERT",
+    "Fan Low Speed Enable ECT",
+    "Fan Low Speed Disable ECT",
+    "Cylair Use Idle Filter Coeff"
+  ]
+}

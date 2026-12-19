@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session": "candidate-v053-drive-01",
+  "purpose": "Rev-Match Anticipation, Restored Street Burbles, Rolling Idle Handoff & v29.26 Remnant Cleanup",
+  "tune": {
+    "filename": "v053-revmatch-burble-cleanup.hpt",
+    "sha256": "6B2DEEB9B9F4D7AF63F6253D6E91BCED114D5DFC16133D22C779B93D8C4E03BF",
+    "bytes": 257901,
+    "parent_filename": "v052-dashpot-cold-fuel-revmatch.hpt",
+    "status": "Candidate prepared and verified in VCM Editor; ready for owner flash"
+  },
+  "parent_tune": {
+    "filename": "v052-dashpot-cold-fuel-revmatch.hpt",
+    "sha256": "F0EF2798D264DE835FCDD29FA72499A9FC463A8A82548E53A213A590EAC293B0",
+    "bytes": 256749
+  },
+  "changes_since_previous_run": "Derived from paired-20261211-121001-c67c5663-v052-drive and full 342-parameter v29.26 remnant audit: (1) Restores street burbles by reverting v040/v042's raised [ECM] 44605 2,000/3,000 RPM decel spark cells to 4.00 / -8.00 deg and lowering [ECM] 32720 Open Loop Decel Load vs. RPM from 0.13 to 0.06 so closed-throttle engine braking (0.08-0.12 Load) stays fueled until [ECM] 44496 (2.80 s) expires instead of cutting fuel in 0.6-1.2 s. (2) Keeps v052's stop-start takeoff win ([ECM] 33264=1.200) while raising [ECM] 33262 Accelerator Pump Tip-In Threshold 0.002 -> 0.060 lb/min so idle MAF ripple (+/-0.020 lb/min) never triggers it. (3) Enables [ECM] 44324 Cylair Anticipation Logic to eliminate ~200 ms Load-behind-MAF lag on fast rev-match blips. (4) Raises [ECM] 44214 Idle Minimum VSS (3 -> 10 mph) and [ECM] 44248 Idle Dashpot Minimum VSS to Enable (4 -> 12 mph) so closed-loop RPM Ctrl (STIT) engages while rolling to a stop. (5) Closes the last two v29.26 remnants: [ECM] 44588/[ECM] 44590 0.80 Load summer IAT/ECT spark protection zero holes and [ECM] 44511 3,500 RPM 1.02-1.03 lean-of-stoich cells.",
+  "profile": {
+    "filename": "profiles/2004 Focus SVT - V023 Idle Spark Trial.Channels.xml",
+    "status": "All 18 requested channels required; paired with SCG-1 wideband lambda"
+  },
+  "conditions": {
+    "start_ect_f": "Operating temperature (180-205 F)",
+    "fuel_or_refueling": "93 octane pump gas",
+    "accessories": "Standard driving; A/C OFF during pulls",
+    "boost_controller": {
+      "model": "Innovate SCG-1",
+      "duty_cycle_pct": 6.0,
+      "boost_cut_psi": 16.0,
+      "active_press_psi": 5.0
+    }
+  },
+  "stop_conditions": [
+    "Knock retard > 2.0 deg under boost",
+    "Wideband lambda > 0.80 (> 11.7 AFR) under boost > 8 psi",
+    "Boost spike > 15.5 psi (approaching 16 psi SCG-1 cut)",
+    "Engine stall or severe undershoot (< 700 RPM) on clutch-in"
+  ]
+}

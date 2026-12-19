@@ -1,4 +1,5 @@
 {
+  "_superseded_note": "Drafted on desktop from v037 without local v038-v047 history. Do NOT run build_tune.py on this file as v038 (collides with tunes/v038-ps-disable.hpt). Its two proposals (ECM 44519 Fuel Cranking vs. ECT 64 F cliff fix and ECM 44412 1,000 RPM idle VCT 0.00 deg lock) are candidates to port onto the current v046/v047 branch as v048+.",
   "version": "v038",
   "name": "v038-warm-start-idle-vct",
   "file": "v038-warm-start-idle-vct.hpt",

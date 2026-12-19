@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Channels>
+  <channel ParameterID="2135" ParamterType="2" Interval="00:00:00.0500000" />
+  <channel ParameterID="2210" Interval="00:00:00.2000000" />
+  <channel ParameterID="2100" Interval="00:00:01" />
+  <channel ParameterID="30011">
+    <Transform Description="Lambda -&gt; AFR (14.7) Gasoline" startingValue="7.35" scalingPerBit="0.3324468" unit="150" TargetParameterID="40093" />
+  </channel>
+  <channel ParameterID="2500" Interval="00:00:00.0500000" />
+  <channel ParameterID="19046" Interval="00:00:00.1000000" />
+  <channel ParameterID="6005" Interval="00:00:00.2000000" />
+  <channel ParameterID="6100" Interval="00:00:00.1000000" />
+  <channel ParameterID="6304" Interval="00:00:00.2000000" />
+  <channel ParameterID="2300" Interval="00:00:00.1000000" />
+  <channel ParameterID="2302" ParamterType="2" Interval="00:00:00.2000000" />
+  <channel ParameterID="18008" Interval="00:00:00.2000000" />
+  <channel ParameterID="3017" Interval="00:00:00.2000000" />
+  <channel ParameterID="2082" Interval="00:00:00.1000000" />
+  <channel ParameterID="2240" Interval="00:00:00.2000000" />
+  <channel ParameterID="6502" Interval="00:00:00.2000000" />
+  <channel ParameterID="2124" Interval="00:00:00.5000000" />
+  <channel ParameterID="2127" Interval="00:00:01" />
+</Channels>

@@ -1,0 +1,123 @@
+{
+  "version": "v046",
+  "file": "v046-boost-fuel-ramp-margin.hpt",
+  "parent": "v042",
+  "parent_file": "v042-idle-o2-revert-rev-catch.hpt",
+  "bytes": 251773,
+  "sha256": "D9D624E9C97501248701F6C8C2CB572D4040A1EAF7A61F4E79AB6511F4792E80",
+  "parent_sha256": "B2B3BECD55C871C3FC9E5C0AB644EE85DAF4AAC79E30077919BE8746870370B9",
+  "parent_bytes": 250781,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Derived from 52-minute logs/long-drive.csv (312,815 rows, 36.05 lb/min peak, Load 2.21, 0 stalls): (1) [ECM] 44504 Open Loop Delay Blending Ramp at 0.10 takes ~2.0 full seconds after gear shifts to ramp Eq from 1.00 to 0.77, causing 12.4-13.5 AFR while already at 10-14 psi boost (Load 1.4-1.75); raising 44504 to 0.60 (~0.43 s ramp) delivers boost enrichment before boost climbs. (2) Full-boost differential fuel pressure drooped from 45.1 psi (idle) to 38.80 psi (Load 2.20, 35.7 lb/min), and with v035's 0.77 lambda cells at 5,000-7,400 RPM, steady WOT ran ~11.73-12.16 true AFR (12.02-12.45 MPVI) with water/meth OFF; richening [ECM] 44511 Rows 7-8 (53.71% and 68.36% TPS) to 0.74 at 4,000-4,500 RPM and 0.73 at 5,000-7,400 RPM restores safe ~11.1-11.3 true AFR margin under boost while the owner monitors real fuel pressure.",
+  "parameters": [
+    {
+      "id": 44504,
+      "name": "Open Loop Delay Blending Ramp",
+      "kind": "scalar",
+      "old_value": "0.10",
+      "new_value": "0.60",
+      "units": ""
+    },
+    {
+      "id": 44511,
+      "name": "Fuel Base vs. RPM vs. TPS",
+      "kind": "table",
+      "units": "lambda",
+      "changes": [
+        {
+          "row": 7,
+          "col": 4,
+          "new_value": "0.74",
+          "note": "53.71% TPS 4,000 RPM (0.76 -> 0.74)"
+        },
+        {
+          "row": 7,
+          "col": 5,
+          "new_value": "0.74",
+          "note": "53.71% TPS 4,500 RPM (0.76 -> 0.74)"
+        },
+        {
+          "row": 7,
+          "col": 6,
+          "new_value": "0.73",
+          "note": "53.71% TPS 5,000 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 7,
+          "col": 7,
+          "new_value": "0.73",
+          "note": "53.71% TPS 5,500 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 7,
+          "col": 8,
+          "new_value": "0.73",
+          "note": "53.71% TPS 6,000 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 7,
+          "col": 9,
+          "new_value": "0.73",
+          "note": "53.71% TPS 6,500 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 7,
+          "col": 10,
+          "new_value": "0.73",
+          "note": "53.71% TPS 7,400 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 8,
+          "col": 4,
+          "new_value": "0.74",
+          "note": "68.36% TPS 4,000 RPM (0.76 -> 0.74)"
+        },
+        {
+          "row": 8,
+          "col": 5,
+          "new_value": "0.74",
+          "note": "68.36% TPS 4,500 RPM (0.76 -> 0.74)"
+        },
+        {
+          "row": 8,
+          "col": 6,
+          "new_value": "0.73",
+          "note": "68.36% TPS 5,000 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 8,
+          "col": 7,
+          "new_value": "0.73",
+          "note": "68.36% TPS 5,500 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 8,
+          "col": 8,
+          "new_value": "0.73",
+          "note": "68.36% TPS 6,000 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 8,
+          "col": 9,
+          "new_value": "0.73",
+          "note": "68.36% TPS 6,500 RPM (0.77 -> 0.73)"
+        },
+        {
+          "row": 8,
+          "col": 10,
+          "new_value": "0.73",
+          "note": "68.36% TPS 7,400 RPM (0.77 -> 0.73)"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "ECM 44504 Open Loop Delay Blending Ramp: 0.60",
+    "ECM 44511 Fuel Base vs. RPM vs. TPS: 14 cells updated"
+  ],
+  "comparison": [
+    "Notes",
+    "Open Loop Delay Blending Ramp",
+    "Fuel Base vs. RPM vs. TPS"
+  ]
+}

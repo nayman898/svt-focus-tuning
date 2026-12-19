@@ -1,5 +1,47 @@
 # Channel coverage register
 
+November 25 v042 idle/sweeps both populated RPM, IAC duty, spark/source, TPS
+and paired serial AFR. Fuel pressure was blank in both. STIT was blank on
+idle and populated on sweeps. STFT populated on idle and was blank on sweeps.
+Neither export included module voltage or desired idle RPM.
+[Idle and sweep review](../reports/2026-11-25-v042-idle-sweeps.md)
+
+The v039 ProLink drive populated external channel 40093 and Air Load.
+STFT and absolute TPS were entirely blank, and no raw ProLink voltage or
+paired SCG file accompanied the drive. The AFR channel spent an extended
+interval near its rich endpoint while the PCM reported Stoich and front O2
+switched. Channel population alone does not establish measurement validity.
+[Drive review](../reports/2026-11-22-v039-drive-prolink-review.md)
+
+The November 22 v039 paired idle export populated the VCM Innovate LC-2
+channel and fuel pressure in psi. STFT, Air Load and absolute TPS are blank.
+Raw FRP voltage, module voltage and desired RPM are absent. A paired valid
+SCG serial stream supports an AFR cross-check. The export's roughly 10 ms row
+spacing does not establish analog update rate. [Paired comparison](../reports/2026-11-22-v039-wideband-correlation.md)
+
+## November 22, 2026: v038 startup/idle and rev-to-stall exports
+
+The received 20-channel schema is documented in the two private CSV headers;
+no saved active XML accompanies either file, so the loaded profile filename
+is unknown. Cold startup/idle: 23,297 rows, all 20 data channels populated,
+Offset 1.432–557.638 s, four >0.30 s gaps totaling 15.113 s and one duplicate
+timestamp. Warm-restart rev/stall: 528 rows, Offset 1.423–13.750 s, no >0.30 s
+gaps/duplicates; STFT entirely blank, other 19 data channels populated.
+
+Important validity limit: cold-log STFT is labeled percent, but is frozen at
+approximately 1.00632 until its first change at 484.944 s, then varies near 1.0. Its decoder/export
+definition requires verification; do not silently normalize it or treat full
+population as valid feedback coverage. O2 is narrowband; neither session has
+a received paired wideband file. Module voltage and raw FRP sensor voltage
+populate; pump duty is command only in this relay-fed return system.
+
+Runtime, idle-speed source, STIT/LTIT, VSS, dedicated clutch state, requested/
+limited spark, and actual IAC position are absent. A small runtime/idle-speed
+source trial is proposed for the next observation; it is not loaded/validated
+by this review. Preserve core timing and validate each added channel's actual
+coverage. See the [combined review](../reports/2026-11-22-v038-crank-idle-stall-review.md)
+and [warm-restart card](../docs/v038-warm-restart-observation.md).
+
 Latest driving28 capture `paired-20261029-161604-b543b769-v012`:11,641rows,
 no VCM export gaps above0.3s. Air Load HiRes, OL Conditions, Throttle State,
 CL Active/Ready and OL FMEM blank; core driving/air/trim/source values populated.
@@ -161,3 +203,7 @@ Stage2A v018181640 completed: all20fields populated, noVCMexportgaps; rawMAF and
 ## v035 capture — 2026-11-05
 
 19 of 20 requested VCM channels populated; LTIT PN/ACoff entirely blank. Borderline Knock 19074 is not validated knock retard. Fuel Pressure Sensor remains raw volts; exported injector pulse-width units require verification. SCG pull 2 is warmup with no lambda and zero duty; exclude it. See [review](../reports/2026-11-05-v035-pull-review.md) for clocks, gaps and comparison limits.
+
+## 2026-11-25 v042 idle handoff
+
+The 16:50 v042 morechannels capture has 9,458 rows. Desired RPM, module voltage, fuel pressure, and airflow in lb/min populated. STIT, MAF voltage and IAT were blank. Clutch input, VSS and idle control mode were absent.

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session": "candidate-v048-drive-01",
+  "purpose": "Hot/Cold Cranking, Warmup CL Delay, Warm-Restart Spark & Idle VCT (on v047)",
+  "tune": {
+    "filename": "v048-cranking-warmup-idle-vct.hpt",
+    "sha256": "3FBBED6410FEFDBA4F2753AABA3439369D3E601F4313ADCBB7A276CC039A5221",
+    "bytes": 252733,
+    "parent_filename": "v047-settled-idle-air-filter.hpt",
+    "status": "Candidate prepared and verified in VCM Editor; ready for owner flash"
+  },
+  "parent_tune": {
+    "filename": "v047-settled-idle-air-filter.hpt",
+    "sha256": "6CD330F47B9CD834C133B3925A35B45C64DA36BD42FD82E6B0DA96FC8F21A7D8",
+    "bytes": 252221
+  },
+  "changes_since_previous_run": "Branched from verified v047 (retaining v046 boost fueling ramp/margin and v047 ECM 44325 Disabled) to address cold-start, warm/hot cranking, and warm-idle stability: (1) [ECM] 44519 Fuel Cranking vs. ECT removes the inherited 64 F 2.78x flooding cliff (0.930 -> 0.335 lambda) and smooths 64-150 F monotonically (0.930 / 0.945 / 0.965 / 0.985 lambda) while preserving cold cranking <= 63.99 F (where 52 F log already commanded 0.583 lambda via lost-fuel tables); (2) [ECM] 12462 Closed Loop Enable Delay extends 62/85/120 F delays (48/48/40 -> 80/75/55 s) to stop the 20:1 AFR / 100% IAC lean hang seen on the 2026-12-03 68 F cold start before the downstream-of-turbo O2 sensor reaches switching temp (~105 s ERT); (3) [ECM] 44412 VCT Angle vs. RPM vs. Load zeroes 1,000 RPM at 0.20 and 0.30 load (-10.00 -> 0.00 deg) to park the intake phaser across all idle loads without touching 1,500-7,200 RPM spool/lockout; (4) [ECM] 44568 Spark Maximum Cold Start vs. ECT vs. ERT folds in v044's +3 deg warm-restart spark ceiling headroom at 150 F / 30 s and 97.5 s (-39.00 -> -36.00 deg).",
+  "profile": {
+    "filename": "profiles/2004 Focus SVT - V023 Idle Spark Trial.Channels.xml",
+    "status": "All 18 requested channels required; paired with SCG-1 wideband lambda"
+  },
+  "conditions": {
+    "start_ect_f": "Operating temperature (180-205 F)",
+    "fuel_or_refueling": "93 octane pump gas",
+    "accessories": "Standard driving; A/C OFF during pulls",
+    "boost_controller": {
+      "model": "Innovate SCG-1",
+      "duty_cycle_pct": 6.0,
+      "boost_cut_psi": 16.0,
+      "active_press_psi": 5.0
+    }
+  },
+  "stop_conditions": [
+    "Knock retard > 2.0 deg under boost",
+    "Wideband lambda > 0.80 (> 11.7 AFR) under boost > 8 psi",
+    "Boost spike > 15.5 psi (approaching 16 psi SCG-1 cut)",
+    "Engine stall or severe undershoot (< 700 RPM) on clutch-in"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "v045",
+  "parent": "v042",
+  "file": "v045-settled-idle-air-filter.hpt",
+  "bytes": 251613,
+  "sha256": "CDC6E9D14ACB0821B92D3AF9B51955D8859F8E6D9F4559E2BD43A9A0789A7D3C",
+  "title": "Settled idle cylinder-air filter trial",
+  "changes": [
+    "ECM 44325 Cylair Use Idle Filter Coeff: Enabled to Disabled"
+  ],
+  "notes": "v045-settled-idle-air-filter.md",
+  "verification": "Reopened in VCM Editor. Compared with exact v042. Only ECM 44325 and Notes differ. Reopened switch states and Notes were checked.",
+  "rollback": "v042-idle-o2-revert-rev-catch.hpt",
+  "status": "Verified file for a parked settled-idle comparison. Installation and on-car validation pending.",
+  "review": "../reports/2026-11-25-settled-idle-calibration-audit.md",
+  "parent_sha256": "B2B3BECD55C871C3FC9E5C0AB644EE85DAF4AAC79E30077919BE8746870370B9",
+  "parent_bytes": 250781,
+  "parameter_id": 44325,
+  "before": "Enabled",
+  "after": "Disabled",
+  "comparison": [
+    "ECM 44325",
+    "Notes"
+  ]
+}

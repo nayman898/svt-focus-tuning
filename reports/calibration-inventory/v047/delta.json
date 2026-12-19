@@ -1,0 +1,29 @@
+{
+  "version": "v047",
+  "file": "v047-settled-idle-air-filter.hpt",
+  "parent": "v046",
+  "parent_file": "v046-boost-fuel-ramp-margin.hpt",
+  "bytes": 252221,
+  "sha256": "6CD330F47B9CD834C133B3925A35B45C64DA36BD42FD82E6B0DA96FC8F21A7D8",
+  "parent_sha256": "D9D624E9C97501248701F6C8C2CB572D4040A1EAF7A61F4E79AB6511F4792E80",
+  "parent_bytes": 251773,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Branched from validated v046 (0.44 s WOT fueling ramp; 10.51 median true SCG AFR at 19.23 psi / 38.96 lb/min). On 2026-12-03 paired drive logs, post-WOT warm idle (188-192 F, Load 0.211, IAC 35.5%) still hunts at RPM SD 36.1 (818-1,050 RPM), matching v042 post-WOT idle (SD 35.4-37.1). Isolates the single-variable extra idle cylinder-air filter trial from reports/2026-11-25-settled-idle-calibration-audit.md: disables [ECM] 44325 Cylair Use Idle Filter Coeff while keeping primary cylinder-air filter [ECM] 44323 Enabled and retaining all v046 boost fueling gains.",
+  "parameters": [
+    {
+      "id": 44325,
+      "name": "Cylair Use Idle Filter Coeff",
+      "kind": "switch",
+      "old_value": "Enabled",
+      "new_value": "Disabled",
+      "units": ""
+    }
+  ],
+  "changes": [
+    "ECM 44325 Cylair Use Idle Filter Coeff: Disabled"
+  ],
+  "comparison": [
+    "Notes",
+    "Cylair Use Idle Filter Coeff"
+  ]
+}

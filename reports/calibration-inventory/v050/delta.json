@@ -1,0 +1,162 @@
+{
+  "version": "v050",
+  "file": "v050-open-loop-idle-o2-heater-maf.hpt",
+  "parent": "v049",
+  "parent_file": "v049-hot-restart-idle-return.hpt",
+  "bytes": 254957,
+  "sha256": "3380BAB17D56C74621C72FEDC3A456FAC978FE313AF2F502BE1C68E107269D62",
+  "parent_sha256": "913A8F555F2EF0F4541A806829E9AFEB0C41D5272B71E73A2369EA64A3CF1E27",
+  "parent_bytes": 254445,
+  "status": "Prepared candidate; verified in VCM Editor; ready for owner flash and road test validation.",
+  "rationale": "Derived from 7.7-min v049.csv idle log (RPM SD 32.4, <880 RPM 1.0%, 0 near-stalls) on owner-confirmed catless turbo setup: (1) [ECM] 32916 O2S1 Heater Duty Cycle raised at 72-255 s (50/35% -> 80%) so the downstream-of-turbo narrowband O2 wakes up faster than 120 s and switches crisply during cruise/decel; (2) [ECM] 12163 MAF Airflow vs. Voltage raised +3.0% at 0.50 V (Col 6) and +5.5% across 0.53-0.65 V (Cols 7-10) to correct the ~6-7% lean idle Open Loop pocket (15.95 AFR at Eq 0.98 in v049.csv) and reduce clutch-takeoff lean dips; (3) [ECM] 32731 Open Loop Fuel TPS Thresh vs. RPM set to 0.00 at 0 and 1,500 RPM (keeping 2,000-2,500 RPM at 350.00 for full Closed Loop cruise) paired with [ECM] 44511 Fuel Base at 1,000 RPM Rows 1-3 (15.6/19.5/23.4% TPS: 1.00 -> 0.95/0.95/0.97 lambda) to hold a flat ~14.1-14.3 AFR at idle with zero narrowband rich/lean PID oscillation.",
+  "parameters": [
+    {
+      "id": 32916,
+      "name": "O2S1 Heater Duty Cycle",
+      "kind": "table",
+      "units": "%",
+      "changes": [
+        {
+          "row": 4,
+          "col": 1,
+          "old_value": "50.00",
+          "new_value": "80.00",
+          "note": "72 s: keep post-turbo O2 hot"
+        },
+        {
+          "row": 5,
+          "col": 1,
+          "old_value": "35.00",
+          "new_value": "80.00",
+          "note": "73 s: prevent idle/cruise O2 cooling"
+        },
+        {
+          "row": 6,
+          "col": 1,
+          "old_value": "35.00",
+          "new_value": "80.00",
+          "note": "255 s: continuous post-turbo heater support"
+        },
+        {
+          "row": 7,
+          "col": 1,
+          "old_value": "35.00",
+          "new_value": "80.00",
+          "note": "255 s: continuous post-turbo heater support"
+        }
+      ]
+    },
+    {
+      "id": 12163,
+      "name": "MAF Airflow vs. Voltage",
+      "kind": "table",
+      "units": "",
+      "changes": [
+        {
+          "row": 1,
+          "col": 6,
+          "delta_pct": 3.0,
+          "voltage": 0.5,
+          "note": "0.50 V smooth transition (+3.0%)"
+        },
+        {
+          "row": 1,
+          "col": 7,
+          "delta_pct": 5.5,
+          "voltage": 0.53,
+          "note": "0.53 V idle MAF trim (+5.5%)"
+        },
+        {
+          "row": 1,
+          "col": 8,
+          "delta_pct": 5.5,
+          "voltage": 0.54,
+          "note": "0.54 V idle MAF trim (+5.5%)"
+        },
+        {
+          "row": 1,
+          "col": 9,
+          "delta_pct": 5.5,
+          "voltage": 0.6,
+          "note": "0.60 V idle MAF trim (+5.5%)"
+        },
+        {
+          "row": 1,
+          "col": 10,
+          "delta_pct": 5.5,
+          "voltage": 0.65,
+          "note": "0.65 V off-idle MAF trim (+5.5%)"
+        }
+      ]
+    },
+    {
+      "id": 32731,
+      "name": "Open Loop Fuel TPS Thresh vs. RPM",
+      "kind": "table",
+      "units": "AD counts",
+      "changes": [
+        {
+          "row": 1,
+          "col": 1,
+          "rpm": 0,
+          "old_value": "200.00",
+          "new_value": "0.00",
+          "note": "0 RPM: enable steady Open Loop at idle"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "rpm": 1500,
+          "old_value": "200.00",
+          "new_value": "0.00",
+          "note": "1,500 RPM: smooth Open Loop idle/takeoff; 2k-2.5k stays 350.00 CL cruise"
+        }
+      ]
+    },
+    {
+      "id": 44511,
+      "name": "Fuel Base vs. RPM vs. TPS",
+      "kind": "table",
+      "units": "lambda",
+      "changes": [
+        {
+          "row": 1,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "1.00",
+          "new_value": "0.95",
+          "note": "15.6% TPS @ 1,000 RPM: ~14.1-14.3 AFR steady idle"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "1.00",
+          "new_value": "0.95",
+          "note": "19.5% TPS @ 1,000 RPM: ~14.1-14.3 AFR steady idle"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "rpm": 1000,
+          "old_value": "1.00",
+          "new_value": "0.97",
+          "note": "23.4% TPS @ 1,000 RPM: smooth tip-in transition"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    "ECM 32916 O2S1 Heater Duty Cycle: 4 cells updated",
+    "ECM 12163 MAF Airflow vs. Voltage: 5 cells updated",
+    "ECM 32731 Open Loop Fuel TPS Thresh vs. RPM: 2 cells updated",
+    "ECM 44511 Fuel Base vs. RPM vs. TPS: 3 cells updated"
+  ],
+  "comparison": [
+    "Notes",
+    "O2S1 Heater Duty Cycle",
+    "MAF Airflow vs. Voltage",
+    "Open Loop Fuel TPS Thresh vs. RPM",
+    "Fuel Base vs. RPM vs. TPS"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "session": null,
+  "purpose": "Compare post-restart settled idle and dip recovery after a local startup spark limit change.",
+  "tune": {
+    "filename": "v044-warm-restart-idle-spark.hpt",
+    "sha256": "76BB164E069CD34649D2EAC7D9EB369E7F468F8EFB5914A6A314AF5B74822165",
+    "installation_evidence": null
+  },
+  "changes_since_previous_run": "Two ECM 44568 cells, 150 F at 30 and 97.5 s, -39 to -36 degrees.",
+  "profile": {
+    "filename": "logs\\2026-11-25-v042-idle-morechannels\\Stationary Idle Diagnosis.Channels.xml",
+    "sha256": "8C10059D06AFE1D6AEA9C2F27EE31C82462841498BF9A5C2FF8E5AEF102800FC",
+    "saved_from_active_scanner": false
+  },
+  "conditions": {
+    "start_ect_f": null,
+    "soak_minutes": null,
+    "fuel_or_refueling": null,
+    "accessories": null,
+    "water_meth": "OFF per standing owner instruction"
+  },
+  "planned_actions": [
+    "Capture DTCs and freeze frames before the run.",
+    "Start paired logging before a warm restart. Use neutral, parking brake set, throttle closed, HVAC off and fixed clutch position after start.",
+    "Mark start, clutch release and observed fan onset as applicable."
+  ],
+  "completion_event": "130 seconds of stable idle after restart or a stop condition.",
+  "stop_conditions": [
+    "Pronounced RPM dip or stall.",
+    "Fuel pressure fault or unstable engine operation."
+  ],
+  "events": [],
+  "event_example": {
+    "elapsed_s": null,
+    "clock": "VCM / SCG / wall time",
+    "approximate": true,
+    "event": "fan observed on / blower off / felt dip",
+    "source": "owner / directly recorded / inferred"
+  },
+  "owner_observations": null,
+  "export_status": null,
+  "comparison_session": "paired-20261125-164630-8c87176e-v042-idle",
+  "analysis": {
+    "input_hashes": {},
+    "analyzer_version_or_hash": null,
+    "alignment": null,
+    "windows": [
+      {
+        "clock": "seconds after sustained running RPM",
+        "start": 30,
+        "end": 98
+      }
+    ],
+    "coverage_report": null,
+    "decision": null,
+    "next_test": null
+  }
+}

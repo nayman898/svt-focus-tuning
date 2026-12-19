@@ -1,0 +1,46 @@
+{
+  "version": "v039",
+  "file": "v039-startup-idle-spark-margin.hpt",
+  "parent": "v038",
+  "bytes": 269629,
+  "sha256": "FBA2103559DF1DFC7F4DCB43B28DC745BFF6AC98D5CF14D839DA689CDEA22C31",
+  "title": "Startup idle spark margin",
+  "status": "Prepared and file-verified for stationary warm-restart evaluation. Installation and on-engine test pending.",
+  "changes": [
+    "ECM 44569 startup spark adder: 41 -> 45 degrees at 1000 RPM and loads 0.15 and 0.20"
+  ],
+  "notes": "v039-startup-idle-spark-margin.md",
+  "rollback": "v038-ps-disable.hpt",
+  "verification": "Reopened from disk in VCM Editor. The ECM 44569 matrix and axes were checked against v038, the embedded Notes prefix and appended entry were verified, and the whole-file comparison was reviewed.",
+  "inventory_delta": "../reports/calibration-inventory/v039/delta.json",
+  "source_report": "../reports/2026-11-22-v038-crank-idle-stall-review.md",
+  "parameters": [
+    {
+      "id": 44569,
+      "name": "Spark Maximum Cold Start Adder vs. RPM vs. Load",
+      "kind": "table",
+      "units": "degrees",
+      "changes": [
+        {
+          "row": 1,
+          "col": 1,
+          "rpm": 1000,
+          "load": 0.15,
+          "old_value": "41.00",
+          "new_value": "45.00"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "rpm": 1000,
+          "load": 0.2,
+          "old_value": "41.00",
+          "new_value": "45.00"
+        }
+      ]
+    }
+  ],
+  "parent_file": "v038-ps-disable.hpt",
+  "parent_sha256": "D1608B6F28ED674EFF76717EA3832558E13CA8203BDEE4D1DDB8DB4C7F6608A5",
+  "rationale": "In the 188 F warm-restart stall capture, spark was near 0 degrees at idle before the rev sequence and -2 degrees at the 944 RPM target crossing. Test whether modest additional startup spark headroom near idle improves the catch. This is a stationary diagnostic candidate. It tests the startup ceiling as a contributing mechanism and targets neither the cold-crank voltage sag nor settled-idle oscillation."
+}

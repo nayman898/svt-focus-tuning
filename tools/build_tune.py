@@ -100,7 +100,7 @@ def generate_markdown_readme(spec, delta_data):
         pname = p.get("name")
         pkind = p.get("kind", "table")
         lines.append(f"### `[ECM] {pid}` — {pname}")
-        if pkind == "scalar":
+        if pkind in ("scalar", "switch"):
             lines.append(f"| Parameter | Parent (`{parent_ver}`) | Candidate (`{ver}`) | Delta |")
             lines.append("| :--- | :---: | :---: | :---: |")
             old_v = p.get("old_value", p.get("parent_value", "N/A"))
@@ -362,7 +362,7 @@ def main():
     for p in param_list:
         pname = p.get("name") or str(p.get("id"))
         comp_list.append(pname)
-        if p.get("kind") == "scalar":
+        if p.get("kind") in ("scalar", "switch"):
             param_changes.append(f"ECM {p.get('id')} {pname}: {p.get('new_value')}")
         else:
             param_changes.append(f"ECM {p.get('id')} {pname}: {len(p.get('changes', []))} cells updated")

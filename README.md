@@ -3,26 +3,14 @@
 Calibration history, diagnostic reviews, and scanner profiles for a modified
 2004 Ford Focus SVT.
 
-## Current state — 2026-11-03
+## Current state - 2026-11-25
 
-- **Installed working parent:** [v024](tunes/v024-fuel-cleanup-diagnostics.md),
-  owner-confirmed flashed and tested with a new upstream O2 sensor. It is
-  provisionally retained for the stationary conditions covered by the
-  [latest review](reports/2026-11-03-v024-cold-cleanup-review.md).
-- **Prepared candidate:** [v025](tunes/v025-maf-idle-offidle-smooth.md), derived
-  from v024 with MAF transfer changes at 0.500–1.000 V. Saved, reopened and
-  compared in Editor; **not flashed or tested**. Its immediate rollback is v024.
-- **Next test:** [v025 regression card](docs/v025-regression-test.md) and
-  [session run card](docs/v025-run-card.json). Verify the active profile and
-  actual channel coverage before using a capture for comparison.
-- **Scope:** stability and drivability remain unfinished. Stationary evidence
-  does not establish road/boost validation or a proven root cause. Water/meth
-  remains OFF; the SCG RPM wire remains disconnected.
+- **Tested:** Owner-labeled v042 captures show repeated idle dips, including a 303 RPM trough and recovery after warm restart. The owner also reported an idle stall and clutch-related swings. [Log review](reports/2026-11-25-v042-idle-sweeps.md)
+- **Candidate:** v045 tests the extra idle cylinder-air filter during settled warm idle. VCM Editor verified the saved file against v042. On-engine validation is pending. [Calibration audit](reports/2026-11-25-settled-idle-calibration-audit.md) [Revision note](tunes/v045-settled-idle-air-filter.md)
+- **Hardware:** The owner reports a genuine Greddy BOV venting upstream of the MAF, water/meth off, and the SCG RPM wire disconnected.
+- **Next test:** Record idle recovery with the car parked and accessories fixed. [Test card](docs/v045-regression-test.md)
 
-The [revision catalog](tunes/revisions.json) records file identities, parents,
-verification and outcomes. [vehicle.json](vehicle.json) retains hardware and
-owner observations. Prepared, installed, tested and accepted are distinct states;
-there is no new ECU readback implied by this repository update.
+The [revision catalog](tunes/revisions.json) records file identities, changes and verification. [Vehicle state](vehicle.json) distinguishes log labels, owner reports and ECU readbacks.
 
 ## Working references
 

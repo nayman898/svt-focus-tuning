@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session": "candidate-v050-drive-01",
+  "purpose": "Smooth Open-Loop Idle (~14.2 AFR), Post-Turbo O2 Heater & Idle MAF Trim (on v049)",
+  "tune": {
+    "filename": "v050-open-loop-idle-o2-heater-maf.hpt",
+    "sha256": "3380BAB17D56C74621C72FEDC3A456FAC978FE313AF2F502BE1C68E107269D62",
+    "bytes": 254957,
+    "parent_filename": "v049-hot-restart-idle-return.hpt",
+    "status": "Candidate prepared and verified in VCM Editor; ready for owner flash"
+  },
+  "parent_tune": {
+    "filename": "v049-hot-restart-idle-return.hpt",
+    "sha256": "913A8F555F2EF0F4541A806829E9AFEB0C41D5272B71E73A2369EA64A3CF1E27",
+    "bytes": 254445
+  },
+  "changes_since_previous_run": "Derived from 7.7-min v049.csv idle log (RPM SD 32.4, <880 RPM 1.0%, 0 near-stalls) on owner-confirmed catless turbo setup: (1) [ECM] 32916 O2S1 Heater Duty Cycle raised at 72-255 s (50/35% -> 80%) so the downstream-of-turbo narrowband O2 wakes up faster than 120 s and switches crisply during cruise/decel; (2) [ECM] 12163 MAF Airflow vs. Voltage raised +3.0% at 0.50 V (Col 6) and +5.5% across 0.53-0.65 V (Cols 7-10) to correct the ~6-7% lean idle Open Loop pocket (15.95 AFR at Eq 0.98 in v049.csv) and reduce clutch-takeoff lean dips; (3) [ECM] 32731 Open Loop Fuel TPS Thresh vs. RPM set to 0.00 at 0 and 1,500 RPM (keeping 2,000-2,500 RPM at 350.00 for full Closed Loop cruise) paired with [ECM] 44511 Fuel Base at 1,000 RPM Rows 1-3 (15.6/19.5/23.4% TPS: 1.00 -> 0.95/0.95/0.97 lambda) to hold a flat ~14.1-14.3 AFR at idle with zero narrowband rich/lean PID oscillation.",
+  "profile": {
+    "filename": "profiles/2004 Focus SVT - V023 Idle Spark Trial.Channels.xml",
+    "status": "All 18 requested channels required; paired with SCG-1 wideband lambda"
+  },
+  "conditions": {
+    "start_ect_f": "Operating temperature (180-205 F)",
+    "fuel_or_refueling": "93 octane pump gas",
+    "accessories": "Standard driving; A/C OFF during pulls",
+    "boost_controller": {
+      "model": "Innovate SCG-1",
+      "duty_cycle_pct": 6.0,
+      "boost_cut_psi": 16.0,
+      "active_press_psi": 5.0
+    }
+  },
+  "stop_conditions": [
+    "Knock retard > 2.0 deg under boost",
+    "Wideband lambda > 0.80 (> 11.7 AFR) under boost > 8 psi",
+    "Boost spike > 15.5 psi (approaching 16 psi SCG-1 cut)",
+    "Engine stall or severe undershoot (< 700 RPM) on clutch-in"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session": "candidate-v052-drive-01",
+  "purpose": "Cure 1.5k Rolling Rev Hang, Trim Rich Cold Starts & Improve Rev-Match / Burble Window (on v051)",
+  "tune": {
+    "filename": "v052-dashpot-cold-fuel-revmatch.hpt",
+    "sha256": "F0EF2798D264DE835FCDD29FA72499A9FC463A8A82548E53A213A590EAC293B0",
+    "bytes": 256749,
+    "parent_filename": "v051-cl-idle-maf-spark-reserve.hpt",
+    "status": "Candidate prepared and verified in VCM Editor; ready for owner flash"
+  },
+  "parent_tune": {
+    "filename": "v051-cl-idle-maf-spark-reserve.hpt",
+    "sha256": "D9A1203BB90C0C6CF2D7728BB0B4C91E2DA530EF8CEBA2C35132F3074B6C96B6",
+    "bytes": 255629
+  },
+  "changes_since_previous_run": "Derived from paired-20261208-145107-aca8b067-v051/vcm.csv, test-ground.csv (45 F), and cold-start-ng-v048.csv (70-90 F): (1) Rolling rev hang (~1,500 RPM until < 3 mph, t=182-195 s) is caused by [ECM] 32986 Idle Dashpot Min (0.35 lb/min at 1,150 RPM -> 0.29 lb/min floor at 950 RPM) and [ECM] 32945 Dashpot Max Clip (0.10-0.60 lb/min across 0-20 mph); lowering both drops rolling coastdown to ~1,050-1,150 RPM while preserving a stall cushion. (2) Rich 11s cold-start warmup (Eq 0.66-0.85 lambda in test-ground.csv & cold-start-ng-v048.csv) comes from stock [ECM] 44516 Cold Enrich Decay subtracting 0.16-0.23 lambda across 25-120 F @ 6-60 s; trimming ~40% lifts cold warmup to ~12.6-13.3 AFR while keeping 0-2 s catch rich. (3) Sluggish downshift rev-matching is caused by DFCO cutting fuel at 22.2 AFR during blips (t=213.7 s & 805.3 s) and 17-20.7 AFR tip-in lean bogs (t=135.7/147.8/909.8 s) with [ECM] 33264=0.000; enabling conservative Accelerator Pump Tip-In ([ECM] 33263 1.000->0.500 s, [ECM] 33264 0.000->1.200) and raising DFCO thresholds ([ECM] 44491 14->30 mph, 44492 10->22 mph, 44496 1.40->2.80 s) keeps downshift blips fueled and widens the v033 -8/-10 deg burble window.",
+  "profile": {
+    "filename": "profiles/2004 Focus SVT - V023 Idle Spark Trial.Channels.xml",
+    "status": "All 18 requested channels required; paired with SCG-1 wideband lambda"
+  },
+  "conditions": {
+    "start_ect_f": "Operating temperature (180-205 F)",
+    "fuel_or_refueling": "93 octane pump gas",
+    "accessories": "Standard driving; A/C OFF during pulls",
+    "boost_controller": {
+      "model": "Innovate SCG-1",
+      "duty_cycle_pct": 6.0,
+      "boost_cut_psi": 16.0,
+      "active_press_psi": 5.0
+    }
+  },
+  "stop_conditions": [
+    "Knock retard > 2.0 deg under boost",
+    "Wideband lambda > 0.80 (> 11.7 AFR) under boost > 8 psi",
+    "Boost spike > 15.5 psi (approaching 16 psi SCG-1 cut)",
+    "Engine stall or severe undershoot (< 700 RPM) on clutch-in"
+  ]
+}

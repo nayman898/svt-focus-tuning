@@ -1,5 +1,36 @@
 # Preserved log coverage for the stability roadmap
 
+[November 25 v042 idle and sweeps](2026-11-25-v042-idle-sweeps.md) documents
+the cabin blower step, persistent idle dips and two successful hot rev catches.
+
+[November 22 v039 ProLink drive](2026-11-22-v039-drive-prolink-review.md)
+preserves VCM data from a drive the owner reports felt good. RPM recovered
+after several brief dips, with no recorded stall. AFR shows an extended
+rich-endpoint episode and expected lean-endpoint readings during fuel cut.
+The new transform's agreement with serial lambda is unresolved for this run.
+
+[November 22 v039 paired wideband comparison](2026-11-22-v039-wideband-correlation.md)
+documents 48 seconds of VCM idle data and 606 valid SCG readings. Time alignment
+still leaves the VCM analog conversion about 0.29 AFR higher. The owner reports
+recurring pressure sensor and pump voltage CELs. Exact DTCs and freeze frames
+are pending. The short idle capture does not validate the warm-restart trial.
+
+## November 22, 2026: v038 cold start/idle and warm-restart stall
+
+Two new independent VCM captures are preserved under
+`logs/2026-11-22-v038-crank-idle/` and `logs/2026-11-22-v038-rev-stall/`.
+Owner confirms v038 and genuine Greddy atmospheric BOV upstream of MAF;
+the stall occurred shortly after a warm restart. The first log has a 6.94-V
+module-voltage startup minimum and repeated later idle dips; the second
+records a failed catch from a 3,882.75-RPM peak to zero RPM. No paired measured
+AFR file was received. STFT export validity is unresolved, and the stall
+capture has STFT entirely blank. Temperature-matched v025 comparison shows
+similar mean RPM but greater excursion/error in the new idle recording.
+See the [combined review](2026-11-22-v038-crank-idle-stall-review.md).
+This is a failure review and inherited-setting audit, not a new accepted tune
+or a demonstrated dashpot-only diagnosis. All older coverage claims below
+remain dated evidence, not validation of current warm-start recovery.
+
 Every preserved vehicle-session folder was inventoried. Recognized VCM CSVs were read for headers, row counts, time ranges and missing fields. Existing detailed reviews supply interpretation of older LogWorks/native recordings; this is not a claim to have independently re-decoded every HPL/LOG binary. Derived CSVs and duplicate copies are not treated as additional independent runs.
 
 | Session folder | Native files | CSV files | Recognized VCM exports |
@@ -74,3 +105,7 @@ filmed evidence of the earlier spontaneous stall.
 ## 2026-11-06 — v037 (IAT & High-Power Logging)
 
 [IAT & Power Review](2026-11-06-v037-iat-thermal-and-power-review.md): preserved `paired-20261106-190723-2cf56851-v037-iat`. 6 WOT pulls across 22.5 min drive; live Intake Air Temp & Cam Angle tracked. Peak boost 18.04–18.67 psi; peak airflow set all-time record at 37.85 lb/min (~410 bhp). IAT rose +12°F to +14°F under 18 psi boost (peaking at 72°–76°F) and recovered in < 55s. ECT held flat at 188°–192°F; 0.0° knock retard; 10.9–11.1 AFR. Production baseline validated.
+
+## 2026-11-25 v042 idle handoff
+
+The 16:50 v042 morechannels capture records an 11.22 s Closed Thr. Decel interval after throttle release, with desired RPM fixed at 944. The separate 16:46 capture records a 303 RPM dip. See the [event comparison](2026-11-25-v042-idle-sweeps.md).

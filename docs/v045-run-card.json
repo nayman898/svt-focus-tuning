@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "session": null,
+  "purpose": "Compare settled idle hunting with the extra idle cylinder-air filter disabled.",
+  "tune": {
+    "filename": "v045-settled-idle-air-filter.hpt",
+    "sha256": "CDC6E9D14ACB0821B92D3AF9B51955D8859F8E6D9F4559E2BD43A9A0789A7D3C",
+    "installation_evidence": null
+  },
+  "changes_since_previous_run": "ECM 44325 Enabled to Disabled.",
+  "profile": {
+    "filename": "profiles\\2004 Focus SVT - Settled Idle Diagnosis.Channels.xml",
+    "sha256": "E8F3414AA98AC5B18FB4CA713C3386E17B1F780D24A0CF2D04D3DC1C70319B94",
+    "saved_from_active_scanner": false
+  },
+  "conditions": {
+    "start_ect_f": null,
+    "soak_minutes": null,
+    "fuel_or_refueling": null,
+    "accessories": null,
+    "water_meth": "OFF per standing owner instruction"
+  },
+  "planned_actions": [
+    "Capture both recorders with warm engine, accelerator released, neutral, HVAC off and fixed clutch position.",
+    "Log two minutes once at least five minutes have elapsed since start if idle is stable."
+  ],
+  "completion_event": "Two minutes of warm idle or early stop on pronounced dip or stall.",
+  "stop_conditions": [
+    "Pronounced dip or stall",
+    "Fuel pressure or pump voltage fault"
+  ],
+  "events": [],
+  "event_example": {
+    "elapsed_s": null,
+    "clock": "VCM / SCG / wall time",
+    "approximate": true,
+    "event": "fan observed on / blower off / felt dip",
+    "source": "owner / directly recorded / inferred"
+  },
+  "owner_observations": null,
+  "export_status": null,
+  "comparison_session": "paired-20261125-163035-dc72975e-v042",
+  "analysis": {
+    "input_hashes": {},
+    "analyzer_version_or_hash": null,
+    "alignment": null,
+    "windows": [],
+    "coverage_report": null,
+    "decision": null,
+    "next_test": null
+  }
+}

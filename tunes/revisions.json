@@ -727,7 +727,7 @@
       "parent": "v036",
       "bytes": 268157,
       "sha256": "F81325ADF88757E6AD3901BD1A479595B161B18CD13DDB2DC8C53BCAC79C9621",
-      "status": "Official production tune; tested and verified on road across 8%, 10%, and 12% WGDC (17.31 psi peak, 16.2 psi sustained, all-time record 35.63 lb/min airflow, 11.07 AFR, 0.0 knock retard, 190-192F flat ECT).",
+      "status": "Historical 2026-11-05 production designation, not renewed acceptance after 2026-11-22 instability: Official production tune; tested and verified on road across 8%, 10%, and 12% WGDC (17.31 psi peak, 16.2 psi sustained, all-time record 35.63 lb/min airflow, 11.07 AFR, 0.0 knock retard, 190-192F flat ECT).",
       "title": "Spool-Advance VCT & High-RPM Thermal Lockout",
       "description": "Derived from paired-20261105-150046-e5d55c90-v036-forrealsies telemetry review: restores -15.00 to -30.00 deg intake cam advance in columns 1,000-3,500 RPM across rows 0.50-1.00 to recover dynamic cylinder pressure and eliminate the 2.0s spool delay measured in v036; preserves the verified 0.00 deg high-RPM lockout across columns 4,500-7,200 RPM flat across ALL loads for thermal protection and shift lag elimination; retains full v035 MBT spark advance (Row 9 13.5 deg flat), v035 base fuel targets (0.76-0.77 lambda), v033 decel crackle, and v032 anti-shuffle fixes.",
       "changes": [
@@ -742,7 +742,275 @@
       "rollback": "v036-zero-boost-vct.hpt",
       "verification": "20 cell delta verified in reports/calibration-inventory/v037/delta.json; exact 9x11 matrix provided for owner entry/verification; ready for owner flash and staged road test",
       "inventory_delta": "../reports/calibration-inventory/v037/delta.json"
+    },
+    {
+      "version": "v038",
+      "file": "v038-ps-disable.hpt",
+      "parent": "v037",
+      "bytes": 268189,
+      "sha256": "D1608B6F28ED674EFF76717EA3832558E13CA8203BDEE4D1DDB8DB4C7F6608A5",
+      "status": "Owner-confirmed installed and tested 2026-11-22; repeated idle dips and warm-restart rev-stall recorded; not accepted as a stable baseline. Installed state is owner-reported, not ECU readback.",
+      "title": "Power steering pressure switch disabled",
+      "changes": [
+        "ECM 45797 Power Steering Pressure Switch: Enabled -> Disabled"
+      ],
+      "notes": "v038-ps-disable.md",
+      "rollback": "v037-spool-vct.hpt",
+      "verification": "2026-11-22 read-only live Editor comparison against exact v037 file: only System / General / Power Steering / Power Steering Pressure Switch differs. Current file hash/size verified. No tune edit/save, ECU readback, or flash performed. Notes contents not separately inspected.",
+      "review": "../reports/2026-11-22-v038-crank-idle-stall-review.md",
+      "change_verification_caveat": "Live VCM Editor v038 vs v037 comparison lists this as the only differing parameter; v038 navigator displayed Disabled; prior Enabled value supported by preserved inventory and inherited lineage."
+    },
+    {
+      "version": "v039",
+      "file": "v039-startup-idle-spark-margin.hpt",
+      "parent": "v038",
+      "bytes": 269629,
+      "sha256": "FBA2103559DF1DFC7F4DCB43B28DC745BFF6AC98D5CF14D839DA689CDEA22C31",
+      "title": "Startup idle spark margin",
+      "status": "Prepared and file-verified for stationary warm-restart evaluation. Installation and on-engine test pending.",
+      "changes": [
+        "ECM 44569 startup spark adder: 41 -> 45 degrees at 1000 RPM and loads 0.15 and 0.20"
+      ],
+      "notes": "v039-startup-idle-spark-margin.md",
+      "rollback": "v038-ps-disable.hpt",
+      "verification": "Reopened from disk in VCM Editor. The ECM 44569 matrix and axes were checked against v038, the embedded Notes prefix and appended entry were verified, and the whole-file comparison was reviewed.",
+      "inventory_delta": "../reports/calibration-inventory/v039/delta.json",
+      "source_report": "../reports/2026-11-22-v038-crank-idle-stall-review.md"
+    },
+    {
+      "version": "v040",
+      "file": "v040-idle-dtc-cleanup.hpt",
+      "bytes": 250573,
+      "sha256": "35E0643FFEC6B653019DD4C354475376B2121F15310B5773CABFABCDAF39037C",
+      "status": "Observed in owner-labeled 2026-11-25 sessions. File identity checked. ECU readback unavailable."
+    },
+    {
+      "version": "v041",
+      "file": "v041-idle-cl-bias-delay.hpt",
+      "bytes": 250701,
+      "sha256": "72450F62BD753F456F75426BC5DFE1348B362846BB601D798FA3795DA838291B",
+      "status": "Observed in owner-labeled 2026-11-25 sessions. File identity checked. ECU readback unavailable."
+    },
+    {
+      "version": "v042",
+      "file": "v042-idle-o2-revert-rev-catch.hpt",
+      "bytes": 250781,
+      "sha256": "B2B3BECD55C871C3FC9E5C0AB644EE85DAF4AAC79E30077919BE8746870370B9",
+      "status": "Observed in owner-labeled 2026-11-25 sessions. File identity checked. ECU readback unavailable.",
+      "parent": "v041",
+      "comparison": "VCM Editor comparison against v041 lists Idle Dashpot Max Clip vs. VSS, Spark Decel vs. RPM vs. ECT, O2 Transport Delay Learn RPM Min and O2 Transport Delay Learn Time Max. Displayed 0 mph clip rose from 0.25 to 0.35 lb/min.",
+      "review": "../reports/2026-11-25-v042-idle-sweeps.md"
+    },
+    {
+      "version": "v043",
+      "parent": "v042",
+      "file": "v043-idle-stationary-dashpot-clip.hpt",
+      "bytes": 250781,
+      "sha256": "F6565CD8A8E61317D76F86AD365B5D5C9F3258BCD36A0CBE601F1601AB439CAF",
+      "title": "Abandoned dashpot Save As",
+      "status": "Abandoned before applying an edit. Unverified copy retained for provenance. Excluded from testing."
+    },
+    {
+      "version": "v044",
+      "parent": "v042",
+      "file": "v044-warm-restart-idle-spark.hpt",
+      "bytes": 251597,
+      "sha256": "76BB164E069CD34649D2EAC7D9EB369E7F468F8EFB5914A6A314AF5B74822165",
+      "title": "Warm-restart idle spark ceiling trial",
+      "status": "File verified for stationary warm-restart comparison. ECU installation and on-engine evaluation pending.",
+      "changes": [
+        "ECM 44568 at 150 F and 30 s: -39 to -36 degrees",
+        "ECM 44568 at 150 F and 97.5 s: -39 to -36 degrees"
+      ],
+      "notes": "v044-warm-restart-idle-spark.md",
+      "verification": "Reopened from disk in VCM Editor. The whole-file comparison against v042 lists ECM 44568 only among calibrated parameters. All axes and body values were checked and embedded Notes preserve the parent prefix.",
+      "rollback": "v042-idle-o2-revert-rev-catch.hpt",
+      "review": "../reports/2026-11-25-v042-idle-sweeps.md"
+    },
+    {
+      "version": "v045",
+      "parent": "v042",
+      "file": "v045-settled-idle-air-filter.hpt",
+      "bytes": 251613,
+      "sha256": "CDC6E9D14ACB0821B92D3AF9B51955D8859F8E6D9F4559E2BD43A9A0789A7D3C",
+      "title": "Settled idle cylinder-air filter trial",
+      "changes": [
+        "ECM 44325 Cylair Use Idle Filter Coeff: Enabled to Disabled"
+      ],
+      "notes": "v045-settled-idle-air-filter.md",
+      "verification": "Reopened in VCM Editor. Compared with exact v042. Only ECM 44325 and Notes differ. Reopened switch states and Notes were checked.",
+      "rollback": "v042-idle-o2-revert-rev-catch.hpt",
+      "status": "Verified file for a parked settled-idle comparison. Installation and on-car validation pending.",
+      "review": "../reports/2026-11-25-settled-idle-calibration-audit.md"
+    },
+    {
+      "version": "v046",
+      "file": "v046-boost-fuel-ramp-margin.hpt",
+      "parent": "v042",
+      "bytes": 251773,
+      "sha256": "D9D624E9C97501248701F6C8C2CB572D4040A1EAF7A61F4E79AB6511F4792E80",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Boost WOT Fuel Ramp & High-RPM Enrichment Margin",
+      "description": "Derived from 52-minute logs/long-drive.csv (312,815 rows, 36.05 lb/min peak, Load 2.21, 0 stalls): (1) [ECM] 44504 Open Loop Delay Blending Ramp at 0.10 takes ~2.0 full seconds after gear shifts to ramp Eq from 1.00 to 0.77, causing 12.4-13.5 AFR while already at 10-14 psi boost (Load 1.4-1.75); raising 44504 to 0.60 (~0.43 s ramp) delivers boost enrichment before boost climbs. (2) Full-boost differential fuel pressure drooped from 45.1 psi (idle) to 38.80 psi (Load 2.20, 35.7 lb/min), and with v035's 0.77 lambda cells at 5,000-7,400 RPM, steady WOT ran ~11.73-12.16 true AFR (12.02-12.45 MPVI) with water/meth OFF; richening [ECM] 44511 Rows 7-8 (53.71% and 68.36% TPS) to 0.74 at 4,000-4,500 RPM and 0.73 at 5,000-7,400 RPM restores safe ~11.1-11.3 true AFR margin under boost while the owner monitors real fuel pressure.",
+      "changes": [
+        "ECM 44504 Open Loop Delay Blending Ramp: 0.60",
+        "ECM 44511 Fuel Base vs. RPM vs. TPS: 14 cells updated"
+      ],
+      "notes": "v046-boost-fuel-ramp-margin.md",
+      "rollback": "v042-idle-o2-revert-rev-catch.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v046/delta.json"
+    },
+    {
+      "version": "v047",
+      "file": "v047-settled-idle-air-filter.hpt",
+      "parent": "v046",
+      "bytes": 252221,
+      "sha256": "6CD330F47B9CD834C133B3925A35B45C64DA36BD42FD82E6B0DA96FC8F21A7D8",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Settled Idle Cylinder-Air Filter Trial (on v046 Boost Base)",
+      "description": "Branched from validated v046 (0.44 s WOT fueling ramp; 10.51 median true SCG AFR at 19.23 psi / 38.96 lb/min). On 2026-12-03 paired drive logs, post-WOT warm idle (188-192 F, Load 0.211, IAC 35.5%) still hunts at RPM SD 36.1 (818-1,050 RPM), matching v042 post-WOT idle (SD 35.4-37.1). Isolates the single-variable extra idle cylinder-air filter trial from reports/2026-11-25-settled-idle-calibration-audit.md: disables [ECM] 44325 Cylair Use Idle Filter Coeff while keeping primary cylinder-air filter [ECM] 44323 Enabled and retaining all v046 boost fueling gains.",
+      "changes": [
+        "ECM 44325 Cylair Use Idle Filter Coeff: Disabled"
+      ],
+      "notes": "v047-settled-idle-air-filter.md",
+      "rollback": "v046-boost-fuel-ramp-margin.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v047/delta.json"
+    },
+    {
+      "version": "v048",
+      "file": "v048-cranking-warmup-idle-vct.hpt",
+      "parent": "v047",
+      "bytes": 252733,
+      "sha256": "3FBBED6410FEFDBA4F2753AABA3439369D3E601F4313ADCBB7A276CC039A5221",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Hot/Cold Cranking, Warmup CL Delay, Warm-Restart Spark & Idle VCT (on v047)",
+      "description": "Branched from verified v047 (retaining v046 boost fueling ramp/margin and v047 ECM 44325 Disabled) to address cold-start, warm/hot cranking, and warm-idle stability: (1) [ECM] 44519 Fuel Cranking vs. ECT removes the inherited 64 F 2.78x flooding cliff (0.930 -> 0.335 lambda) and smooths 64-150 F monotonically (0.930 / 0.945 / 0.965 / 0.985 lambda) while preserving cold cranking <= 63.99 F (where 52 F log already commanded 0.583 lambda via lost-fuel tables); (2) [ECM] 12462 Closed Loop Enable Delay extends 62/85/120 F delays (48/48/40 -> 80/75/55 s) to stop the 20:1 AFR / 100% IAC lean hang seen on the 2026-12-03 68 F cold start before the downstream-of-turbo O2 sensor reaches switching temp (~105 s ERT); (3) [ECM] 44412 VCT Angle vs. RPM vs. Load zeroes 1,000 RPM at 0.20 and 0.30 load (-10.00 -> 0.00 deg) to park the intake phaser across all idle loads without touching 1,500-7,200 RPM spool/lockout; (4) [ECM] 44568 Spark Maximum Cold Start vs. ECT vs. ERT folds in v044's +3 deg warm-restart spark ceiling headroom at 150 F / 30 s and 97.5 s (-39.00 -> -36.00 deg).",
+      "changes": [
+        "ECM 44519 Fuel Cranking vs. ECT: 4 cells updated",
+        "ECM 12462 Closed Loop Enable Delay: 3 cells updated",
+        "ECM 44412 VCT Angle vs. RPM vs. Load: 2 cells updated",
+        "ECM 44568 Spark Maximum Cold Start vs. ECT vs. ERT: 2 cells updated"
+      ],
+      "notes": "v048-cranking-warmup-idle-vct.md",
+      "rollback": "v047-settled-idle-air-filter.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v048/delta.json"
+    },
+    {
+      "version": "v049",
+      "file": "v049-hot-restart-idle-return.hpt",
+      "parent": "v048",
+      "bytes": 254445,
+      "sha256": "913A8F555F2EF0F4541A806829E9AFEB0C41D5272B71E73A2369EA64A3CF1E27",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Hot-Restart Idle Return Cleanup (on v048)",
+      "description": "Derived from 2026-12-08 paired v048 warm-start log (paired-20261208-122457-3b0e611f-v048-warm-start, 194 F start): cranking caught cleanly in <1 s, but (1) [ECM] 32959 Idle RPM Adder vs. Startup ECT commanded +464 RPM (Des 1,408 RPM) for 20 s and took 42 s to crawl back to 944 RPM; reducing 162/254 F adders (550/300 -> 150/100 RPM) yields a gentle ~1,075 RPM hot catch; (2) [ECM] 44568 Spark Maximum Cold Start clamped warm-restart idle spark to 6.0 deg mean (2.5-7.9 deg) for 165 s because 360 F remained -41/-40/-38 deg; raising 150 F and 360 F at 30/97.5/165 s to -31.00 deg restores ~14 deg idle spark headroom matching settled warm idle; (3) [ECM] 44240 & 44243 Idle Airflow Mult (Drive & P/N) commanded 1.60-1.30x excess air at 200 F, pegging STIT at -0.4500 lb/min; tapering 200/210 F cols (2-165 s) to 1.25->1.02x (200 F) and 1.20->1.02x (210 F) eliminates STIT floor saturation and the 165-200 s airflow cliff while leaving all cold columns (-20..120 F) untouched. (4) [ECM] 24020 & 24021 Fan Low Speed Enable/Disable ECT raised from 195.0/190.0 F to 202.0/195.0 F to stop low-speed fan short-cycling at warm idle (190-196 F equilibrium) while preserving boost knock margin. (5) [ECM] 44325 Cylair Use Idle Filter Coeff reverted Disabled -> Enabled after 30-min v048 cruise log (123851-v048-cruise) showed settled warm idle degraded from v046 (SD 36.1, 3.3% <880 RPM) to SD 38.4-43.9 (4.5-10.0% <880 RPM) with a near-stall at t=461 s.",
+      "changes": [
+        "ECM 32959 Idle RPM Adder vs. Startup ECT: 2 cells updated",
+        "ECM 44568 Spark Maximum Cold Start vs. ECT vs. ERT: 6 cells updated",
+        "ECM 44240 Idle Airflow Mult (Drive) vs. ECT vs. ERT: 10 cells updated",
+        "ECM 44243 Idle Airflow Mult (P/N) vs. ECT vs. ERT: 10 cells updated",
+        "ECM 24020 Fan Low Speed Enable ECT: 202.0",
+        "ECM 24021 Fan Low Speed Disable ECT: 195.0",
+        "ECM 44325 Cylair Use Idle Filter Coeff: Enabled"
+      ],
+      "notes": "v049-hot-restart-idle-return.md",
+      "rollback": "v048-cranking-warmup-idle-vct.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v049/delta.json"
+    },
+    {
+      "version": "v050",
+      "file": "v050-open-loop-idle-o2-heater-maf.hpt",
+      "parent": "v049",
+      "bytes": 254957,
+      "sha256": "3380BAB17D56C74621C72FEDC3A456FAC978FE313AF2F502BE1C68E107269D62",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Smooth Open-Loop Idle (~14.2 AFR), Post-Turbo O2 Heater & Idle MAF Trim (on v049)",
+      "description": "Derived from 7.7-min v049.csv idle log (RPM SD 32.4, <880 RPM 1.0%, 0 near-stalls) on owner-confirmed catless turbo setup: (1) [ECM] 32916 O2S1 Heater Duty Cycle raised at 72-255 s (50/35% -> 80%) so the downstream-of-turbo narrowband O2 wakes up faster than 120 s and switches crisply during cruise/decel; (2) [ECM] 12163 MAF Airflow vs. Voltage raised +3.0% at 0.50 V (Col 6) and +5.5% across 0.53-0.65 V (Cols 7-10) to correct the ~6-7% lean idle Open Loop pocket (15.95 AFR at Eq 0.98 in v049.csv) and reduce clutch-takeoff lean dips; (3) [ECM] 32731 Open Loop Fuel TPS Thresh vs. RPM set to 0.00 at 0 and 1,500 RPM (keeping 2,000-2,500 RPM at 350.00 for full Closed Loop cruise) paired with [ECM] 44511 Fuel Base at 1,000 RPM Rows 1-3 (15.6/19.5/23.4% TPS: 1.00 -> 0.95/0.95/0.97 lambda) to hold a flat ~14.1-14.3 AFR at idle with zero narrowband rich/lean PID oscillation.",
+      "changes": [
+        "ECM 32916 O2S1 Heater Duty Cycle: 4 cells updated",
+        "ECM 12163 MAF Airflow vs. Voltage: 5 cells updated",
+        "ECM 32731 Open Loop Fuel TPS Thresh vs. RPM: 2 cells updated",
+        "ECM 44511 Fuel Base vs. RPM vs. TPS: 3 cells updated"
+      ],
+      "notes": "v050-open-loop-idle-o2-heater-maf.md",
+      "rollback": "v049-hot-restart-idle-return.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v050/delta.json"
+    },
+    {
+      "version": "v051",
+      "file": "v051-cl-idle-maf-spark-reserve.hpt",
+      "parent": "v050",
+      "bytes": 255629,
+      "sha256": "D9A1203BB90C0C6CF2D7728BB0B4C91E2DA530EF8CEBA2C35132F3074B6C96B6",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Closed-Loop Idle Polish: Revert OL TPS/Base, Flatten 0.60-0.65 V MAF Cliff & 9 deg Idle Spark Reserve (on v050)",
+      "description": "Derived from v050-cl2.csv (4.9 min, LTIT -0.055 -> -0.064 lb/min, STIT -0.15 lb/min) while keeping Closed Loop active at idle for year-round seasonal compensation: (1) [ECM] 32731 (0/1,500 RPM 0.00 -> 200.00) and [ECM] 44511 (1,000 RPM Rows 1-3 0.95/0.95/0.97 -> 1.00) revert unused OL-idle edits so light-throttle takeoff stays cleanly Closed Loop; (2) [ECM] 12163 MAF Airflow vs. Voltage flattens the upper-idle rich cliff where Eq=0.994-1.003 at 0.50-0.56 lb/min jumped to Eq=1.051-1.080 at 0.62-0.68 lb/min (Col 9 / 0.60 V -6.0%, Col 10 / 0.65 V -6.5%, keeping Cols 6-8 at Eq 1.000); (3) [ECM] 44578 & 44579 Idle Spark In Gear & P/N lowered 12.00 -> 9.00 deg based on v050-cl2.csv's own Low-Spark (6.2 deg) window, which cut 1 Hz spark SD in half (2.54 -> 1.33 deg), lowered 1 Hz RPM bounce (24.8 -> 21.5), dropped total RPM SD (32.3 -> 29.4), and eliminated MBT hits (0 vs 136 at 12.0 deg).",
+      "changes": [
+        "ECM 32731 Open Loop Fuel TPS Thresh vs. RPM: 2 cells updated",
+        "ECM 44511 Fuel Base vs. RPM vs. TPS: 3 cells updated",
+        "ECM 12163 MAF Airflow vs. Voltage: 2 cells updated",
+        "ECM 44578 Spark Idle In Gear vs. ECT: 5 cells updated",
+        "ECM 44579 Spark Idle P/N vs. ECT: 5 cells updated"
+      ],
+      "notes": "v051-cl-idle-maf-spark-reserve.md",
+      "rollback": "v050-open-loop-idle-o2-heater-maf.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v051/delta.json"
+    },
+    {
+      "version": "v052",
+      "file": "v052-dashpot-cold-fuel-revmatch.hpt",
+      "parent": "v051",
+      "bytes": 256749,
+      "sha256": "F0EF2798D264DE835FCDD29FA72499A9FC463A8A82548E53A213A590EAC293B0",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Cure 1.5k Rolling Rev Hang, Trim Rich Cold Starts & Improve Rev-Match / Burble Window (on v051)",
+      "description": "Derived from paired-20261208-145107-aca8b067-v051/vcm.csv, test-ground.csv (45 F), and cold-start-ng-v048.csv (70-90 F): (1) Rolling rev hang (~1,500 RPM until < 3 mph, t=182-195 s) is caused by [ECM] 32986 Idle Dashpot Min (0.35 lb/min at 1,150 RPM -> 0.29 lb/min floor at 950 RPM) and [ECM] 32945 Dashpot Max Clip (0.10-0.60 lb/min across 0-20 mph); lowering both drops rolling coastdown to ~1,050-1,150 RPM while preserving a stall cushion. (2) Rich 11s cold-start warmup (Eq 0.66-0.85 lambda in test-ground.csv & cold-start-ng-v048.csv) comes from stock [ECM] 44516 Cold Enrich Decay subtracting 0.16-0.23 lambda across 25-120 F @ 6-60 s; trimming ~40% lifts cold warmup to ~12.6-13.3 AFR while keeping 0-2 s catch rich. (3) Sluggish downshift rev-matching is caused by DFCO cutting fuel at 22.2 AFR during blips (t=213.7 s & 805.3 s) and 17-20.7 AFR tip-in lean bogs (t=135.7/147.8/909.8 s) with [ECM] 33264=0.000; enabling conservative Accelerator Pump Tip-In ([ECM] 33263 1.000->0.500 s, [ECM] 33264 0.000->1.200) and raising DFCO thresholds ([ECM] 44491 14->30 mph, 44492 10->22 mph, 44496 1.40->2.80 s) keeps downshift blips fueled and widens the v033 -8/-10 deg burble window.",
+      "changes": [
+        "ECM 32986 Idle Dashpot Minimum vs. Desired Idle RPM: 1 cells updated",
+        "ECM 32945 Idle Dashpot Max Clip vs. VSS: 4 cells updated",
+        "ECM 44516 Fuel Base Cold Enrich Decay vs. ECT vs. ERT: 20 cells updated",
+        "ECM 33263 Accelerator Pump Tip In Filter: 0.500",
+        "ECM 33264 Accelerator Pump Tip In Multiplier: 1.200",
+        "ECM 44491 Minimum VSS to Allow DFCO: 30.00",
+        "ECM 44492 Maximum VSS to Disable DFCO: 22.00",
+        "ECM 44496 DFCO Closed Throttle Delay: 2.80"
+      ],
+      "notes": "v052-dashpot-cold-fuel-revmatch.md",
+      "rollback": "v051-cl-idle-maf-spark-reserve.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v052/delta.json"
+    },
+    {
+      "version": "v053",
+      "file": "v053-revmatch-burble-cleanup.hpt",
+      "parent": "v052",
+      "bytes": 257901,
+      "sha256": "6B2DEEB9B9F4D7AF63F6253D6E91BCED114D5DFC16133D22C779B93D8C4E03BF",
+      "status": "prepared; ready for owner inspection & staged road test",
+      "title": "Rev-Match Anticipation, Restored Street Burbles, Rolling Idle Handoff & v29.26 Remnant Cleanup",
+      "description": "Derived from paired-20261211-121001-c67c5663-v052-drive and full 342-parameter v29.26 remnant audit: (1) Restores street burbles by reverting v040/v042's raised [ECM] 44605 2,000/3,000 RPM decel spark cells to 4.00 / -8.00 deg and lowering [ECM] 32720 Open Loop Decel Load vs. RPM from 0.13 to 0.06 so closed-throttle engine braking (0.08-0.12 Load) stays fueled until [ECM] 44496 (2.80 s) expires instead of cutting fuel in 0.6-1.2 s. (2) Keeps v052's stop-start takeoff win ([ECM] 33264=1.200) while raising [ECM] 33262 Accelerator Pump Tip-In Threshold 0.002 -> 0.060 lb/min so idle MAF ripple (+/-0.020 lb/min) never triggers it. (3) Enables [ECM] 44324 Cylair Anticipation Logic to eliminate ~200 ms Load-behind-MAF lag on fast rev-match blips. (4) Raises [ECM] 44214 Idle Minimum VSS (3 -> 10 mph) and [ECM] 44248 Idle Dashpot Minimum VSS to Enable (4 -> 12 mph) so closed-loop RPM Ctrl (STIT) engages while rolling to a stop. (5) Closes the last two v29.26 remnants: [ECM] 44588/[ECM] 44590 0.80 Load summer IAT/ECT spark protection zero holes and [ECM] 44511 3,500 RPM 1.02-1.03 lean-of-stoich cells.",
+      "changes": [
+        "ECM 44605 Spark Decel vs. RPM vs. ECT: 4 cells updated",
+        "ECM 32720 Open Loop Decel Load vs. RPM: 7 cells updated",
+        "ECM 33262 Accelerator Pump Threshold for Tip In: 0.060",
+        "ECM 44324 Cylair Anticipation Logic: Enabled",
+        "ECM 44214 Idle Minimum VSS: 10",
+        "ECM 44248 Idle Dashpot Minimum VSS to Enable: 12",
+        "ECM 44588 Spark Borderline IAT Correction Mult vs. RPM vs. Load: 2 cells updated",
+        "ECM 44590 Spark Borderline Correction ECT Multiplier: 1 cells updated",
+        "ECM 44511 Fuel Base vs. RPM vs. TPS: 3 cells updated"
+      ],
+      "notes": "v053-revmatch-burble-cleanup.md",
+      "rollback": "v052-dashpot-cold-fuel-revmatch.hpt",
+      "verification": "Live UIA automation in open VCM Editor, fresh disk reload readback, and whole-file compare verified; owner inspection required before flashing",
+      "inventory_delta": "../reports/calibration-inventory/v053/delta.json"
     }
   ],
-  "updated_at": "2026-11-05T18:02:57.641677+00:00"
+  "updated_at": "2026-12-11T17:45:40.476797+00:00"
 }
